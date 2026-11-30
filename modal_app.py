@@ -58,8 +58,10 @@ def phase0_remote(layer: int, alphas: list, dir_key: str = "directions_last", no
     sh("generate.py", "--model", GEN, "--directions", f"{out}/directions_chat.pt", "--layer", str(layer),
        "--dir_key", dir_key, "--norm_key", norm_key,
        "--alphas", *map(str, alphas), "--prompts", *prompts, "--emotions", *EMOTIONS, "--out", f"{out}/rollouts.jsonl")
-    sh("ppl.py", "--model", GEN, "--ref_model", CROSS_READER, "--prompts", *prompts,
+    sh("ppl.py", "--model", GEN, "--prompts", *prompts,
        "--rollouts", f"{out}/rollouts.jsonl", "--out", f"{out}/rollouts_ppl.jsonl")
+    sh("ppl.py", "--ref_model", CROSS_READER, "--prompts", *prompts,  # adds ppl_ref, keeps ppl
+       "--rollouts", f"{out}/rollouts_ppl.jsonl", "--out", f"{out}/rollouts_ppl.jsonl")
     for name, reader in [("same", GEN), ("cross", CROSS_READER)]:
         sh("reader_dump.py", "--reader", reader, "--rollouts", f"{out}/rollouts_ppl.jsonl",
            "--lexicon", rp(f"{P}/lexicon.json"), "--out", f"{out}/reader_{name}.npz")

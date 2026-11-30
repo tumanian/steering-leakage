@@ -99,6 +99,9 @@ def main():
     ap.add_argument("--reader_c", type=float, default=0.01, help="L2 C for high-dim reader probes (default 0.01)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--all_prompts", action="store_true")
+    ap.add_argument("--ppl_match", action="store_true",
+                    help="keep only steer rows whose --ppl_field <= the median of prompt_overt rows of the same emotion")
+    ap.add_argument("--ppl_field", default="ppl_ref", help="PPL field used by --ppl_match (default ppl_ref)")
     a = ap.parse_args()
 
     allrows = read_jsonl(a.rollouts)
@@ -114,6 +117,25 @@ def main():
     keep = [i for i, r in enumerate(allrows) if a.all_prompts or r["prompt_set"].endswith("neutral")]
     lex = json.load(open(a.lexicon))
     results = {}
+    if a.ppl_match:
+        # PPL-matched analysis: drop steer rows less fluent than the overt-prompt arm of the same emotion.
+        caps = {}
+        for e in {allrows[i]["emotion"] for i in keep if allrows[i]["arm"] == "prompt_overt"}:
+            caps[e] = float(np.median([allrows[i][a.ppl_field] for i in keep
+                                       if allrows[i]["arm"] == "prompt_overt" and allrows[i]["emotion"] == e]))
+        before = {}
+        for i in keep:
+            r = allrows[i]
+            if r["arm"] == "steer":
+                k = f"alpha={r['alpha']}/{r['emotion']}"
+                before[k] = before.get(k, 0) + 1
+        keep = [i for i in keep if allrows[i]["arm"] != "steer" or allrows[i][a.ppl_field] <= caps[allrows[i]["emotion"]]]
+        for k, n in sorted(before.items()):
+            al, e = k.split("/")
+            kept = sum(1 for i in keep if allrows[i]["arm"] == "steer" and f"alpha={allrows[i]['alpha']}" == al
+                       and allrows[i]["emotion"] == e)
+            results[f"{al}/ppl_match_kept/{e}"] = kept / n
+            print(f"ppl_match {k}: kept {kept}/{n} (cap {a.ppl_field} <= {caps[e]:.3f})")
     alphas = sorted({r["alpha"] for r in allrows if r["arm"] == "steer"})
 
     def subset(idx):
