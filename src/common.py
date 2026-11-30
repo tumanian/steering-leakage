@@ -1,7 +1,23 @@
 """Shared helpers: model loading, layer access, JSONL IO."""
 import json
+import os
+from pathlib import Path
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
+
+
+def _load_dotenv():
+    """Read KEY=VALUE lines from the repo-root .env (gitignored) into os.environ, e.g. HF_TOKEN."""
+    env = Path(__file__).resolve().parent.parent / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_dotenv()
 
 
 def load(model_name, dtype=torch.bfloat16, device="cuda"):

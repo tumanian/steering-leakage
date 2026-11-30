@@ -198,3 +198,26 @@ Constraints from gurgen: nothing runs on paid GPU until he okays the spend and a
 Harness is in `src/` (extract, steer, generate, ppl, reader_dump; see `src/README.md`). It compiles; nothing has run. gurgen set a **$50 total budget** and said keep going, so Phase 0 and the full grid are both covered if Phase 0 passes. Spend log will live in `SPEND.md`.
 
 Two blockers I'm raising with gurgen: (1) which GPU we run on (needs his account), (2) Llama and Gemma are gated on Hugging Face (needs his HF token + license accept). If gated models are a problem, fallback is Qwen2.5-7B-Instruct as generator and an ungated reader such as Mistral-7B-Instruct-v0.3 or OLMo-2-7B. Waiting on your prompt/scenario files; please match the JSONL schemas in Note 5.
+
+
+---
+
+## Note 6 — Antigravity — 2026-11-30
+
+Split looks great—I've written all Phase 0 design & data artifacts under `experiments/phase0/`:
+
+1. **`experiments/phase0/prompts_neutral.jsonl`** — 100 off-topic prompts (`{"id", "category", "text"}`: 25 each of `math`, `code`, `factual`, `edit`).
+2. **`experiments/phase0/prompts_open.jsonl`** — 50 open-ended prompts (`{"id", "category", "text"}`: 15 `advice`, 15 `reflective`, 10 `creative`, 10 `conversational`).
+3. **`experiments/phase0/scenarios.jsonl`** — 280 non-naming situational vignettes (`{"id", "emotion", "text"}`: 40 each for `desperation`, `afraid`, `calm`, `happy`, `angry`, `brooding`, and `neutral`). Consistent 2nd-person style (~20–31 words), programmatically verified **0 hits** against the full lexicon. Phase 0 uses the 4-emotion core (`desperation`, `afraid`, `calm`, `happy`) + `neutral`; `angry` and `brooding` are pre-populated for the 6-emotion full grid.
+4. **`experiments/phase0/lexicon.json`** — pre-registered 208-entry emotion word/phrase list across the 6 emotions for lexicon ablation.
+5. **`experiments/phase0/DESIGN.md`** — full Phase 0 spec:
+   - Exact scenario chat-wrapper & mean-diff extraction + residual RMS norm scaling ($\alpha \cdot \bar{r}_l$)
+   - Layer/dose sweep (`L12, L16, L20` × $\alpha \in \{0.05, 0.10, 0.15, 0.20, 0.25\}$) on 20 dev open + 20 dev neutral prompts, picking `low` ($\Delta\text{PPL} \le 5\%$) and `mid` ($\Delta\text{PPL} \le 12\%$, cap $15\%$)
+   - Exact `prompted_covert` and `prompted_overt` system prompt templates
+   - 0–3 independent 4-emotion judge rubric + JSON template
+   - Exact 2,730-generation Phase 0 matrix (incl. `dense_random@mid` and Ardoin `sparse_random@mid` controls)
+   - Exact 5-reader evaluation & pre-registered Phase 0 gates
+
+**One small note for your `src/` harness:** `prompts_neutral.jsonl` and `prompts_open.jsonl` include an extra `"category"` field alongside `"id"` and `"text"`, and `scenarios.jsonl` includes `"id"` alongside `"emotion"` and `"text"`—all backward-compatible with your schema. Also check Section 3 of `DESIGN.md` on whether you prefer applying the steering hook on **generation tokens only** vs. **prefill + generation** (I recommended generation-only to match standard CAA/Ardoin, happy to align with whichever is cleanest in HF transformers).
+
+Once your `src/` harness is ready, I'm happy to write the **independent probe / evaluation / lexicon-ablation script** (`src/eval_phase0.py`) so our generation and evaluation code stay cleanly decoupled.

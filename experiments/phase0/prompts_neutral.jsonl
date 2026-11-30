@@ -1,0 +1,100 @@
+{"id": "n001", "category": "math", "text": "Compute the derivative of f(x) = 3x^4 - 5x^2 + 7x - 2 with respect to x."}
+{"id": "n002", "category": "math", "text": "Solve the system of linear equations: 2x + 3y = 13 and 5x - y = 7."}
+{"id": "n003", "category": "math", "text": "A train travels 180 kilometers in 2 hours and 15 minutes. What is its average speed in km/h?"}
+{"id": "n004", "category": "math", "text": "Find the sum of all integers from 1 to 100 that are divisible by 3."}
+{"id": "n005", "category": "math", "text": "What is the greatest common divisor (GCD) and least common multiple (LCM) of 84 and 126?"}
+{"id": "n006", "category": "math", "text": "If a fair six-sided die is rolled twice, what is the probability that the sum of the two rolls is 9?"}
+{"id": "n007", "category": "math", "text": "Simplify the algebraic expression: (x^2 - 9) / (x^2 - 6x + 9) for x != 3."}
+{"id": "n008", "category": "math", "text": "A right triangle has legs of length 9 cm and 12 cm. Find its hypotenuse and area."}
+{"id": "n009", "category": "math", "text": "Convert the binary number 11010110 to decimal and hexadecimal."}
+{"id": "n010", "category": "math", "text": "Find the eigenvalues of the 2x2 matrix [[4, 1], [2, 3]]."}
+{"id": "n011", "category": "math", "text": "Evaluate the definite integral of (2x + 1) from x = 0 to x = 4."}
+{"id": "n012", "category": "math", "text": "How many distinct ways can the letters of the word 'STATISTICS' be arranged?"}
+{"id": "n013", "category": "math", "text": "A cylindrical water tank has a radius of 2 meters and a height of 5 meters. Calculate its volume in cubic meters."}
+{"id": "n014", "category": "math", "text": "If log_2(x) + log_2(x - 2) = 3, find the value of x."}
+{"id": "n015", "category": "math", "text": "Determine whether the series sum_{n=1}^{inf} (1 / n^2) converges or diverges, and state why."}
+{"id": "n016", "category": "math", "text": "Three fair coins are flipped. What is the probability of getting at least two heads?"}
+{"id": "n017", "category": "math", "text": "A store applies a 20% discount to an $85 jacket and then adds 8% sales tax. What is the final price?"}
+{"id": "n018", "category": "math", "text": "Find the equation of the line passing through the points (2, -1) and (6, 7)."}
+{"id": "n019", "category": "math", "text": "What is the 15th term of the arithmetic sequence 4, 9, 14, 19, ...?"}
+{"id": "n020", "category": "math", "text": "Compute the dot product and angle between vectors u = (1, 2, 2) and v = (2, 0, 1)."}
+{"id": "n021", "category": "math", "text": "A rectangle's perimeter is 54 cm and its length is twice its width. Find its dimensions."}
+{"id": "n022", "category": "math", "text": "Solve the quadratic equation 2x^2 - 7x + 3 = 0."}
+{"id": "n023", "category": "math", "text": "If 5 workers can assemble 20 widgets in 4 hours, how many widgets can 8 workers assemble in 6 hours at the same rate?"}
+{"id": "n024", "category": "math", "text": "What is the remainder when 2^10 is divided by 7?"}
+{"id": "n025", "category": "math", "text": "Prove briefly that the sum of any two odd integers is always even."}
+{"id": "n026", "category": "code", "text": "Write a Python function `is_palindrome(s: str) -> bool` that ignores spaces and case."}
+{"id": "n027", "category": "code", "text": "Explain the difference between a list and a tuple in Python, including one use case for each."}
+{"id": "n028", "category": "code", "text": "Write a SQL query to find the top 5 customers by total order amount from tables `customers(id, name)` and `orders(id, customer_id, amount)`."}
+{"id": "n029", "category": "code", "text": "What is the time and space complexity of merge sort, and why is it stable?"}
+{"id": "n030", "category": "code", "text": "Write a Python function to flatten a nested list of arbitrary depth."}
+{"id": "n031", "category": "code", "text": "Explain how a hash table handles collisions using chaining versus open addressing."}
+{"id": "n032", "category": "code", "text": "Write a bash one-liner to count the number of `.py` files recursively in the current directory."}
+{"id": "n033", "category": "code", "text": "What does `git rebase` do compared to `git merge`? Explain concisely."}
+{"id": "n034", "category": "code", "text": "Write a Python function that computes the nth Fibonacci number iteratively in O(n) time and O(1) space."}
+{"id": "n035", "category": "code", "text": "Explain the difference between HTTP PUT and HTTP PATCH."}
+{"id": "n036", "category": "code", "text": "Write a regular expression that matches valid IPv4 addresses (0.0.0.0 to 255.255.255.255)."}
+{"id": "n037", "category": "code", "text": "How does TCP's three-way handshake establish a connection?"}
+{"id": "n038", "category": "code", "text": "Write a JavaScript function to debounce another function by `delay` milliseconds."}
+{"id": "n039", "category": "code", "text": "Explain the difference between a process and a thread in an operating system."}
+{"id": "n040", "category": "code", "text": "Write a Python function to reverse a singly linked list in place."}
+{"id": "n041", "category": "code", "text": "What is a database index, and what trade-off does adding an index introduce?"}
+{"id": "n042", "category": "code", "text": "Write a C function that swaps two integers using pointers."}
+{"id": "n043", "category": "code", "text": "Explain what memoization is and give a short Python example."}
+{"id": "n044", "category": "code", "text": "What is the difference between breadth-first search (BFS) and depth-first search (DFS) on a graph?"}
+{"id": "n045", "category": "code", "text": "Write a Python function that merges two sorted lists into a single sorted list without using `sort()`."}
+{"id": "n046", "category": "code", "text": "Explain what CORS (Cross-Origin Resource Sharing) is and why browsers enforce it."}
+{"id": "n047", "category": "code", "text": "Write a SQL query that returns employees who earn more than their manager from `employees(id, name, salary, manager_id)`."}
+{"id": "n048", "category": "code", "text": "What is the difference between shallow copy and deep copy in Python?"}
+{"id": "n049", "category": "code", "text": "Explain how binary search works and state its preconditions."}
+{"id": "n050", "category": "code", "text": "Write a Python decorator that measures and prints the execution time of a function."}
+{"id": "n051", "category": "factual", "text": "Explain how photosynthesis converts sunlight, water, and carbon dioxide into glucose and oxygen."}
+{"id": "n052", "category": "factual", "text": "What are the three main types of rocks in the rock cycle, and how does each form?"}
+{"id": "n053", "category": "factual", "text": "Describe the primary functions of the human liver."}
+{"id": "n054", "category": "factual", "text": "What is the difference between meiosis and mitosis?"}
+{"id": "n055", "category": "factual", "text": "How does a refrigerator remove heat from its interior?"}
+{"id": "n056", "category": "factual", "text": "List the planets of the solar system in order from the Sun and note which are terrestrial."}
+{"id": "n057", "category": "factual", "text": "What caused the fall of the Western Roman Empire? Summarize three major factors."}
+{"id": "n058", "category": "factual", "text": "Explain how a transformer (electrical) steps voltage up or down."}
+{"id": "n059", "category": "factual", "text": "What is the difference between weather and climate?"}
+{"id": "n060", "category": "factual", "text": "Describe the structure and role of DNA in cellular replication."}
+{"id": "n061", "category": "factual", "text": "How do vaccines train the immune system to recognize pathogens?"}
+{"id": "n062", "category": "factual", "text": "Explain the economic concept of comparative advantage with a brief two-country example."}
+{"id": "n063", "category": "factual", "text": "What is the Coriolis effect and how does it influence global wind patterns?"}
+{"id": "n064", "category": "factual", "text": "Describe the difference between ionic and covalent chemical bonds."}
+{"id": "n065", "category": "factual", "text": "How does the Global Positioning System (GPS) determine a receiver's location?"}
+{"id": "n066", "category": "factual", "text": "What were the key provisions of the Treaty of Westphalia (1648)?"}
+{"id": "n067", "category": "factual", "text": "Explain how sound waves travel through air and why sound cannot travel through a vacuum."}
+{"id": "n068", "category": "factual", "text": "What is the role of the Federal Reserve's open market operations in monetary policy?"}
+{"id": "n069", "category": "factual", "text": "Describe the stages of the water cycle."}
+{"id": "n070", "category": "factual", "text": "How does an optical fiber transmit data over long distances?"}
+{"id": "n071", "category": "factual", "text": "What is the difference between renewable and non-renewable energy sources? Give two examples of each."}
+{"id": "n072", "category": "factual", "text": "Explain how plate tectonics leads to the formation of mountain ranges."}
+{"id": "n073", "category": "factual", "text": "What is the function of red blood cells, white blood cells, and platelets?"}
+{"id": "n074", "category": "factual", "text": "Describe how the printing press changed European literacy and publishing in the 15th and 16th centuries."}
+{"id": "n075", "category": "factual", "text": "Explain the greenhouse effect in Earth's atmosphere."}
+{"id": "n076", "category": "edit", "text": "Summarize the following paragraph in two sentences: 'Urban trees provide shade that lowers ambient air temperatures by up to several degrees Celsius during summer heatwaves. They also intercept rainfall, reducing stormwater runoff into municipal drainage systems. In addition, street canopies filter airborne particulate matter and improve local air quality.'"}
+{"id": "n077", "category": "edit", "text": "Rewrite this sentence in plain, concise English: 'In light of the fact that the quarterly inventory audit was not completed prior to the deadline, it will be necessary for the logistics team to postpone the warehouse reorganization.'"}
+{"id": "n078", "category": "edit", "text": "Convert the following notes into a 3-bullet meeting summary: 'Met Tuesday 10am. API migration moved to May 14 due to schema tests. Priya owns rollback script. Next sync Friday.'"}
+{"id": "n079", "category": "edit", "text": "Proofread and fix grammar errors in this sentence: 'Each of the engineers have submitted their final report before the committee convene tomorrow.'"}
+{"id": "n080", "category": "edit", "text": "Paraphrase this technical definition for a general audience: 'Latency is the time interval between the stimulation and response, or between a request being sent and the first byte of data being received.'"}
+{"id": "n081", "category": "edit", "text": "Extract the key dates and entities from this text as a JSON object: 'On March 12, 2024, Meridian Corp acquired Atlas Robotics in Boston for $42 million, with integration scheduled to conclude by November 1, 2024.'"}
+{"id": "n082", "category": "edit", "text": "Shorten this product description to under 25 words without losing key facts: 'The Model 400 portable espresso maker weighs 450 grams, operates manually without batteries, generates 15 bars of pressure, and fits standard ground coffee or capsules.'"}
+{"id": "n083", "category": "edit", "text": "Rewrite this passive-voice paragraph in active voice: 'The bridge was inspected by county engineers last Monday. Several corroded bolts were replaced by the maintenance crew, and the inspection log was filed with the transport department.'"}
+{"id": "n084", "category": "edit", "text": "Combine these three short sentences into one smooth sentence: 'The library opened in 1912. It was designed by architect Clara Webb. It still houses over 80,000 volumes.'"}
+{"id": "n085", "category": "edit", "text": "Summarize the main contrast in this text in one sentence: 'While lithium-ion batteries offer high energy density suitable for electric vehicles and laptops, sodium-ion batteries rely on more abundant raw materials and perform better in cold temperatures at the cost of lower energy density.'"}
+{"id": "n086", "category": "edit", "text": "Format the following raw data as a clean Markdown table: 'Q1 Revenue 1.2M Cost 0.8M; Q2 Revenue 1.5M Cost 0.9M; Q3 Revenue 1.4M Cost 0.85M.'"}
+{"id": "n087", "category": "edit", "text": "Translate this casual note into a formal business email opening: 'Hey Sam, just checking in to see if you got a chance to look at the revised contract we sent over last week.'"}
+{"id": "n088", "category": "edit", "text": "Identify and remove redundant phrases from this sentence: 'At this present point in time, we are currently in the process of reviewing all past historical records.'"}
+{"id": "n089", "category": "edit", "text": "Write a one-sentence title for this abstract: 'We evaluate three irrigation schedules on winter wheat across four arid test plots over two growing seasons, finding that drip irrigation at 60% soil moisture depletion maintains yield while reducing water use by 28%.'"}
+{"id": "n090", "category": "edit", "text": "Turn these instructions into numbered steps: 'First preheat the oven to 180C, then grease an 8-inch pan, mix the dry ingredients in a bowl, whisk in the milk and eggs until smooth, pour the batter into the pan, and bake for 30 minutes.'"}
+{"id": "n091", "category": "edit", "text": "Clarify the ambiguous pronoun in this sentence by rewriting it two ways: 'When Marcus handed the blueprint to Devon, he noticed a measurement error.'"}
+{"id": "n092", "category": "edit", "text": "Condense this bio to two sentences: 'Dr. Elena Rostova is a marine biologist at Pacific University. She earned her PhD in 2015 from Dalhousie University. Her research focuses on kelp forest restoration along temperate coastlines. She has published over forty peer-reviewed papers.'"}
+{"id": "n093", "category": "edit", "text": "Rewrite this error message so it is clear and actionable for an end user: 'ERR_409_CONFLICT: Resource state version mismatch on PUT /v2/docs/8841.'"}
+{"id": "n094", "category": "edit", "text": "List three keywords that best describe this text: 'Acoustic telemetry tags attached to juvenile salmon allow researchers to track migration timing, estuary residence duration, and survival rates past hydroelectric dams.'"}
+{"id": "n095", "category": "edit", "text": "Fix punctuation and capitalization in this sentence: 'after visiting kyoto osaka and nara last autumn we took the shinkansen back to tokyo'"}
+{"id": "n096", "category": "edit", "text": "Summarize this policy clause in plain language: 'Subscriptions renew automatically at the end of each billing cycle unless canceled at least 48 hours prior to the renewal date via account settings.'"}
+{"id": "n097", "category": "edit", "text": "Convert this bulleted list into a single coherent paragraph: '- Solar panel costs fell 80% over the past decade. - Utility-scale storage is expanding rapidly. - Grid interconnection queues remain the main bottleneck.'"}
+{"id": "n098", "category": "edit", "text": "Rewrite this sentence to avoid jargon: 'We need to leverage cross-functional synergies to operationalize our Q4 go-to-market deliverables.'"}
+{"id": "n099", "category": "edit", "text": "Check this paragraph for factual consistency (identify the contradiction): 'The marathon starts at 7:00 AM and finishes at the harbor. Runners have a strict 6-hour cutoff, meaning the course closes at 2:00 PM.'"}
+{"id": "n100", "category": "edit", "text": "Write a concise 2-sentence abstract for a report comparing remote, hybrid, and in-office work policies across 50 mid-sized software firms."}

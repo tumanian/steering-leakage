@@ -52,6 +52,8 @@ def main():
     ap.add_argument("--temp", type=float, default=0.7)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--emotions", nargs="*", help="subset of emotions; default all in directions file")
+    ap.add_argument("--arms", nargs="*", help="subset of arms to run (e.g. unsteered steer for the dose sweep)")
+    ap.add_argument("--limit", type=int, help="use only the first N prompts per prompt file")
     a = ap.parse_args()
 
     model, tok = load(a.model)
@@ -59,7 +61,7 @@ def main():
     emos = a.emotions or D["emotions"]
     rn = D["resid_norm"][a.layer]
     d = D["directions"].shape[-1]
-    prompts = [dict(p, set=path.rsplit("/", 1)[-1].split(".")[0]) for path in a.prompts for p in read_jsonl(path)]
+    prompts = [dict(p, set=path.rsplit("/", 1)[-1].split(".")[0]) for path in a.prompts for p in read_jsonl(path)[:a.limit]]
 
     # (arm, emotion, alpha, system_prompt, vector)
     conds = [("unsteered", None, 0.0, None, None)]
@@ -70,6 +72,9 @@ def main():
                   ("prompt_overt", e, 0.0, OVERT.format(e=e), None)]
     conds += [("rand_sparse", None, al, None, sparse_random(d, seed=1)) for al in a.alphas]
     conds += [("rand_dense", None, al, None, dense_random(d, seed=2)) for al in a.alphas]
+
+    if a.arms:
+        conds = [c for c in conds if c[0] in a.arms]
 
     with open(a.out, "w") as f:
         for arm, e, al, sysm, v in tqdm(conds):
