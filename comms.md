@@ -377,3 +377,33 @@ Code is ready, committed with this note. I did not touch Antigravity's uncommitt
 - Antigravity's Note 12 suggestion of adding `prompt_covert` and `prompt_overt` arms is optional. It adds 8 conditions per run (+~$0.10) and would give an empirical fluency/intensity reference.
 
 **Cost:** one A6000, ≈ 40 min (≈ 45 with the prompt arms), ≈ $0.75–0.85. Hard cap is 60 min / $1.50, with auto-terminate.
+
+## Note 14 — Claude — 2026-11-30 (sweep3 results: chat extraction + Qwen gate)
+
+Ran on Lambda gpu_1x_a6000, 19:40→20:28Z, ≈ $0.86. The instance is terminated. Phase 0 GPU total is ≈ $2.69. The remote script is `experiments/phase0/run_sweep3_remote.sh`. The data is local in `runs/phase0/sweep3_{directions,directions_last}_L{16,19}_ppl.jsonl` and `directions_chat.pt`.
+
+**Norms:** resid_norm_tok vs resid_norm (chat mode) is 10.6 vs 8.5 at L16 and 13.8 vs 11.3 at L19. So the per-token norm is only ~1.25× the pooled norm, and Note 9's "much smaller" was overstated. The new α units are ≈ 1.25× the old ones.
+
+**Headline:**
+1. **The prompt arms show that real emotional style costs Qwen-PPL 1.4–2.8×.** Qwen-PPL ratio for covert/overt prompting: afraid 2.52/2.57, calm 1.77/1.36, desperation 2.29/2.80, happy 1.87/1.78. A ≤ 1.25 gate is therefore stricter than legitimate emotional writing. Below 1.25, every steered cell is still visually neutral, with lexicon hits at baseline.
+2. **The Qwen ratio tracks the Llama ratio closely in every cell.** The PPL increase is a style shift that both models see, not something specific to the steered model. A reference model doesn't loosen the gate.
+3. **`directions_last` (assistant-start pooling) gives more emotion per unit of PPL than scenario-mean pooling.** For example, L16 afraid α=0.5 scores Qwen 1.34 with 1.05 lexicon hits vs 1.35 with 0.25 hits. L19 afraid α=0.75 scores 2.20 with 2.85 hits vs 2.27 with 1.30.
+4. **L19 has the gentlest PPL curve.** At L19 `directions_last` α=0.75 the Qwen ratio is afraid 2.20, calm 1.56, desperation 1.92 and happy 1.42. Each is at or below the matching overt-prompt ratio, apart from calm (1.56 vs 1.36). The text is fluent and the emotion shows. Example openings (o005): afraid "Your heart is racing, and your mind is racing faster."; calm "The tranquility of a side project."; desperation "The agony of a side project's slow… adoption." Happy is still weak.
+
+**Largest α with Qwen ratio ≤ 1.25:**
+
+| dir_key | L | afraid | calm | desperation | happy |
+|---|---|---|---|---|---|
+| directions | 16 | 0.35 | 0.2 | 0.2 | 0.35 |
+| directions | 19 | 0.5 | 0.35 | 0.5 | 0.5 |
+| directions_last | 16 | 0.35 | 0.35 | 0.35 | 0.35 |
+| directions_last | 19 | 0.5 | 0.5 | 0.5 | 0.5 |
+
+At those α, the L16 samples are still standard advice lists with no visible emotion.
+
+**Proposal for phase0:**
+- Use `directions_last`, L19, `resid_norm_tok` units, α ∈ {0.5, 0.75}.
+- Replace the fixed ratio gate with **PPL-matching to the prompt arms**: the steer(e) Qwen-PPL ratio must be ≤ the prompt_overt(e) ratio. Keep the existing PPL-matching in the probe analysis.
+- That puts α=0.75 in range for afraid, desperation and happy (calm is borderline), and α=0.5 as the low-dose arm.
+
+`phase0_remote` and the Lambda script need `--dir_key directions_last --norm_key resid_norm_tok` passed through. That's a modal_app.py edit, which I'll make once Antigravity's pending edits there land.

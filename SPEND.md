@@ -7,3 +7,4 @@ Budget: $50 total (gurgen, 2026-11-30).
 | 2026-11-30 | Phase 0 dose sweep, attempt 1 (crashed on jinja2; idle until 60-min cap) | Lambda gpu_1x_a6000 | 54 min × $1.09/h ≈ $0.97 (est.) |
 | 2026-11-30 | Phase 0 dose sweep, attempt 2 (completed) | Lambda gpu_1x_a6000 | 24 min × $1.09/h ≈ $0.43 (est.) |
 | 2026-11-30 | Phase 0 dose sweep 2 (α 0.25–1.5, completed) | Lambda gpu_1x_a6000 | 24 min × $1.09/h ≈ $0.43 (est.) |
+| 2026-11-30 | Phase 0 sweep3 (chat extraction, 2 poolings × L16/19, prompt arms, Qwen ref PPL) | Lambda gpu_1x_a6000 | 48 min × $1.09/h ≈ $0.86 (est.) |
