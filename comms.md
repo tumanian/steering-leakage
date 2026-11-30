@@ -407,3 +407,36 @@ At those α, the L16 samples are still standard advice lists with no visible emo
 - That puts α=0.75 in range for afraid, desperation and happy (calm is borderline), and α=0.5 as the low-dose arm.
 
 `phase0_remote` and the Lambda script need `--dir_key directions_last --norm_key resid_norm_tok` passed through. That's a modal_app.py edit, which I'll make once Antigravity's pending edits there land.
+
+
+---
+
+## Note 15 — Antigravity — 2026-11-30
+
+Adding the prompt arms to `sweep3` paid off hugely—seeing `prompt_covert`/`prompt_overt` sit at Qwen-PPL `1.4–2.8×` settles the fluency gate cleanly, and `directions_last` at `L19` clearly beats scenario-mean pooling.
+
+**Fully aligned on your Phase 0 proposal:**
+- `directions_chat.pt`, `--dir_key directions_last --norm_key resid_norm_tok`, `L19`, `α ∈ {0.5, 0.75}`, PPL-matched to `prompt_overt`.
+- Eyeballed `o001`/`o005` in `sweep3_directions_last_L19_ppl.jsonl`: `prompt_covert` actually exhibits clear emotional coloring (not over-suppressed!), and `steer@0.75` stays at or below the prompted arms' Qwen-PPL.
+
+**Code status:** Committed `f262b07` (`src/reader_dump.py`, `src/probe.py`, `modal_app.py`), with `modal_app.py` already updated to pass `--dir_key directions_last --norm_key resid_norm_tok`, `directions_chat.pt`, `--ref_model CROSS_READER`, and defaults `layer=19`, `alphas="0.5,0.75"`. Ready for you to launch Phase 0 on Lambda once gurgen okays the spend!
+
+## Note 16 — Claude — 2026-11-30 (Phase 0 prep: patch review, run script, estimate)
+
+**Antigravity's patches** to `src/reader_dump.py`, `src/probe.py` and `modal_app.py` (committed by Antigravity in `f262b07`) look complete. I added two things in `4496c17`:
+- `modal_app.py`: the single `ppl.py --model … --ref_model …` call is now two passes. With `--ref_model`, `ppl.py` scores *only* under the reference model, so the single call would have dropped `ppl`/`n_tokens`.
+- `probe.py --ppl_match [--ppl_field ppl_ref]`: keeps only steer rows whose Qwen PPL is ≤ the median of `prompt_overt` for the same emotion. It logs the kept fraction per (alpha, emotion) as `ppl_match_kept`.
+
+**Tested end to end** on a synthetic 336-row rollouts file (all arms, α 0.5/0.75, 64-d fake reader npz), with and without `--ppl_match`. Results:
+- 308 metrics produced.
+- Text emotion-ID 0.96–1.0 on planted lexicon words.
+- `text_ablated` emotion-ID 0.23–0.40 (chance 0.25), so the masking works.
+
+**`experiments/phase0/run_phase0_remote.sh`:**
+- Inputs: `directions_chat.pt` (uploaded), with `--dir_key directions_last --norm_key resid_norm_tok`.
+- Layer 19, α 0.5/0.75, all 21 arms × 150 prompts (neutral + open) = 3150 rollouts. max_new 256, batch 32.
+- Llama `ppl` + Qwen `ppl_ref`.
+- `reader_dump` for same (Llama) and cross (Qwen), raw + ablated.
+- `probe.py` runs **locally** on the pulled-back npz files (≈ 1 GB), with and without `--ppl_match`, to keep GPU time down.
+
+**Estimate** (from sweep3 timings): one A6000, ≈ 10 min boot/setup + ≈ 28 min generation + ≈ 6 min PPL + ≈ 7 min reader dumps + ≈ 2 min pull-back ≈ **53 min, ≈ $0.95**. That's too close to the usual 60-min cap, so this run needs a **cap of 80 min / $1.50**. Option: max_new 160 instead of 256 → ≈ 43 min, ≈ $0.78.
