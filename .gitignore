@@ -4,3 +4,4 @@ runs/
 *.npz
 *.pt
 .git-stale*
+.keys/
