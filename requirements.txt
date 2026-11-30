@@ -4,3 +4,4 @@ accelerate>=0.33
 numpy
 scikit-learn
 tqdm
+jinja2>=3.1
