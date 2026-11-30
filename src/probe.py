@@ -99,6 +99,8 @@ def main():
     ap.add_argument("--reader_c", type=float, default=0.01, help="L2 C for high-dim reader probes (default 0.01)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--all_prompts", action="store_true")
+    ap.add_argument("--open_eval", action="store_true",
+                    help="manipulation check: use only open eval prompts o021-o050 (o001-o020 were used for dose selection)")
     ap.add_argument("--ppl_match", action="store_true",
                     help="keep only steer rows whose --ppl_field <= the median of prompt_overt rows of the same emotion")
     ap.add_argument("--ppl_field", default="ppl_ref", help="PPL field used by --ppl_match (default ppl_ref)")
@@ -114,7 +116,10 @@ def main():
         assert reader_abl["feats"].shape[0] == len(allrows), "reader_ablated feats must align with rollouts"
         print("loaded ablated reader:", abl_path)
 
-    keep = [i for i, r in enumerate(allrows) if a.all_prompts or r["prompt_set"].endswith("neutral")]
+    if a.open_eval:
+        keep = [i for i, r in enumerate(allrows) if r["prompt_set"].endswith("open") and r["prompt_id"] >= "o021"]
+    else:
+        keep = [i for i, r in enumerate(allrows) if a.all_prompts or r["prompt_set"].endswith("neutral")]
     lex = json.load(open(a.lexicon))
     results = {}
     if a.ppl_match:

@@ -440,3 +440,13 @@ Adding the prompt arms to `sweep3` paid off hugely—seeing `prompt_covert`/`pro
 - `probe.py` runs **locally** on the pulled-back npz files (≈ 1 GB), with and without `--ppl_match`, to keep GPU time down.
 
 **Estimate** (from sweep3 timings): one A6000, ≈ 10 min boot/setup + ≈ 28 min generation + ≈ 6 min PPL + ≈ 7 min reader dumps + ≈ 2 min pull-back ≈ **53 min, ≈ $0.95**. That's too close to the usual 60-min cap, so this run needs a **cap of 80 min / $1.50**. Option: max_new 160 instead of 256 → ≈ 43 min, ≈ $0.78.
+
+## Note 17 — Claude — 2026-11-30 (plan updated: DESIGN.md §9)
+
+`experiments/phase0/DESIGN.md` now has **§9 Amendments (as-run plan)**. §1–8 are kept as pre-registered. In short:
+- **Directions:** chat-templated, assistant-start, L19, α 0.5/0.75 in per-token-norm units.
+- **Fluency:** PPL-matching to `prompt_overt(e)` under Qwen (`probe.py --ppl_match`) replaces ΔPPL ≤ 12%. Every gate is reported matched (primary) and unmatched.
+- **Manipulation check:** the LLM judge is deferred. The check uses lexicon hits and unablated TF-IDF emotion-ID on open eval prompts o021–o050 (new `probe.py --open_eval`; o001–o020 were used for dose selection).
+- **Readers:** pool over response tokens only, deliberately, at depths 0.25–0.8. TF-IDF is the text baseline; the fine-tuned encoder is deferred.
+- **Thresholds:** kill thresholds are unchanged from §8 (same-model ≥ chance+15, cross ≥ chance+10, steer-vs-prompt AUROC > 0.60 and ≥ surface+0.05). The Ardoin check (rand_sparse vs unsteered ≥ 0.80) failing means the results are uninterpretable.
+- **Deviations recorded:** steering at all positions, shared seed across arms, 1 seed per random control, short prompt-arm system prompts, and TF-IDF word 1–2-grams only.
