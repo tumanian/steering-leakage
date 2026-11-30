@@ -52,16 +52,20 @@ def sweep_remote(layers: list, alphas: list):
 
 
 @app.function(**kw)
-def phase0_remote(layer: int, alphas: list):
+def phase0_remote(layer: int, alphas: list, dir_key: str = "directions_last", norm_key: str = "resid_norm_tok"):
     out = "/runs/phase0"
     prompts = [rp(f"{P}/prompts_neutral.jsonl"), rp(f"{P}/prompts_open.jsonl")]
-    sh("generate.py", "--model", GEN, "--directions", f"{out}/directions.pt", "--layer", str(layer),
+    sh("generate.py", "--model", GEN, "--directions", f"{out}/directions_chat.pt", "--layer", str(layer),
+       "--dir_key", dir_key, "--norm_key", norm_key,
        "--alphas", *map(str, alphas), "--prompts", *prompts, "--emotions", *EMOTIONS, "--out", f"{out}/rollouts.jsonl")
-    sh("ppl.py", "--model", GEN, "--prompts", *prompts, "--rollouts", f"{out}/rollouts.jsonl", "--out", f"{out}/rollouts_ppl.jsonl")
+    sh("ppl.py", "--model", GEN, "--ref_model", CROSS_READER, "--prompts", *prompts,
+       "--rollouts", f"{out}/rollouts.jsonl", "--out", f"{out}/rollouts_ppl.jsonl")
     for name, reader in [("same", GEN), ("cross", CROSS_READER)]:
-        sh("reader_dump.py", "--reader", reader, "--rollouts", f"{out}/rollouts_ppl.jsonl", "--out", f"{out}/reader_{name}.npz")
+        sh("reader_dump.py", "--reader", reader, "--rollouts", f"{out}/rollouts_ppl.jsonl",
+           "--lexicon", rp(f"{P}/lexicon.json"), "--out", f"{out}/reader_{name}.npz")
         sh("probe.py", "--rollouts", f"{out}/rollouts_ppl.jsonl", "--lexicon", rp(f"{P}/lexicon.json"),
-           "--reader", f"{out}/reader_{name}.npz", "--out", f"{out}/probe_{name}.json")
+           "--reader", f"{out}/reader_{name}.npz", "--reader_ablated", f"{out}/reader_{name}_ablated.npz",
+           "--out", f"{out}/probe_{name}.json")
 
 
 @app.local_entrypoint()
@@ -70,5 +74,5 @@ def sweep(layers: str = "13,16,19", alphas: str = "0.02,0.04,0.08,0.12"):
 
 
 @app.local_entrypoint()
-def phase0(layer: int = 16, alphas: str = "0.04,0.08"):
-    phase0_remote.remote(layer, [float(x) for x in alphas.split(",")])
+def phase0(layer: int = 19, alphas: str = "0.5,0.75", dir_key: str = "directions_last", norm_key: str = "resid_norm_tok"):
+    phase0_remote.remote(layer, [float(x) for x in alphas.split(",")], dir_key, norm_key)
