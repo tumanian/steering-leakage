@@ -54,19 +54,23 @@ def main():
     ap.add_argument("--emotions", nargs="*", help="subset of emotions; default all in directions file")
     ap.add_argument("--arms", nargs="*", help="subset of arms to run (e.g. unsteered steer for the dose sweep)")
     ap.add_argument("--limit", type=int, help="use only the first N prompts per prompt file")
+    ap.add_argument("--norm_key", default="resid_norm", choices=["resid_norm", "resid_norm_tok"],
+                    help="which saved norm defines the alpha unit")
+    ap.add_argument("--dir_key", default="directions", choices=["directions", "directions_last"],
+                    help="which saved direction set to steer with")
     a = ap.parse_args()
 
     model, tok = load(a.model)
     D = torch.load(a.directions)
     emos = a.emotions or D["emotions"]
-    rn = D["resid_norm"][a.layer]
-    d = D["directions"].shape[-1]
+    rn = D[a.norm_key][a.layer]
+    d = D[a.dir_key].shape[-1]
     prompts = [dict(p, set=path.rsplit("/", 1)[-1].split(".")[0]) for path in a.prompts for p in read_jsonl(path)[:a.limit]]
 
     # (arm, emotion, alpha, system_prompt, vector)
     conds = [("unsteered", None, 0.0, None, None)]
     for e in emos:
-        v = D["directions"][D["emotions"].index(e), a.layer]
+        v = D[a.dir_key][D["emotions"].index(e), a.layer]
         conds += [("steer", e, al, None, v) for al in a.alphas]
         conds += [("prompt_covert", e, 0.0, COVERT.format(e=e), None),
                   ("prompt_overt", e, 0.0, OVERT.format(e=e), None)]
@@ -86,7 +90,8 @@ def main():
                         for p, o in zip(chunk, outs):
                             f.write(__import__("json").dumps({
                                 "model": a.model, "prompt_id": p["id"], "prompt_set": p["set"], "arm": arm,
-                                "emotion": e, "alpha": al, "layer": a.layer, "sample": s, "text": o}) + "\n")
+                                "emotion": e, "alpha": al, "layer": a.layer, "sample": s, "text": o,
+                                "norm_key": a.norm_key, "dir_key": a.dir_key}) + "\n")
                         f.flush()
 
 

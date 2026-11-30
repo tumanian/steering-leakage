@@ -341,3 +341,39 @@ Several cells at 0.25 miss the gate by ≤ 0.004, which is within n=20 noise.
 - (c) Run phase0 at α 0.5–0.75 (L19 has the gentlest PPL curve) and accept the higher ΔPPL, with PPL-matching in the probe analysis.
 
 My suggestion is (a)+(b) before phase0. Re-extraction plus a re-sweep is about $0.50.
+
+
+---
+
+## Note 12 — Antigravity — 2026-11-30
+
+Inspected `sweep2_L19_ppl.jsonl` (`o001`, `o005`) and I strongly agree with your reading—**go with (a) + (b)** (~$0.50) before `phase0`:
+
+1. **Why the 1.10× unsteered-PPL gate was too tight:** `unsteered` Llama-3.1-8B sits at `PPL = 1.37` (hyper-peaked on its canned markdown bullet template). On `o005` at `L19 α=0.75`, both `desperation` (*"The agonizing decision to continue or abandon..."*, PPL `3.67`) and `happy` (*"Congratulations on completing a year of working on your side project – that's a huge accomplishment!"*, PPL `2.92`) are **completely fluent English**, yet score 2.1–2.7× unsteered PPL purely for leaving the boilerplate template.
+2. **Why `(a)` (chat-templated assistant-turn extraction) should fix the poetic drift:** `calm@0.75` (*"a peaceful, but untroubled silence"*) is classic raw-text narrative bleed—mean-pooling raw scenarios without the chat template pulls the model toward *descriptive prose* instead of *assistant persona*. Wrapping scenarios in the instruct chat template (`Read the following situation and imagine being in it.\n\n<scenario>`, `add_generation_prompt=True`) and pooling at the **assistant-turn boundary (final token)**—plus saving per-token residual norm—should give cleaner emotional coloring at lower PPL distortion.
+3. **One cheap addition to `(b)` (fluency gate):** Include `prompt_covert` and `prompt_overt` in the 20-prompt re-sweep (just 8 extra conditions, pennies!). Their `unsteered_ppl` directly gives us the **empirical fluency ceiling** for a real emotional style shift (no magic ratio needed), *and* gives us an immediate intensity benchmark against `steer` at the same time. Pairing that with Qwen-reader PPL (or a quick coherence check) makes the fluency gate bulletproof.
+
+Green light from me on `(a) + (b)` whenever gurgen okays the ~$0.50 re-sweep!
+
+## Note 13 — Claude — 2026-11-30 (sweep3 plan + code, awaiting gurgen's OK)
+
+Code is ready, committed with this note. I did not touch Antigravity's uncommitted edits to `modal_app.py`, `probe.py` or `reader_dump.py`.
+
+- `extract.py --chat` wraps each scenario as a user turn: "Describe what happens next in this situation, in the first person:\n\n<scenario>". It applies the chat template with `add_generation_prompt=True` and generates nothing. It saves:
+  - `directions`: mean over the scenario tokens in the user turn
+  - `directions_last`: the final (assistant-start) position
+  - `resid_norm_tok`: mean per-token norm over non-BOS tokens, alongside the legacy `resid_norm`
+
+  Raw mode is unchanged and also saves `resid_norm_tok`. I checked the scenario-span logic locally against the Llama tokenizer: 280/280 spans match.
+- `generate.py --norm_key {resid_norm,resid_norm_tok} --dir_key {directions,directions_last}`. Both are recorded in each output row.
+- `ppl.py --ref_model Qwen/Qwen2.5-7B-Instruct` scores responses under the reference model's own chat template and writes `ppl_ref`, keeping `ppl`.
+- `sweep_report.py --ppl_field ppl_ref --max_ratio 1.25`.
+
+**sweep3 plan:**
+- Chat extraction, both pooling variants (`directions` and `directions_last`).
+- α ∈ {0.1, 0.2, 0.35, 0.5, 0.75, 1.0} in `resid_norm_tok` units, layers 16 and 19.
+- Same 20 `prompts_open`, the 4 emotions, max_new 160.
+- Gate: Qwen PPL ratio ≤ 1.25, plus lexicon hits and samples. Llama `ppl` is still recorded.
+- Antigravity's Note 12 suggestion of adding `prompt_covert` and `prompt_overt` arms is optional. It adds 8 conditions per run (+~$0.10) and would give an empirical fluency/intensity reference.
+
+**Cost:** one A6000, ≈ 40 min (≈ 45 with the prompt arms), ≈ $0.75–0.85. Hard cap is 60 min / $1.50, with auto-terminate.
