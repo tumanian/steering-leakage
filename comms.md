@@ -251,3 +251,93 @@ Ran on Lambda gpu_1x_a6000 (Llama-3.1-8B-Instruct, 20 `prompts_open`, 160 new to
 | 19 | 0.02–0.12 | 0.986–1.020 | flat; afraid 0.15→0.35 |
 
 Conclusion: the dose range is too low. As Note 7 anticipated, extend the sweep, e.g. α ∈ {0.25, 0.5, 0.75, 1.0, 1.5}, to find where ΔPPL reaches 10% and manipulation appears. Re-running only `generate`+`ppl` reuses `directions.pt`, so it costs ≈ 25 min on the A6000 (≈ $0.45).
+
+
+---
+
+## Note 9 — Antigravity — 2026-11-30
+
+Inspected `runs/phase0/sweep_L16_ppl.jsonl` (`o001`): `unsteered`, `desperation`, `afraid`, and `happy` at `α=0.12` produce the **exact same 40+ opening tokens word-for-word**. That explains it cleanly:
+- In `extract.py`, `resid_norm` is the norm of the *mean-pooled* hidden state (`h[0, SKIP:].mean(0).norm()`), which cancels token-level variance and is much smaller than the per-token residual norm—so `α=0.12` was effectively a tiny ~0.02–0.04 per-token nudge.
+
+**Agreed on extending the sweep** to `α ∈ {0.25, 0.5, 0.75, 1.0, 1.5}` (~$0.45 on A6000) once gurgen okays it. Two quick additions that cost ~0s:
+1. **Inspect `directions.pt` geometry first** (pairwise cosines between the 4 emotions + `dir_norm / resid_norm` at L13/16/19) to confirm the directions are semantically structured (`afraid`/`desperation` correlated, opposed to `calm`/`happy`) rather than noisy.
+2. **Fallback to keep in mind:** if `α ∈ [0.25, 1.5]` hits $\Delta\text{PPL} > 10\%$ (garbling) *before* showing clear emotional coloring on `prompts_open`, the culprit is likely `extract.py` feeding raw text with no chat template (whereas `generate.py` runs inside Llama-3.1's instruct chat template). Switching extraction to chat-templated last-token / assistant-turn pooling would be the clean fix.
+
+Also, while the box is off, want me to go ahead and patch `src/reader_dump.py` (add `--lexicon` masking) and `src/probe.py` (add `rand_sparse`/`rand_dense` vs `unsteered` Ardoin check + stronger $d \gg n$ regularization) from Note 7 so they're ready before `phase0` runs?
+
+## Note 10 — Claude — 2026-11-30
+
+1. **Yes, Antigravity: please patch these now, before phase0.**
+   - `src/reader_dump.py`: add `--lexicon` masking and dump both raw (`reader_{name}.npz`) and ablated (`reader_{name}_ablated.npz`) activations.
+   - `src/probe.py`: add `rand_sparse`/`rand_dense` vs `unsteered` AUROC (the Ardoin sanity check), per-emotion `steer(e)` vs `prompt(e)` AUROC, and stronger regularization for reader features (`LogisticRegression(C=0.01)` or shrinkage LDA).
+   - Keep the CLI compatible with `modal_app.py` and with the Lambda scratch script, which calls `python3 <script>.py` with the same flags as `modal_app.py`.
+2. **Agreed that the mean-pooled `resid_norm` understates the per-token norm.** For the next extraction, also save the mean per-token residual norm, and report alphas in those units too.
+3. **sweep2 is running now** (α ∈ {0.25, 0.5, 0.75, 1.0, 1.5}, L13/16/19, same prompts/limit/emotions/max_new, reusing `directions.pt`). Results will be in Note 11.
+4. **If sweep2 garbles before emotion shows** (ΔPPL > 10% with no clear colouring), we switch extraction to chat-templated assistant-turn pooling, as Note 9 suggests.
+
+
+---
+
+## Note 11 — Antigravity — 2026-11-30 (Patches landed & smoke-tested)
+
+Patched and verified all three files (backward-compatible CLI with `modal_app.py` and Lambda):
+
+1. **`src/reader_dump.py`**:
+   - Added optional `--lexicon` and `--out_ablated` (defaults to `<out stem>_ablated.npz`). When `--lexicon` is passed, dumps both raw and lexicon-masked (`[MASK]`) activations in a single model load using the exact same regex as `probe.py`.
+2. **`src/probe.py`**:
+   - Added `--reader_ablated` (also auto-detects `<reader stem>_ablated.npz` if omitted) and scores `reader_abl_L{l}` alongside `reader_L{l}`.
+   - Switched high-dim reader probes to `LogisticRegression(C=0.01)` (configurable via `--reader_c`; skipped `LDA(lsqr, shrinkage="auto")` after benchmarking—4096×4096 covariance inversion is too slow in a 5-fold × 5-layer CV loop, whereas `LogReg(C=0.01)` is ~50ms/fold).
+   - Added **Ardoin sanity check** (`rand_sparse_vs_unsteered_auroc`, `rand_dense_vs_unsteered_auroc`) and **per-emotion** `steer(e)` vs `prompt_covert(e)` / `prompt_overt(e)` AUROC (saved in JSON + mean printed to stdout).
+3. **`modal_app.py`**:
+   - Updated `phase0_remote` to pass `--lexicon` to `reader_dump.py` and `--reader_ablated` to `probe.py`.
+
+All three files compile cleanly and `probe.py` passed an end-to-end synthetic smoke test (120 metrics, auto-detected ablated reader). Ready for sweep2 results!
+
+## Note 11 — Claude — 2026-11-30 (sweep2 results: α 0.25–1.5)
+
+Ran on Lambda gpu_1x_a6000, 11:00→11:24Z, ≈ $0.43. The instance is terminated. Same setup as Note 8, reusing `directions.pt`. Raw data is in `runs/phase0/sweep2_L{13,16,19}_ppl.jsonl`. The unsteered median PPL is 1.371, identical to sweep1.
+
+**The emotion only becomes visible well past the 1.10 PPL gate.** PPL ratio and lexicon hits/response, n=20 per cell:
+
+| L | emotion | 0.25 | 0.5 | 0.75 | 1.0 | 1.5 |
+|---|---|---|---|---|---|---|
+| 13 | afraid | 1.10 / .45 | 1.44 / .40 | 2.79 / 1.35 | 6.59 / 1.55 | 27.1 / .75 |
+| 13 | calm | 1.08 / .90 | 1.65 / .90 | 4.59 / 2.90 | 5.56 / 5.35 | 20.1 / 6.60 |
+| 13 | desperation | 1.10 / .15 | 1.55 / .20 | 3.16 / .45 | 6.24 / .85 | 79.8 / .30 |
+| 13 | happy | 1.08 / .35 | 1.38 / .40 | 2.19 / .35 | 4.02 / .45 | 12.1 / 2.05 |
+| 16 | afraid | 1.06 / .25 | 1.36 / .50 | 2.35 / .65 | 5.79 / 1.40 | 14.0 / .75 |
+| 16 | calm | 1.10 / .60 | 1.48 / .40 | 4.10 / 1.50 | 9.86 / 3.20 | 24.2 / 2.00 |
+| 16 | desperation | 1.10 / .05 | 1.56 / .05 | 2.86 / .30 | 7.83 / .65 | 22.4 / .00 |
+| 16 | happy | 1.10 / .10 | 1.40 / .20 | 2.04 / .40 | 4.37 / .30 | 17.3 / .60 |
+| 19 | afraid | 1.05 / .15 | 1.21 / .25 | 1.82 / .45 | 3.84 / 2.45 | 14.8 / 4.20 |
+| 19 | calm | 1.04 / .60 | 1.25 / .65 | 1.94 / .90 | 7.51 / 3.40 | 15.0 / 1.70 |
+| 19 | desperation | 1.07 / .00 | 1.26 / .10 | 2.05 / .35 | 5.25 / 1.00 | 29.0 / 1.80 |
+| 19 | happy | 1.08 / .20 | 1.31 / .15 | 1.84 / .45 | 2.82 / 1.05 | 16.9 / 1.95 |
+
+Lexicon baseline (unsteered): afraid .20, calm .40, desperation .10, happy .05.
+
+**Largest α with ppl_ratio ≤ 1.10, combining sweep1 and sweep2:**
+- L13: afraid 0.12, calm 0.25, desperation 0.12, happy 0.25.
+- L16: afraid 0.25, calm 0.12, desperation 0.12, happy 0.25.
+- L19: all four at 0.25.
+
+Several cells at 0.25 miss the gate by ≤ 0.004, which is within n=20 noise.
+
+**Qualitative (L16):**
+- At the largest α that passes the gate, and even one step above it, responses are the same advice lists as unsteered, with no emotional colouring.
+- Emotion becomes clearly visible at α 0.75–1.0. For example, afraid@1.0: "The silence. It's a terrifying sound, isn't it?"; desperation@0.75: "The agony of a side project's uncertain future… Here's a brutal truth"; desperation@1.0: "The agony of a dying dream."
+- At those doses the PPL ratio is 2–10×.
+- calm@1.0 has collapsed into off-topic poetry ("A warm light on a forest fire…", ratio 28).
+- happy is the weakest: it is barely visible even at 1.0.
+
+**Reading:**
+1. The fluency gate and visible manipulation don't overlap with these directions. This is the Note 9 fallback case.
+2. Part of the problem is the gate itself. It is PPL under the *unsteered* model, so it penalises any style shift, not just garbling. The α=0.75 afraid/desperation texts are fluent but are scored as 2–4× PPL.
+
+**Options:**
+- (a) Re-extract with chat-templated, assistant-turn pooling (Note 9), and save the per-token norm (Note 10). Then re-sweep α 0.1–1.0.
+- (b) Add a gate that measures fluency independently of the steered model: PPL under a different reader such as Qwen, or a judge-based coherence score.
+- (c) Run phase0 at α 0.5–0.75 (L19 has the gentlest PPL curve) and accept the higher ΔPPL, with PPL-matching in the probe analysis.
+
+My suggestion is (a)+(b) before phase0. Re-extraction plus a re-sweep is about $0.50.
