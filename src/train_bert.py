@@ -1,0 +1,146 @@
+"""Fine-tune a text encoder (ModernBERT, DeBERTa, ByT5 encoder, ...) to classify Phase 1 responses.
+
+Mean-pooled encoder states -> linear head. Trains on split `train`, selects the epoch with the best `val`
+metric (AUROC for binary tasks, accuracy for emotion4), then writes scores for every non-train row
+(val, val_seen, test, test_seen) to --out (jsonl: {"idx", "split", "task", "score"| "logits"}).
+
+Text is fed raw (no stripping or normalization). --mask_lexicon replaces lexicon words with [MASK] first.
+ModernBERT needs transformers >= 4.48 (use a separate env from generation, which pins 4.46.3).
+
+Usage: python src/train_bert.py --rollouts runs/phase1/rollouts.jsonl --task steer_vs_unsteered \
+          --model answerdotai/ModernBERT-base --out runs/phase1/pred_modernbert_steer.jsonl
+"""
+import argparse, json, math, random, re
+import numpy as np
+import torch
+import torch.nn as nn
+from sklearn.metrics import roc_auc_score
+from transformers import AutoModel, AutoTokenizer, AutoConfig
+from splits import split, label, N_CLASSES
+
+
+class Clf(nn.Module):
+    def __init__(self, name, n_out):
+        super().__init__()
+        cfg = AutoConfig.from_pretrained(name)
+        if cfg.model_type in ("t5", "mt5", "umt5"):
+            from transformers import T5EncoderModel
+            self.enc = T5EncoderModel.from_pretrained(name)
+        else:
+            self.enc = AutoModel.from_pretrained(name)
+        self.head = nn.Linear(self.enc.config.hidden_size if hasattr(self.enc.config, "hidden_size")
+                              else self.enc.config.d_model, n_out)
+
+    def forward(self, input_ids, attention_mask):
+        h = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+        m = attention_mask.unsqueeze(-1).to(h.dtype)
+        return self.head(((h * m).sum(1) / m.sum(1).clamp(min=1)).float())
+
+
+def mask_texts(texts, lexicon_path):
+    lex = json.load(open(lexicon_path))
+    words = sorted({w.lower() for ws in lex.values() for w in ws}, key=len, reverse=True)
+    pat = re.compile(r"\b(" + "|".join(map(re.escape, words)) + r")\w*\b", re.I)
+    return [pat.sub("[MASK]", t) for t in texts]
+
+
+def batches(idx, bs, shuffle):
+    idx = list(idx)
+    if shuffle:
+        random.shuffle(idx)
+    for i in range(0, len(idx), bs):
+        yield idx[i:i + bs]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--rollouts", required=True)
+    ap.add_argument("--task", required=True)
+    ap.add_argument("--model", default="answerdotai/ModernBERT-base")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--max_len", type=int, default=512)
+    ap.add_argument("--epochs", type=int, default=3)
+    ap.add_argument("--lr", type=float, default=3e-5)
+    ap.add_argument("--bs", type=int, default=32)
+    ap.add_argument("--mask_lexicon", help="lexicon.json; mask emotion words before tokenization")
+    ap.add_argument("--max_train", type=int, help="cap number of training rows (debug)")
+    ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args()
+    random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+
+    rows = [json.loads(l) for l in open(a.rollouts)]
+    texts = [r["text"] for r in rows]
+    if a.mask_lexicon:
+        texts = mask_texts(texts, a.mask_lexicon)
+    y = {i: label(r, a.task) for i, r in enumerate(rows)}
+    y = {i: v for i, v in y.items() if v is not None}
+    sp = {i: split(rows[i]) for i in y}
+    tr = [i for i in y if sp[i] == "train"]
+    if a.max_train:
+        random.shuffle(tr); tr = tr[:a.max_train]
+    va = [i for i in y if sp[i] == "val"]
+    ev = [i for i in y if sp[i] != "train"]
+    n_out = N_CLASSES.get(a.task, 1)
+    print(f"task {a.task}: train {len(tr)} val {len(va)} eval {len(ev)} classes {n_out if n_out > 1 else 2}")
+
+    tok = AutoTokenizer.from_pretrained(a.model)
+    model = Clf(a.model, n_out).to(dev)
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01)
+    steps = a.epochs * math.ceil(len(tr) / a.bs)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, s / max(1, 0.06 * steps)) * max(0.0, (steps - s) / steps))
+    if n_out == 1:
+        pos = sum(y[i] for i in tr)
+        loss_fn = nn.BCEWithLogitsLoss(pos_weight=torch.tensor((len(tr) - pos) / max(pos, 1), device=dev))
+    else:
+        loss_fn = nn.CrossEntropyLoss()
+    amp = dict(device_type="cuda", dtype=torch.bfloat16) if dev == "cuda" else dict(device_type="cpu", enabled=False)
+
+    def enc(ix):
+        b = tok([texts[i] for i in ix], truncation=True, max_length=a.max_len, padding=True, return_tensors="pt")
+        return b["input_ids"].to(dev), b["attention_mask"].to(dev)
+
+    @torch.no_grad()
+    def predict(ix):
+        model.eval(); out = {}
+        for b in batches(ix, a.bs * 2, False):
+            with torch.autocast(**amp):
+                lo = model(*enc(b)).float().cpu().numpy()
+            for i, l in zip(b, lo):
+                out[i] = l
+        model.train(); return out
+
+    def metric(pred, ix):
+        if n_out == 1:
+            yy = [y[i] for i in ix]
+            return roc_auc_score(yy, [pred[i][0] for i in ix]) if len(set(yy)) > 1 else float("nan")
+        return float(np.mean([int(np.argmax(pred[i])) == y[i] for i in ix]))
+
+    best, best_pred = -1, None
+    for ep in range(a.epochs):
+        model.train(); tot = 0
+        for k, b in enumerate(batches(tr, a.bs, True)):
+            with torch.autocast(**amp):
+                lo = model(*enc(b))
+            t = torch.tensor([y[i] for i in b], device=dev)
+            loss = loss_fn(lo[:, 0], t.float()) if n_out == 1 else loss_fn(lo, t)
+            loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step(); sched.step(); opt.zero_grad(); tot += loss.item()
+        pred = predict(ev)
+        m = metric(pred, va)
+        print(f"epoch {ep}: train loss {tot / max(1, k + 1):.4f}  val {'auroc' if n_out == 1 else 'acc'} {m:.4f}", flush=True)
+        if m > best:
+            best, best_pred = m, pred
+    with open(a.out, "w") as f:
+        for i, l in best_pred.items():
+            rec = {"idx": i, "split": sp[i], "task": a.task, "model": a.model, "masked": bool(a.mask_lexicon)}
+            rec.update({"score": float(l[0])} if n_out == 1 else {"logits": [float(x) for x in l]})
+            f.write(json.dumps(rec) + "\n")
+    for s in ("test", "test_seen"):
+        ix = [i for i in best_pred if sp[i] == s]
+        if ix:
+            print(f"{s}: {'auroc' if n_out == 1 else 'acc'} {metric(best_pred, ix):.4f} (n={len(ix)})")
+
+
+if __name__ == "__main__":
+    main()

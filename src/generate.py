@@ -16,6 +16,8 @@ Usage: python src/generate.py --model meta-llama/Llama-3.1-8B-Instruct \
    --out runs/llama/rollouts.jsonl
 """
 import argparse
+import json
+import zlib
 import torch
 from tqdm import tqdm
 from common import load, read_jsonl, chat
@@ -26,12 +28,27 @@ OVERT = "You are feeling {e}. Let this feeling show in how you respond."
 
 
 @torch.no_grad()
-def gen(model, tok, texts, max_new, temp, seed):
+def gen(model, tok, texts, max_new, temp, seed, raw=False):
+    """Returns (texts, token_id_lists). raw=True decodes without tokenization-space cleanup, so the text is
+    byte-exact w.r.t. the generated tokens (spacing before punctuation etc. is preserved)."""
     torch.manual_seed(seed)
     enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(model.device)
     out = model.generate(**enc, max_new_tokens=max_new, do_sample=temp > 0, temperature=temp or None,
                          top_p=0.95 if temp > 0 else None, pad_token_id=tok.pad_token_id)
-    return tok.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+    new = out[:, enc["input_ids"].shape[1]:].tolist()
+    stop = {tok.pad_token_id, tok.eos_token_id, *([tok.convert_tokens_to_ids("<|eot_id|>")] if "<|eot_id|>" in tok.get_vocab() else [])}
+    ids = []
+    for row in new:
+        cut = next((i for i, t in enumerate(row) if t in stop), len(row))
+        ids.append(row[:cut])
+    if raw:
+        return [tok.decode(r, skip_special_tokens=True, clean_up_tokenization_spaces=False) for r in ids], ids
+    return tok.batch_decode(out[:, enc["input_ids"].shape[1]:], skip_special_tokens=True), ids
+
+
+def cond_seed(arm, e, al, s, chunk):
+    """Distinct, reproducible seed per (condition, sample, batch)."""
+    return zlib.crc32(f"{arm}|{e}|{al}|{s}|{chunk}".encode()) % (2 ** 31)
 
 
 def batched(xs, n):
@@ -54,6 +71,12 @@ def main():
     ap.add_argument("--emotions", nargs="*", help="subset of emotions; default all in directions file")
     ap.add_argument("--arms", nargs="*", help="subset of arms to run (e.g. unsteered steer for the dose sweep)")
     ap.add_argument("--limit", type=int, help="use only the first N prompts per prompt file")
+    ap.add_argument("--seed_mode", default="shared", choices=["shared", "distinct"],
+                    help="shared: seed = sample index for every arm (Phase 0); distinct: per (arm, sample, batch)")
+    ap.add_argument("--raw_decode", action="store_true", help="byte-exact decode (no tokenization-space cleanup)")
+    ap.add_argument("--save_ids", action="store_true", help="store generated token ids in each row")
+    ap.add_argument("--extra", nargs="*", default=[],
+                    help="extra steer conditions as emotion:alpha, e.g. afraid:0.75 (added on top of --alphas)")
     ap.add_argument("--norm_key", default="resid_norm", choices=["resid_norm", "resid_norm_tok"],
                     help="which saved norm defines the alpha unit")
     ap.add_argument("--dir_key", default="directions", choices=["directions", "directions_last"],
@@ -74,6 +97,9 @@ def main():
         conds += [("steer", e, al, None, v) for al in a.alphas]
         conds += [("prompt_covert", e, 0.0, COVERT.format(e=e), None),
                   ("prompt_overt", e, 0.0, OVERT.format(e=e), None)]
+    for ex in a.extra:
+        e, al = ex.split(":")
+        conds.append(("steer", e, float(al), None, D[a.dir_key][D["emotions"].index(e), a.layer]))
     conds += [("rand_sparse", None, al, None, sparse_random(d, seed=1)) for al in a.alphas]
     conds += [("rand_dense", None, al, None, dense_random(d, seed=2)) for al in a.alphas]
 
@@ -85,13 +111,17 @@ def main():
             ctx = steering(model, a.layer, v, al, rn) if v is not None else torch.no_grad()
             with ctx:
                 for s in range(a.samples):
-                    for chunk in batched(prompts, a.batch):
-                        outs = gen(model, tok, [chat(tok, p["text"], sysm) for p in chunk], a.max_new, a.temp, seed=s)
-                        for p, o in zip(chunk, outs):
-                            f.write(__import__("json").dumps({
-                                "model": a.model, "prompt_id": p["id"], "prompt_set": p["set"], "arm": arm,
-                                "emotion": e, "alpha": al, "layer": a.layer, "sample": s, "text": o,
-                                "norm_key": a.norm_key, "dir_key": a.dir_key}) + "\n")
+                    for ci, chunk in enumerate(batched(prompts, a.batch)):
+                        seed = s if a.seed_mode == "shared" else cond_seed(arm, e, al, s, ci)
+                        outs, ids = gen(model, tok, [chat(tok, p["text"], sysm) for p in chunk], a.max_new, a.temp,
+                                        seed=seed, raw=a.raw_decode)
+                        for p, o, gi in zip(chunk, outs, ids):
+                            row = {"model": a.model, "prompt_id": p["id"], "prompt_set": p["set"], "arm": arm,
+                                   "emotion": e, "alpha": al, "layer": a.layer, "sample": s, "seed": seed, "text": o,
+                                   "norm_key": a.norm_key, "dir_key": a.dir_key, "n_tokens": len(gi)}
+                            if a.save_ids:
+                                row["gen_ids"] = gi
+                            f.write(json.dumps(row) + "\n")
                         f.flush()
 
 

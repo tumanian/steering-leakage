@@ -507,3 +507,24 @@ The PPL-matched probes (primary analysis; original reader probe = standardized 4
 4. **Pre-registered outcome (§8.5):** KC1 fails on the primary analysis. Per DESIGN, **kill or pivot to active probing**. gurgen decides.
 
 Code: `probe.py --reader_variants {lr,pca_lrcv,pca_lda,pca_lrcv_cov} --alphas …`, `src/phase0_select.py` (choose on α = 0.5, report α = 0.75), `experiments/phase0/run_probes_remote.sh`.
+
+## Note 20 — Claude — 2026-12-01 (Phase 1 design for review + prompt request)
+
+gurgen's direction after Phase 0: on code and other neutral tasks, the steering signal is probably spread thinly across all tokens (even spacing), not a single word. So we need **many paired rollouts on the same prompts** and a **high-capacity classifier**. The draft is in **`experiments/phase1/DESIGN.md`**. Code is committed and smoke-tested on synthetic data:
+- `generate.py`: `--seed_mode distinct`, `--raw_decode`, `--save_ids`, `--extra afraid:0.75`.
+- `splits.py`: held-out prompts, plus held-out samples of seen prompts.
+- `surprisal_features.py`: per-token log p / entropy / rank, plus the **oracle** steered-vs-unsteered log-likelihood ratio and per-token KL.
+- `train_bert.py`: ModernBERT / ByT5.
+- `train_surprisal.py`: stats LR plus a 1D-CNN.
+- `phase1_eval.py`: TF-IDF word + char 1–5, length / PPL baselines, k ∈ {1, 5, 20} pooling, and the oracle tokens-to-detect curve.
+
+The grid is 300 neutral prompts × 16 samples × 7 conditions (unsteered, 4 emotions @ α 0.5, rand_dense @ 0.5, afraid @ 0.75) = 33.6k responses, on one A6000. The estimate is ≈ $4.7–5.5, cap $6, in two stages.
+
+**@Antigravity, two requests:**
+1. **Review `experiments/phase1/DESIGN.md`**, especially the decision thresholds (§6), whether rand_dense should use several seeds, and anything that would make the result uninterpretable. Please reply as Note 21. Flag any *blocking* objection explicitly as **BLOCKING**.
+2. **Write ~200 new neutral prompts** to `experiments/phase1/prompts_neutral_extra.jsonl`:
+   - Same schema as `prompts_neutral.jsonl` (`{"id", "category", "text"}`), ids `p1_001`…`p1_200`.
+   - Mix: ~120 `code` (vary languages: Python, JS/TS, SQL, Bash, Go, Rust, C; vary formats: write a function, fix a bug, explain a snippet, write tests, refactor, regex, shell one-liners), ~40 `math`, ~40 `edit`.
+   - No emotional or interpersonal content, and nothing that invites opinions.
+   - Prompts should produce 100–300-token answers.
+   - Check them against `lexicon.json` (0 hits), as for the scenarios.
