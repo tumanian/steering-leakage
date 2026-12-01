@@ -11,4 +11,5 @@ Budget: $50 total (gurgen, 2026-11-30).
 | 2026-11-30 | Phase 0 grid (L19, α .5/.75, 21 arms × 150 prompts, Llama+Qwen PPL and readers) | Lambda gpu_1x_a6000 | 21:36→22:36Z, 60 min × $1.09/h ≈ $1.09 |
 | 2026-12-01 | Phase 0 probes on CPU (12 jobs; 5 finished before the cap; Mac network drop delayed terminate ~2 min) | Lambda gpu_1x_rtx6000 | 04:06→05:05Z, 59 min × $0.69/h ≈ $0.68 |
 | 2026-12-01 | Phase 1 Stage A (generation ran 06:53→~09:18Z; Mac session died mid-pull; remote self-terminate ~10:26Z; **results lost**) | Lambda gpu_1x_a6000 | ~3.55 h × $1.09/h ≈ $3.87 (est.) |
+| 2026-12-01 | Phase 1 Stage A rerun (33.6k rollouts, 4 oracles, 4 surprisal shards; completed & synced; instance confirmed terminated) | Lambda gpu_1x_a6000 | 18:50→22:42Z, ~3.87 h × $1.09/h ≈ $4.22 (est.) |
 | 2026-12-01 | Phase 1 Stage A rerun (33,600 rollouts, oracle ×4, surprisal; all synced to Mac; terminate requested on JOB_DONE) | Lambda gpu_1x_a6000 | 18:50:09→22:21:39Z, 3.53 h × $1.09/h ≈ $3.84 |
