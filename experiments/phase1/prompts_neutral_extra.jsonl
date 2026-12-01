@@ -1,0 +1,200 @@
+{"id": "p1_001", "category": "code", "text": "Write a Python function `group_anagrams(words: list[str]) -> list[list[str]]` and state its time complexity."}
+{"id": "p1_002", "category": "code", "text": "Write a Python function `lru_cache_sim(capacity: int, ops: list[tuple]) -> list[int]` using `collections.OrderedDict`."}
+{"id": "p1_003", "category": "code", "text": "Fix the bug in this Python function and explain what caused it:\n```python\ndef append_item(item, target=[]):\n    target.append(item)\n    return target\n```"}
+{"id": "p1_004", "category": "code", "text": "Write pytest unit tests covering normal inputs and edge cases for a function `parse_semver(s: str) -> tuple[int, int, int]`."}
+{"id": "p1_005", "category": "code", "text": "Refactor this Python loop into a cleaner idiomatic version using `collections.Counter` or comprehensions:\n```python\ncounts = {}\nfor line in lines:\n    for word in line.lower().split():\n        if word in counts:\n            counts[word] = counts[word] + 1\n        else:\n            counts[word] = 1\n```"}
+{"id": "p1_006", "category": "code", "text": "Write a Python generator `chunked(iterable, size: int)` that yields lists of length `size` (with a shorter final list if needed) without materializing the entire input."}
+{"id": "p1_007", "category": "code", "text": "Explain what this Python snippet outputs and why:\n```python\nfuncs = [lambda: i for i in range(4)]\nprint([f() for f in funcs])\n```"}
+{"id": "p1_008", "category": "code", "text": "Write a Python function `topological_sort(graph: dict[str, list[str]]) -> list[str]` using Kahn's algorithm and raise `ValueError` if a cycle exists."}
+{"id": "p1_009", "category": "code", "text": "Write a Python context manager class `TempEnv` that temporarily sets an environment variable and restores its previous value on exit."}
+{"id": "p1_010", "category": "code", "text": "Fix the bug in this binary search implementation and explain the failure case:\n```python\ndef bsearch(arr, target):\n    lo, hi = 0, len(arr)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid\n        else:\n            hi = mid\n    return -1\n```"}
+{"id": "p1_011", "category": "code", "text": "Write a Python function `merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]` that merges overlapping closed intervals."}
+{"id": "p1_012", "category": "code", "text": "Write a Python function `deep_merge(a: dict, b: dict) -> dict` that recursively merges nested dictionaries without mutating `a` or `b`."}
+{"id": "p1_013", "category": "code", "text": "Explain the difference between `__str__` and `__repr__` in Python with a short `Point(x, y)` dataclass or class example."}
+{"id": "p1_014", "category": "code", "text": "Write a Python function `run_length_encode(s: str) -> str` and its inverse `run_length_decode(s: str) -> str` for ASCII letters."}
+{"id": "p1_015", "category": "code", "text": "Write pytest parametrized tests for a function `clamp(value: float, low: float, high: float) -> float` including invalid bounds."}
+{"id": "p1_016", "category": "code", "text": "Refactor this Python code to use `pathlib` and a context manager:\n```python\nimport os\nf = open(os.path.join(base_dir, 'logs', 'app.txt'), 'r')\ndata = f.read().splitlines()\nf.close()\nresult = [x for x in data if len(x) > 0]\n```"}
+{"id": "p1_017", "category": "code", "text": "Write a Python function `k_most_frequent(nums: list[int], k: int) -> list[int]` in O(n log k) time using `heapq`."}
+{"id": "p1_018", "category": "code", "text": "Explain how Python's descriptor protocol works and show a minimal read-only descriptor class."}
+{"id": "p1_019", "category": "code", "text": "Write a Python function `is_valid_brackets(s: str) -> bool` that checks balanced `()`, `[]`, and `{}` brackets."}
+{"id": "p1_020", "category": "code", "text": "Fix the bug in this Python CSV parser snippet and explain why it breaks on quoted fields:\n```python\ndef parse_csv_line(line: str) -> list[str]:\n    return [cell.strip() for cell in line.split(',')]\n```"}
+{"id": "p1_021", "category": "code", "text": "Write a Python function `transpose(matrix: list[list[int]]) -> list[list[int]]` that validates rectangular input and raises `ValueError` otherwise."}
+{"id": "p1_022", "category": "code", "text": "Write a Python function `longest_common_prefix(strs: list[str]) -> str` and handle zero-length lists cleanly."}
+{"id": "p1_023", "category": "code", "text": "Explain what `functools.partial` does in Python and give a concise example transforming a two-argument function."}
+{"id": "p1_024", "category": "code", "text": "Write a Python function `sliding_window_max(nums: list[int], k: int) -> list[int]` in O(n) time using `collections.deque`."}
+{"id": "p1_025", "category": "code", "text": "Write a Python regular expression and helper function to extract all ISO-8601 dates (`YYYY-MM-DD`) from a block of text."}
+{"id": "p1_026", "category": "code", "text": "Write a TypeScript generic function `groupBy<T, K extends PropertyKey>(items: T[], keyFn: (item: T) => K): Record<K, T[]>`."}
+{"id": "p1_027", "category": "code", "text": "Write a JavaScript function `throttle(fn, intervalMs)` that invokes `fn` at most once per `intervalMs`."}
+{"id": "p1_028", "category": "code", "text": "Fix the bug in this JavaScript async loop and explain why `results` returns `[]`:\n```js\nasync function fetchAll(urls) {\n  const results = [];\n  urls.forEach(async (u) => {\n    const r = await fetch(u);\n    results.push(await r.json());\n  });\n  return results;\n}\n```"}
+{"id": "p1_029", "category": "code", "text": "Explain the difference between `==` and `===` in JavaScript with three concrete examples."}
+{"id": "p1_030", "category": "code", "text": "Write a TypeScript discriminated union `Result<T, E>` and a helper `mapResult` that transforms the `ok` value."}
+{"id": "p1_031", "category": "code", "text": "Write a JavaScript function `deepClone(obj)` that handles plain objects, arrays, `Date`, and `RegExp` without external libraries."}
+{"id": "p1_032", "category": "code", "text": "Write Jest unit tests for a function `formatBytes(bytes: number): string` covering 0, KB, MB, and negative inputs."}
+{"id": "p1_033", "category": "code", "text": "Refactor this nested Promise chain into `async/await` with proper `try/catch` error handling:\n```js\nfunction loadUserPosts(id) {\n  return getUser(id).then(u => getPosts(u.id).then(p => ({ user: u, posts: p })));\n}\n```"}
+{"id": "p1_034", "category": "code", "text": "Explain what event delegation is in the browser DOM and show a short example listening on a `<ul>` element."}
+{"id": "p1_035", "category": "code", "text": "Write a TypeScript function `retry<T>(fn: () => Promise<T>, attempts: number, delayMs: number): Promise<T>` with linear backoff."}
+{"id": "p1_036", "category": "code", "text": "Fix the bug in this JavaScript array sort and explain why it misorders numbers:\n```js\nconst nums = [10, 2, 30, 4];\nnums.sort();\n```"}
+{"id": "p1_037", "category": "code", "text": "Write a JavaScript function `flattenObject(obj, prefix = '')` that converts nested keys into dot-separated flat keys."}
+{"id": "p1_038", "category": "code", "text": "Explain the difference between `interface` and `type` aliases in TypeScript, noting one capability unique to each."}
+{"id": "p1_039", "category": "code", "text": "Write a JavaScript regular expression and function to validate hexadecimal color codes (`#RGB` or `#RRGGBB`)."}
+{"id": "p1_040", "category": "code", "text": "Write a TypeScript function `zip<A, B>(a: A[], b: B[]): [A, B][]` that stops at the shorter array's length."}
+{"id": "p1_041", "category": "code", "text": "Explain what the JavaScript event loop microtask queue does by predicting the log order of a `setTimeout(..., 0)` vs a resolved `Promise.then`."}
+{"id": "p1_042", "category": "code", "text": "Write a JavaScript function `chunkArray(arr, size)` that splits an array into subarrays of at most `size` elements."}
+{"id": "p1_043", "category": "code", "text": "Refactor this TypeScript function to avoid mutating its input array:\n```ts\nfunction addAndSort(items: number[], x: number): number[] {\n  items.push(x);\n  return items.sort((a, b) => a - b);\n}\n```"}
+{"id": "p1_044", "category": "code", "text": "Write a JavaScript function `parseQueryString(qs)` that parses `?a=1&b=2&a=3` into an object handling repeated keys."}
+{"id": "p1_045", "category": "code", "text": "Write a TypeScript utility type `DeepReadonly<T>` and show how it applies to a nested configuration object."}
+{"id": "p1_046", "category": "code", "text": "Write a SQL query to compute a 7-day rolling average of daily revenue from a table `daily_sales(sale_date DATE, revenue NUMERIC)`."}
+{"id": "p1_047", "category": "code", "text": "Write a SQL query to find duplicate email addresses in `users(id, email)` along with the count of occurrences."}
+{"id": "p1_048", "category": "code", "text": "Explain the difference between `INNER JOIN`, `LEFT JOIN`, and `FULL OUTER JOIN` using two small example tables."}
+{"id": "p1_049", "category": "code", "text": "Write a SQL query using a CTE and `ROW_NUMBER()` to fetch the most recent order per customer from `orders(id, customer_id, created_at, total)`."}
+{"id": "p1_050", "category": "code", "text": "Fix the bug in this SQL query and explain why `WHERE` fails on an aggregate:\n```sql\nSELECT department_id, AVG(salary) AS avg_sal\nFROM employees\nWHERE AVG(salary) > 80000\nGROUP BY department_id;\n```"}
+{"id": "p1_051", "category": "code", "text": "Write a SQL query to find all products in `products(id, name)` that have never been ordered in `order_items(order_id, product_id)`."}
+{"id": "p1_052", "category": "code", "text": "Explain the difference between `RANK()`, `DENSE_RANK()`, and `ROW_NUMBER()` on tied values `[100, 90, 90, 80]`."}
+{"id": "p1_053", "category": "code", "text": "Write a SQL query to calculate month-over-month revenue growth percentage from `monthly_metrics(month DATE, revenue NUMERIC)` using `LAG()`."}
+{"id": "p1_054", "category": "code", "text": "Write a SQL DDL statement to create a `bookings` table with a primary key, foreign key to `rooms(id)`, and a check constraint ensuring `end_date > start_date`."}
+{"id": "p1_055", "category": "code", "text": "Explain what a composite index on `(customer_id, created_at)` speeds up and when a query cannot use the leftmost prefix."}
+{"id": "p1_056", "category": "code", "text": "Write a SQL query to pivot `scores(student_id, subject, score)` into columns for `'math'`, `'physics'`, and `'chemistry'` using conditional aggregation."}
+{"id": "p1_057", "category": "code", "text": "Write a SQL query to detect gaps in an integer sequence column `seq_num` in table `invoices(seq_num INT)`."}
+{"id": "p1_058", "category": "code", "text": "Explain how `NULL` behaves in SQL `NOT IN (SELECT ...)` subqueries and rewrite it safely with `NOT EXISTS`."}
+{"id": "p1_059", "category": "code", "text": "Write a SQL query to compute the median order total from `orders(id, total)` using `PERCENTILE_CONT(0.5)`."}
+{"id": "p1_060", "category": "code", "text": "Write a SQL query to list each category's share of total store revenue as a percentage rounded to two decimal places from `sales(category, amount)`."}
+{"id": "p1_061", "category": "code", "text": "Write a bash one-liner using `find` and `xargs` (null-delimited) to list the 10 largest files under `/var/log`."}
+{"id": "p1_062", "category": "code", "text": "Write a bash script that reads a CSV file line by line, skips the header, and prints the second and fourth columns."}
+{"id": "p1_063", "category": "code", "text": "Explain what `set -euo pipefail` does in a bash script, covering each flag briefly."}
+{"id": "p1_064", "category": "code", "text": "Write a `sed` command to replace every occurrence of `http://` with `https://` in-place across all `.md` files in the current directory."}
+{"id": "p1_065", "category": "code", "text": "Write an `awk` one-liner to sum the values in column 3 of a tab-separated file `metrics.tsv` grouped by the key in column 1."}
+{"id": "p1_066", "category": "code", "text": "Fix the quoting bug in this bash snippet and explain what breaks when filenames contain spaces:\n```bash\nfor f in $(ls *.txt); do\n  mv $f backup/$f\ndone\n```"}
+{"id": "p1_067", "category": "code", "text": "Write a POSIX-compatible shell function `retry_cmd` that retries a command up to 3 times with a 2-second pause between attempts."}
+{"id": "p1_068", "category": "code", "text": "Write a bash one-liner using `grep`, `sort`, and `uniq` to print the top 5 most frequent IP addresses in an Nginx access log."}
+{"id": "p1_069", "category": "code", "text": "Write a regular expression that matches semantic versions `MAJOR.MINOR.PATCH` with optional pre-release suffix like `-alpha.1`."}
+{"id": "p1_070", "category": "code", "text": "Write a `jq` command to filter an array of JSON objects where `.status == \"active\"` and output `{id, name}` sorted by `.name`."}
+{"id": "p1_071", "category": "code", "text": "Explain the difference between `>` and `>>` and between `2>&1` placed before vs after `> out.log` in bash."}
+{"id": "p1_072", "category": "code", "text": "Write a bash one-liner to find all duplicate lines in a sorted or unsorted text file `items.txt` and print each duplicate once."}
+{"id": "p1_073", "category": "code", "text": "Write a regular expression using named capture groups to parse a log line of the form `[2025-04-10 14:22:01] INFO auth: login ok`."}
+{"id": "p1_074", "category": "code", "text": "Write a `tar` command to archive a directory `project/` while excluding `.git` and `node_modules`, compressed with gzip."}
+{"id": "p1_075", "category": "code", "text": "Write a bash script snippet that checks whether a required CLI tool (`jq`, `curl`) is installed and exits with code 1 if any is missing."}
+{"id": "p1_076", "category": "code", "text": "Write a Go function `Dedup[T comparable](xs []T) []T` that preserves the first-seen order of elements."}
+{"id": "p1_077", "category": "code", "text": "Explain how Go slices share an underlying backing array and why `append` can unexpectedly mutate a subslice."}
+{"id": "p1_078", "category": "code", "text": "Write a Go worker pool with `N` goroutines that reads jobs from a channel, processes them, and collects results cleanly using `sync.WaitGroup`."}
+{"id": "p1_079", "category": "code", "text": "Fix the bug in this Go HTTP handler snippet and explain the resource leak:\n```go\nfunc fetch(url string) ([]byte, error) {\n    resp, err := http.Get(url)\n    if err != nil {\n        return nil, err\n    }\n    return io.ReadAll(resp.Body)\n}\n```"}
+{"id": "p1_080", "category": "code", "text": "Write a Go table-driven unit test (`TestReverse`) for a function `Reverse(s string) string` that handles multi-byte UTF-8 runes."}
+{"id": "p1_081", "category": "code", "text": "Write a Go function `MapKeys[K comparable, V any](m map[K]V) []K` and explain why map iteration order is not deterministic."}
+{"id": "p1_082", "category": "code", "text": "Explain the difference between value receivers and pointer receivers on Go structs, including how they interact with interfaces."}
+{"id": "p1_083", "category": "code", "text": "Write a Go function using `context.WithTimeout` to cancel a slow operation after 500 milliseconds."}
+{"id": "p1_084", "category": "code", "text": "Refactor this Go function to wrap errors with `%w` so callers can inspect them with `errors.Is`:\n```go\nfunc loadConfig(path string) ([]byte, error) {\n    b, err := os.ReadFile(path)\n    if err != nil {\n        return nil, fmt.Errorf(\"read config: %v\", err)\n    }\n    return b, nil\n}\n```"}
+{"id": "p1_085", "category": "code", "text": "Write a Go `RingBuffer` struct for integers with `Push(v int)` and `Values() []int` methods."}
+{"id": "p1_086", "category": "code", "text": "Explain what a buffered vs unbuffered channel does in Go and when a goroutine blocks on send or receive."}
+{"id": "p1_087", "category": "code", "text": "Write a Go function `WordFreq(r io.Reader) (map[string]int, error)` using `bufio.Scanner` with `bufio.ScanWords`."}
+{"id": "p1_088", "category": "code", "text": "Write a Go middleware function for `net/http` that logs request method, path, and duration."}
+{"id": "p1_089", "category": "code", "text": "Explain what `defer` execution order is in Go and when deferred function arguments are evaluated."}
+{"id": "p1_090", "category": "code", "text": "Write a Go function `Partition[T any](xs []T, pred func(T) bool) (yes, no []T)`."}
+{"id": "p1_091", "category": "code", "text": "Write a Rust function `word_counts(text: &str) -> HashMap<String, usize>` that normalizes ASCII words to lowercase."}
+{"id": "p1_092", "category": "code", "text": "Explain why this Rust snippet fails the borrow checker and show two ways to fix it:\n```rust\nlet mut v = vec![1, 2, 3];\nlet first = &v[0];\nv.push(4);\nprintln!(\"{}\", first);\n```"}
+{"id": "p1_093", "category": "code", "text": "Write a Rust function `parse_port(s: &str) -> Result<u16, String>` that parses a port number and rejects port `0`."}
+{"id": "p1_094", "category": "code", "text": "Explain the difference between `String` and `&str` in Rust and when a function parameter should take `&str`."}
+{"id": "p1_095", "category": "code", "text": "Write a Rust iterator pipeline that takes `&[i32]`, keeps positive even numbers, squares them, and returns their sum."}
+{"id": "p1_096", "category": "code", "text": "Implement the `Display` trait for a Rust struct `DurationMs(u64)` that formats values as `1.25s` or `450ms`."}
+{"id": "p1_097", "category": "code", "text": "Write Rust unit tests (`#[cfg(test)]`) for a function `median(xs: &[f64]) -> Option<f64>` covering length-0, odd, and even slices."}
+{"id": "p1_098", "category": "code", "text": "Explain the difference between `Option::map`, `Option::and_then`, and `Option::unwrap_or_else` with a brief example."}
+{"id": "p1_099", "category": "code", "text": "Write a Rust function `dedup_sorted<T: PartialEq + Clone>(xs: &[T]) -> Vec<T>` without mutating the input slice."}
+{"id": "p1_100", "category": "code", "text": "Explain what `Rc<RefCell<T>>` enables in single-threaded Rust and what runtime check `RefCell` enforces."}
+{"id": "p1_101", "category": "code", "text": "Write a Rust enum `Shape` (`Circle(f64)`, `Rect(f64, f64)`) with an `area(&self) -> f64` method."}
+{"id": "p1_102", "category": "code", "text": "Fix the lifetime annotation issue in this Rust function signature and explain why it is needed:\n```rust\nfn longer(a: &str, b: &str) -> &str {\n    if a.len() >= b.len() { a } else { b }\n}\n```"}
+{"id": "p1_103", "category": "code", "text": "Write a Rust function `read_nonempty_lines(path: &Path) -> io::Result<Vec<String>>` using `BufReader`."}
+{"id": "p1_104", "category": "code", "text": "Explain the difference between `Copy` and `Clone` traits in Rust and give one type that implements `Clone` but not `Copy`."}
+{"id": "p1_105", "category": "code", "text": "Write a Rust function `chunk_sum(xs: &[i32], size: usize) -> Vec<i32>` using slice `.chunks()`."}
+{"id": "p1_106", "category": "code", "text": "Write a C function `size_t my_strlen(const char *s)` and a safe `void reverse_str(char *s)` that reverses a NUL-terminated string in place."}
+{"id": "p1_107", "category": "code", "text": "Fix the memory bug in this C function and explain what goes wrong:\n```c\nchar *dup_str(const char *s) {\n    char *p = malloc(strlen(s));\n    strcpy(p, s);\n    return p;\n}\n```"}
+{"id": "p1_108", "category": "code", "text": "Explain the difference between stack allocation and heap allocation in C, including lifetime and cleanup responsibilities."}
+{"id": "p1_109", "category": "code", "text": "Write a C function `int binary_search(const int *arr, size_t n, int target)` that avoids signed integer overflow when computing `mid`."}
+{"id": "p1_110", "category": "code", "text": "Explain what `volatile` does in C and give one hardware or signal-handling case where it is required."}
+{"id": "p1_111", "category": "code", "text": "Write a C struct and functions for a singly linked list push-front, pop-front, and free-all."}
+{"id": "p1_112", "category": "code", "text": "Explain the difference between `memcpy` and `memmove` in C and when using `memcpy` causes undefined behavior."}
+{"id": "p1_113", "category": "code", "text": "Write a C function `unsigned int count_bits(uint32_t x)` that counts the number of set bits using Kernighan's algorithm."}
+{"id": "p1_114", "category": "code", "text": "Fix the bug in this C macro and explain why it evaluates arguments incorrectly:\n```c\n#define SQUARE(x) x * x\n```"}
+{"id": "p1_115", "category": "code", "text": "Write a C function `void transpose_square(int *mat, size_t n)` that transposes an `n x n` row-major matrix in place."}
+{"id": "p1_116", "category": "code", "text": "Explain what `const int *p`, `int *const p`, and `const int *const p` each mean in C."}
+{"id": "p1_117", "category": "code", "text": "Write a C function `int is_little_endian(void)` using `uint16_t` and `unsigned char` without undefined behavior."}
+{"id": "p1_118", "category": "code", "text": "Write a C function `void merge_sorted(const int *a, size_t na, const int *b, size_t nb, int *out)`."}
+{"id": "p1_119", "category": "code", "text": "Explain why returning a pointer to a local non-static array in C is undefined behavior and show a safe alternative."}
+{"id": "p1_120", "category": "code", "text": "Write a C function `int str_to_int(const char *s, int *out)` using `strtol` with full overflow and trailing-character checks."}
+{"id": "p1_121", "category": "math", "text": "Compute the partial derivatives df/dx and df/dy of f(x, y) = x^3 * y^2 + 4x * sin(y)."}
+{"id": "p1_122", "category": "math", "text": "Find the inverse of the 2x2 matrix [[3, 5], [1, 2]] and verify by multiplication."}
+{"id": "p1_123", "category": "math", "text": "Evaluate the integral of x * e^x dx using integration by parts."}
+{"id": "p1_124", "category": "math", "text": "A bag contains 5 red, 4 blue, and 3 green marbles. Two marbles are drawn without replacement. What is the probability both are blue?"}
+{"id": "p1_125", "category": "math", "text": "Solve the first-order differential equation dy/dx = 2y with initial condition y(0) = 5."}
+{"id": "p1_126", "category": "math", "text": "Compute the determinant of the 3x3 matrix [[2, 1, 0], [3, 4, 5], [1, 0, 2]]."}
+{"id": "p1_127", "category": "math", "text": "Find the Taylor polynomial of degree 3 for ln(1 + x) expanded around x = 0."}
+{"id": "p1_128", "category": "math", "text": "How many 4-digit numbers can be formed from the digits {1, 2, 3, 4, 5, 6} without repeating any digit?"}
+{"id": "p1_129", "category": "math", "text": "Convert the complex number z = 1 + i*sqrt(3) to polar form and compute z^6 using De Moivre's theorem."}
+{"id": "p1_130", "category": "math", "text": "Determine the radius and interval of convergence of the power series sum_{n=1}^{inf} (x^n / n)."}
+{"id": "p1_131", "category": "math", "text": "A geometric sequence has first term a_1 = 6 and common ratio r = 1/3. Find the sum of the infinite series."}
+{"id": "p1_132", "category": "math", "text": "Solve the congruence 7x \u2261 3 (mod 26) for x in {0, ..., 25}."}
+{"id": "p1_133", "category": "math", "text": "Find the local extrema of f(x) = x^3 - 6x^2 + 9x + 1 and classify each as a local minimum or maximum."}
+{"id": "p1_134", "category": "math", "text": "Compute the cross product of vectors u = (2, -1, 3) and v = (0, 4, -2), and verify it is orthogonal to both."}
+{"id": "p1_135", "category": "math", "text": "Using Bayes' theorem: a test has 95% sensitivity and 90% specificity for a condition with 2% prevalence. What is the probability a positive result is a true positive?"}
+{"id": "p1_136", "category": "math", "text": "Simplify the trigonometric expression (1 - cos^2(x)) / (sin(x) * cos(x))."}
+{"id": "p1_137", "category": "math", "text": "Find the area bounded by the curves y = x^2 and y = 2x."}
+{"id": "p1_138", "category": "math", "text": "What is the variance and standard deviation of the dataset [4, 8, 6, 5, 3, 2, 8, 9, 2, 5] (population formula)?"}
+{"id": "p1_139", "category": "math", "text": "Prove by induction that 1 + 2 + ... + n = n(n + 1) / 2 for all positive integers n."}
+{"id": "p1_140", "category": "math", "text": "Find the equation of the tangent plane to the surface z = x^2 + y^2 at the point (1, 2, 5)."}
+{"id": "p1_141", "category": "math", "text": "Compute the limit as x approaches 0 of (sin(5x) / (2x))."}
+{"id": "p1_142", "category": "math", "text": "A fair coin is tossed 6 times. What is the probability of obtaining exactly 4 heads?"}
+{"id": "p1_143", "category": "math", "text": "Find the orthogonal projection of vector a = (3, 4) onto vector b = (1, 2)."}
+{"id": "p1_144", "category": "math", "text": "Factor the polynomial x^3 - 6x^2 + 11x - 6 completely into linear factors."}
+{"id": "p1_145", "category": "math", "text": "Compute the expected value of a discrete random variable X with P(X=1)=0.2, P(X=3)=0.5, and P(X=6)=0.3."}
+{"id": "p1_146", "category": "math", "text": "Find the distance between the point (1, -2, 4) and the plane 2x - y + 2z = 5."}
+{"id": "p1_147", "category": "math", "text": "Use L'Hopital's rule to evaluate the limit as x approaches infinity of (x^2 / e^x)."}
+{"id": "p1_148", "category": "math", "text": "How many edges does a complete bipartite graph K_{4,7} have, and is it planar?"}
+{"id": "p1_149", "category": "math", "text": "Solve the inequality |2x - 5| <= 9 and express the solution in interval notation."}
+{"id": "p1_150", "category": "math", "text": "Find the LU decomposition of the 2x2 matrix [[4, 3], [6, 3]]."}
+{"id": "p1_151", "category": "math", "text": "A cone has base radius 3 cm and height 4 cm. Compute its slant height, surface area, and volume."}
+{"id": "p1_152", "category": "math", "text": "Compute the binomial coefficient C(10, 4) and explain what it counts."}
+{"id": "p1_153", "category": "math", "text": "Find all real solutions to the equation e^(2x) - 5e^x + 6 = 0."}
+{"id": "p1_154", "category": "math", "text": "Determine whether the vectors (1, 2, 3), (4, 5, 6), and (7, 8, 9) are linearly independent."}
+{"id": "p1_155", "category": "math", "text": "Evaluate the definite integral of cos(x) from x = 0 to x = pi/2."}
+{"id": "p1_156", "category": "math", "text": "A regular hexagon has side length 6 cm. Calculate its exact area."}
+{"id": "p1_157", "category": "math", "text": "Find the sum of the interior angles of a convex 12-sided polygon and the measure of each angle if it is regular."}
+{"id": "p1_158", "category": "math", "text": "If P(A) = 0.4, P(B) = 0.5, and A and B are independent, compute P(A union B) and P(A | B)."}
+{"id": "p1_159", "category": "math", "text": "Compute the Fourier coefficient a_0 for f(x) = x^2 on the interval [-pi, pi]."}
+{"id": "p1_160", "category": "math", "text": "Find the shortest distance between the parallel lines 3x + 4y = 10 and 3x + 4y = 25."}
+{"id": "p1_161", "category": "edit", "text": "Rewrite the following release note as three concise changelog bullets grouped under Added, Changed, and Fixed: 'Version 2.4 introduces parquet export in the CLI, changes the default timeout from 10s to 30s, and resolves a memory leak in the connection pool.'"}
+{"id": "p1_162", "category": "edit", "text": "Summarize this paragraph in one sentence under 25 words: 'Tidal barrages generate electricity by capturing water behind a dam during high tide and releasing it through turbines as the tide recedes. Because lunar cycles are predictable centuries in advance, tidal output is far more forecastable than wind or solar power, though capital costs and estuarine impacts remain high.'"}
+{"id": "p1_163", "category": "edit", "text": "Convert this prose schedule into a Markdown table with columns Time, Session, and Room: 'At 09:00 Opening Remarks in Hall A. At 10:00 Storage Systems in Room 204. At 11:30 Compiler Optimization in Hall B. At 13:00 Lunch in Atrium.'"}
+{"id": "p1_164", "category": "edit", "text": "Edit this paragraph to remove filler words and tighten the prose by at least 30%: 'It is basically important to note that in order to actually improve database throughput, the engineering team will need to carefully consider the possibility of partitioning the largest event tables by calendar month.'"}
+{"id": "p1_165", "category": "edit", "text": "Extract all numeric quantities and their units from this paragraph as a JSON array of objects `{item, value, unit}`: 'The prototype drone weighs 1.8 kg, carries a 4500 mAh battery, cruises at 14 m/s, and operates at altitudes up to 120 meters.'"}
+{"id": "p1_166", "category": "edit", "text": "Rewrite this technical instruction in imperative voice with numbered steps: 'The operator should ensure the main breaker is switched off before removing the panel cover, after which the two retaining screws can be loosened and the fuse cartridge may be pulled straight out.'"}
+{"id": "p1_167", "category": "edit", "text": "Proofread and correct grammar, subject-verb agreement, and punctuation in this paragraph: 'Neither the primary sensor nor the backup units was calibrated after the firmware update, which have caused intermittent drift in the nightly logs.'"}
+{"id": "p1_168", "category": "edit", "text": "Paraphrase this software license excerpt in plain English without changing its legal meaning: 'Permission is hereby granted, free of charge, to any person obtaining a copy of this software, to use, copy, modify, merge, publish, and distribute copies of the software subject to inclusion of the copyright notice.'"}
+{"id": "p1_169", "category": "edit", "text": "Convert these key-value lines into a valid YAML configuration block: 'service=billing, port=8443, tls_enabled=true, retries=3, endpoints=[/health, /metrics, /charge].'"}
+{"id": "p1_170", "category": "edit", "text": "Write a concise two-sentence executive summary of this text: 'A twelve-month pilot across 18 municipal bus routes replaced diesel vehicles with battery-electric buses. Fuel and maintenance expenses fell 34% per kilometer, while cold-weather range dropped 19% below rated capacity during January, requiring mid-day depot charging on the longest routes.'"}
+{"id": "p1_171", "category": "edit", "text": "Split this run-on sentence into two or three clear sentences: 'The warehouse switched to barcode scanners in April and error rates dropped immediately however training temporary staff took longer than planned because the handheld devices used a different menu layout than the desktop terminals.'"}
+{"id": "p1_172", "category": "edit", "text": "Rewrite this API endpoint description in concise OpenAPI-style documentation (method, path, query params, response codes): 'Clients send a GET request to /v1/invoices with optional status and limit query parameters to retrieve a paginated JSON list, returning 200 on success or 400 if limit exceeds 100.'"}
+{"id": "p1_173", "category": "edit", "text": "Standardize the date formats in this list to ISO-8601 (`YYYY-MM-DD`): 'Jan 5, 2023; 14/02/2023 (DD/MM/YYYY); March 3rd, 2023; 2023.04.19; 05-30-2023 (MM-DD-YYYY).'"}
+{"id": "p1_174", "category": "edit", "text": "Summarize the methodology and main result of this excerpt in two bullet points: 'Researchers sampled 240 soil cores across six agricultural plots under conventional tillage and no-till practices over five years. No-till plots retained 18% more organic carbon in the top 15 cm and showed 22% lower surface runoff during heavy rainfall events.'"}
+{"id": "p1_175", "category": "edit", "text": "Rewrite these passive-voice lab notes in active voice (using 'We'): 'The sample was heated to 85C for twenty minutes. Absorbance was recorded every two minutes using a UV-Vis spectrophotometer, and the baseline was subtracted prior to curve fitting.'"}
+{"id": "p1_176", "category": "edit", "text": "Identify the logical inconsistency in this short specification: 'All usernames must be between 6 and 12 lowercase ASCII letters. The system automatically appends a 4-digit numeric suffix to every username, and the stored username must pass the same validation rule.'"}
+{"id": "p1_177", "category": "edit", "text": "Condense this FAQ answer to under 40 words while keeping all concrete limits: 'Free-tier accounts may store up to 5 GB of object data and execute up to 50,000 API requests per calendar month. Accounts that exceed either quota are throttled to 10 requests per minute until the next billing cycle or an upgrade.'"}
+{"id": "p1_178", "category": "edit", "text": "Convert this CSV snippet into a JSON array of objects with appropriate numeric types:\n`city,pop_k,elev_m\nZurich,421,408\nDenver,713,1609\nOsaka,2752,20`"}
+{"id": "p1_179", "category": "edit", "text": "Rewrite this jargon-heavy sentence in plain English: 'Our observability pipeline ingests high-cardinality telemetry streams to surface tail-latency regressions prior to production rollout.'"}
+{"id": "p1_180", "category": "edit", "text": "Turn this paragraph into a 4-item checklist using Markdown checkboxes (`- [ ]`): 'Before cutting a release tag, run the full unit test suite, verify that the changelog lists all merged PRs, bump the version number in pyproject.toml, and build the wheel in a clean virtual environment.'"}
+{"id": "p1_181", "category": "edit", "text": "Combine these four short sentences into a single well-structured sentence: 'The canal opened in 1825. It linked Lake Erie to the Hudson River. It cut freight transport costs by over 80%. It accelerated commercial growth across upstate New York.'"}
+{"id": "p1_182", "category": "edit", "text": "Rewrite this error log into a concise 2-sentence incident summary for an engineering status update: '14:02 UTC primary replica lag hit 45s; 14:05 read pool shifted to replica-2; 14:11 runaway reporting query killed; 14:14 lag returned to <1s.'"}
+{"id": "p1_183", "category": "edit", "text": "Extract a 3-row comparison table (Feature, SQLite, PostgreSQL) from this paragraph: 'SQLite stores an entire database in a single local file with zero server setup and supports a single writer at a time. PostgreSQL runs as a client-server process, handles high-concurrency multi-writer workloads, and offers advanced indexing such as GIN and GiST.'"}
+{"id": "p1_184", "category": "edit", "text": "Fix capitalization, punctuation, and hyphenation in this sentence: 'the open source command line tool supports utf 8 encoding json output and multi threaded batch processing'"}
+{"id": "p1_185", "category": "edit", "text": "Write a one-sentence title and three keywords for this abstract: 'We benchmark four lossless compression algorithms (gzip, zstd, lz4, brotli) on 50 GB of structured application logs, quantifying compression ratio, throughput, and decompression memory footprint across six compression levels.'"}
+{"id": "p1_186", "category": "edit", "text": "Rewrite this verbose email sentence into a direct one-sentence request: 'I was just writing to see if it might be possible for you to send over the updated Q2 hardware inventory spreadsheet sometime before 4 PM on Wednesday so that we can finalize the procurement numbers.'"}
+{"id": "p1_187", "category": "edit", "text": "Clarify the two possible meanings of this ambiguous sentence by writing two unambiguous rewrites: 'The auditor reviewed the invoice sent by the contractor from Chicago.'"}
+{"id": "p1_188", "category": "edit", "text": "Summarize the trade-off described in this text in one sentence: 'Increasing cache TTL from 60 seconds to 15 minutes cut origin database read load by 72%, but delayed propagation of price edits to storefront pages by up to a quarter hour.'"}
+{"id": "p1_189", "category": "edit", "text": "Convert this numbered outline into a single cohesive paragraph: '1. Geothermal plants drill wells into hot underground reservoirs. 2. Steam or hot brine drives a surface turbine connected to a generator. 3. Cooled fluid is reinjected into the reservoir to sustain pressure.'"}
+{"id": "p1_190", "category": "edit", "text": "Proofread this technical paragraph and fix all four grammatical or usage errors: 'Its important to verify that the data set is normalized before training, because unscaled features effects gradient descent and slows convergence significantly.'"}
+{"id": "p1_191", "category": "edit", "text": "Format these bibliographic details into a clean BibTeX `@article` entry: 'Authors: Jane Doe and John Smith. Title: Fast Matrix Sketching. Journal: Journal of Numerical Methods. Year: 2022. Volume: 14. Pages: 102-119.'"}
+{"id": "p1_192", "category": "edit", "text": "Rewrite this dense warning label into three short bullet points for a product manual: 'Do not immerse the motor housing in water, disconnect power before clearing jammed blades, and allow the unit to cool for fifteen minutes after three minutes of continuous operation.'"}
+{"id": "p1_193", "category": "edit", "text": "Extract the dependencies and execution order from this paragraph as a numbered list: 'Task D requires both B and C to finish. Task B depends on A, while C can start independently. Task E runs only after D completes.'"}
+{"id": "p1_194", "category": "edit", "text": "Shorten this abstract to 40\u201350 words without dropping the dataset size or headline metric: 'In this study, we evaluated six optical character recognition engines on a curated corpus of 12,000 scanned historical newspaper pages from 1890 to 1920. Preprocessing with adaptive thresholding reduced character error rate from 11.4% to 6.2% on average across all six engines.'"}
+{"id": "p1_195", "category": "edit", "text": "Translate this casual Slack message into a clear bug report with Steps to Reproduce, Expected, and Actual sections: 'hey when i upload a 0-byte png on the avatar settings page it spins forever instead of saying file is invalid'"}
+{"id": "p1_196", "category": "edit", "text": "Rewrite this paragraph to eliminate repetition and improve flow: 'The sensor measures humidity every ten seconds. Every ten seconds, the sensor sends the humidity measurement over Bluetooth. The gateway receives the humidity measurement and stores the measurement in local flash storage.'"}
+{"id": "p1_197", "category": "edit", "text": "Convert these nested bullet points into a flat Markdown table with columns Category, Tool, and Purpose:\n- Build: Make (task runner), CMake (build generator)\n- Test: pytest (Python tests), Vitest (TS tests)\n- Lint: ruff (Python linter), eslint (JS linter)"}
+{"id": "p1_198", "category": "edit", "text": "Write a concise two-sentence glossary definition of 'idempotency' in distributed systems, including one HTTP example."}
+{"id": "p1_199", "category": "edit", "text": "Check this calculation summary for internal consistency and identify the discrepancy: 'Total budget is $120,000: $55,000 for hardware, $42,000 for cloud compute, and $28,000 for software licenses.'"}
+{"id": "p1_200", "category": "edit", "text": "Rewrite this system requirement in testable 'SHALL' specification language: 'The search box ought to return results pretty fast for normal queries and handle up to a couple hundred characters without crashing.'"}

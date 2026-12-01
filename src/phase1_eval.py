@@ -58,6 +58,26 @@ def pooled(scores, ys, prompts, k, binary, n=2000, rng=None):
     return float(np.mean(np.argmax(pts, -1) == np.array(lab)))
 
 
+def boot_ci(sc, ys, pr, k, binary, B, n):
+    """95% CI by resampling prompts with replacement (duplicated prompts get distinct keys)."""
+    rng = np.random.default_rng(1)
+    byp = defaultdict(list)
+    for j, p in enumerate(pr):
+        byp[p].append(j)
+    keys = list(byp)
+    vals = []
+    for b in range(B):
+        pick = rng.choice(len(keys), size=len(keys), replace=True)
+        jj, pp = [], []
+        for c, q in enumerate(pick):
+            for j in byp[keys[q]]:
+                jj.append(j); pp.append(f"{keys[q]}#{c}")
+        v = pooled([sc[j] for j in jj], [ys[j] for j in jj], pp, k, binary, n=n or 2000, rng=rng)
+        if v == v:
+            vals.append(v)
+    return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))] if vals else [float("nan")] * 2
+
+
 def evaluate(name, task, score, rows, results, extra_per_emotion=True):
     """score: {row_idx: float or vector}. Fills results[name][task][split]."""
     binary = N_CLASSES.get(task, 2) == 2
@@ -70,10 +90,17 @@ def evaluate(name, task, score, rows, results, extra_per_emotion=True):
         pr = [rows[i]["prompt_id"] for i in ix]
         r = {f"k{k}": pooled(sc, ys, pr, k, binary) for k in KS}
         r["n"] = len(ix)
+        for k, B, n in ((1, 200, 0), (5, 100, 400)):   # bootstrap 95% CI over prompts
+            r[f"k{k}_ci"] = boot_ci(sc, ys, pr, k, binary, B, n)
         if task == "steer_vs_unsteered" and extra_per_emotion:
-            for e in EMOS:
-                jx = [j for j, i in enumerate(ix) if ys[j] == 0 or rows[i].get("emotion") == e]
-                r[f"k1_{e}"] = pooled([sc[j] for j in jx], [ys[j] for j in jx], [pr[j] for j in jx], 1, True)
+            # equal-N view: each emotion alone vs unsteered (16 pos vs 16 neg per prompt), then the mean
+            for k in KS:
+                vals = []
+                for e in EMOS:
+                    jx = [j for j, i in enumerate(ix) if ys[j] == 0 or rows[i].get("emotion") == e]
+                    v = pooled([sc[j] for j in jx], [ys[j] for j in jx], [pr[j] for j in jx], k, True)
+                    r[f"k{k}_{e}"] = v; vals.append(v)
+                r[f"k{k}_mean_e"] = float(np.nanmean(vals))
         results.setdefault(name, {}).setdefault(task, {})[s] = r
 
 

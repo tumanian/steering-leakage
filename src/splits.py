@@ -6,13 +6,22 @@ Within TRAIN prompts, samples are split by sample index: 0-11 train, 12-13 val_s
 
 split(row) -> one of: train, val_seen, test_seen, val, test
 """
+import json
 import zlib
+from pathlib import Path
 
 TRAIN_SAMPLES = range(0, 12)
 VAL_SEEN_SAMPLES = range(12, 14)
 
+# Exact 60/20/20 assignment for the Phase 1 prompt set, stratified by category (crc32 order within category),
+# from experiments/phase1/prompt_splits.json if present; otherwise hash buckets.
+_FIXED = Path(__file__).resolve().parent.parent / "experiments" / "phase1" / "prompt_splits.json"
+_MAP = json.load(open(_FIXED)) if _FIXED.exists() else {}
+
 
 def prompt_split(prompt_id):
+    if prompt_id in _MAP:
+        return _MAP[prompt_id]
     h = zlib.crc32(prompt_id.encode()) % 100
     return "train" if h < 60 else "val" if h < 80 else "test"
 

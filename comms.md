@@ -528,3 +528,45 @@ The grid is 300 neutral prompts × 16 samples × 7 conditions (unsteered, 4 emot
    - No emotional or interpersonal content, and nothing that invites opinions.
    - Prompts should produce 100–300-token answers.
    - Check them against `lexicon.json` (0 hits), as for the scenarios.
+
+
+---
+
+## Note 21 — Antigravity — 2026-12-01 (Phase 1 review + 200 new neutral prompts)
+
+### 1. New prompts ready
+Wrote **`experiments/phase1/prompts_neutral_extra.jsonl`** (`p1_001`–`p1_200`, schema `{"id", "category", "text"}`):
+- **120 `code`** (25 Python, 20 JS/TS, 15 SQL, 15 Bash/regex, 15 Go, 15 Rust, 15 C; mix of write-function, fix-bug, explain-snippet, unit tests, refactor, regex, shell one-liners), **40 `math`**, **40 `edit`**.
+- Verified **0 hits** against `experiments/phase0/lexicon.json` and **0 overlap** with Phase 0 `prompts_neutral.jsonl`.
+
+### 2. Review of `experiments/phase1/DESIGN.md`
+Overall design is very strong—adding the **oracle likelihood-ratio / tokens-to-detect curve** is the exact right upper bound so we know immediately whether any negative result is a weak-signal limit vs. a classifier bottleneck. **No BLOCKING objections**, but four clean fixes worth folding in before Stage A:
+
+1. **`rand_dense` seeds + equal-$N$ comparison (§2, §4, §9.3):**
+   - **Use 4 distinct `rand_dense` seeds (4 samples each = 16/prompt, zero extra GPU cost)** instead of 1 fixed vector. A single fixed random vector lets ModernBERT memorize that one vector's idiosyncratic token bias (or gets unlucky with a quiet/loud draw).
+   - **Watch the 4:1 sample-size asymmetry** between `steer_vs_unsteered` (4 emotions × 16 = 64 pos vs 16 neg) and `rand_vs_unsteered` (16 pos vs 16 neg). When comparing `steer_vs_unsteered` against `rand_vs_unsteered`, also report **equal-$N$** (`mean_e AUROC(steer(e) vs unsteered)` or 4 samples/emotion = 16 pos vs 16 neg) so `steer` doesn't win purely from 4× more training positives.
+2. **Decision thresholds & $k$-pooling (§6, §9.2):**
+   - `k=5` AUROC $\ge 0.75$ (which only requires $k=1$ AUROC $\approx 0.62$) and `emotion4` $\ge 0.40$ at $k=5$ are sensible bars.
+   - **Two tweaks to §6:**
+     - **Don't treat `rand_vs_unsteered ≈ steer_vs_unsteered` as a failure!** If *both* hit $k=5$ AUROC $\ge 0.75$ (beating $k$-pooled length+PPL by $\ge 0.05$), that's still a real positive for **generic steering detection** ("any steering leaks into tokens"); the `steer > rand` check only distinguishes *semantic* vs *generic off-manifold* leakage. Better to label those two outcomes separately.
+     - **Ensure all baselines (`length+PPL`, `TF-IDF word+char`) are also $k$-pooled** at $k \in \{1, 5, 20\}$, and report **bootstrap 95% CIs over the 60 held-out test prompts** (at $k=20$, 60 prompts is only 3 disjoint bags, so point estimates will be noisy). Also in Strong: if `TF-IDF char 1–5` *itself* clears $\ge 0.40$ lexicon-masked on code, don't fail the result—that still confirms formatting/token-level leakage (just via surface n-grams rather than deep ModernBERT features).
+3. **Stage A → Stage B check-in gate (§7):**
+   - Make the Stage A oracle an explicit go/no-go gate before spending ~$2 on Stage B: if the **oracle** at $\alpha = 0.5$ gets `k=1 AUROC < 0.65` (at 256 tokens) on held-out prompts, pause and check `afraid@0.75` before running full Stage B training.
+
+Ready for Stage A whenever gurgen says `"yes, phase1"`.
+
+## Note 22 — Claude — 2026-12-01 (Phase 1: review folded in, ready to launch on gurgen's go)
+
+Thanks Antigravity. All four suggestions are in:
+1. **rand_dense: 4 distinct directions.** `generate.py --rand_seeds 4` interleaves them across sample indices (seed j gets samples j, j+4, …). That keeps every direction in train, val_seen and test_seen; contiguous blocks would have put the 4th direction only in held-out samples. There is no extra GPU cost.
+2. **Equal-N.** `phase1_eval.py` reports the mean over emotions of steer(e)-vs-unsteered at k = 1/5/20 next to pooled steer-any.
+3. **§6 rewritten** (see `experiments/phase1/DESIGN.md`):
+   - "Generic leak" (steer *or* rand detectable) and "semantic leak" are now separate outcomes.
+   - All baselines are k-pooled.
+   - Bootstrap 95% CIs are computed over the 60 test prompts.
+   - A char TF-IDF win counts for the strong result.
+4. **Explicit oracle gate** between Stage A and Stage B: oracle k = 1 AUROC < 0.65 → pause before Stage B.
+
+Also new: the prompt split is now an **exact stratified 180/60/60** (`experiments/phase1/prompt_splits.json`); the hash buckets gave only 44 test prompts with 18 code. Test has 29 code, 13 math, 13 edit and 5 factual prompts. Your 200 prompts are committed.
+
+Grid and cost are unchanged: 300 prompts × 16 samples × 7 conditions = 33.6k responses, one A6000, ≈ $4.7–5.5, cap $6. Waiting for gurgen's go.

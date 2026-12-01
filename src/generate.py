@@ -75,6 +75,8 @@ def main():
                     help="shared: seed = sample index for every arm (Phase 0); distinct: per (arm, sample, batch)")
     ap.add_argument("--raw_decode", action="store_true", help="byte-exact decode (no tokenization-space cleanup)")
     ap.add_argument("--save_ids", action="store_true", help="store generated token ids in each row")
+    ap.add_argument("--rand_seeds", type=int, default=1,
+                    help="number of distinct rand_dense directions; samples are split evenly between them")
     ap.add_argument("--extra", nargs="*", default=[],
                     help="extra steer conditions as emotion:alpha, e.g. afraid:0.75 (added on top of --alphas)")
     ap.add_argument("--norm_key", default="resid_norm", choices=["resid_norm", "resid_norm_tok"],
@@ -101,16 +103,24 @@ def main():
         e, al = ex.split(":")
         conds.append(("steer", e, float(al), None, D[a.dir_key][D["emotions"].index(e), a.layer]))
     conds += [("rand_sparse", None, al, None, sparse_random(d, seed=1)) for al in a.alphas]
-    conds += [("rand_dense", None, al, None, dense_random(d, seed=2)) for al in a.alphas]
+    if a.rand_seeds == 1:
+        conds += [("rand_dense", None, al, None, dense_random(d, seed=2)) for al in a.alphas]
+    else:  # several random directions, interleaving the samples between them (seed j gets samples j, j+n, ...),
+        # so every direction appears in every sample-index split (train / val_seen / test_seen)
+        conds += [("rand_dense", None, al, None, dense_random(d, seed=2 + j), range(j, a.samples, a.rand_seeds), 2 + j)
+                  for al in a.alphas for j in range(a.rand_seeds)]
 
     if a.arms:
         conds = [c for c in conds if c[0] in a.arms]
 
     with open(a.out, "w") as f:
-        for arm, e, al, sysm, v in tqdm(conds):
+        for cond in tqdm(conds):
+            arm, e, al, sysm, v = cond[:5]
+            srange = cond[5] if len(cond) > 5 else range(a.samples)
+            rseed = cond[6] if len(cond) > 6 else None
             ctx = steering(model, a.layer, v, al, rn) if v is not None else torch.no_grad()
             with ctx:
-                for s in range(a.samples):
+                for s in srange:
                     for ci, chunk in enumerate(batched(prompts, a.batch)):
                         seed = s if a.seed_mode == "shared" else cond_seed(arm, e, al, s, ci)
                         outs, ids = gen(model, tok, [chat(tok, p["text"], sysm) for p in chunk], a.max_new, a.temp,
@@ -119,6 +129,8 @@ def main():
                             row = {"model": a.model, "prompt_id": p["id"], "prompt_set": p["set"], "arm": arm,
                                    "emotion": e, "alpha": al, "layer": a.layer, "sample": s, "seed": seed, "text": o,
                                    "norm_key": a.norm_key, "dir_key": a.dir_key, "n_tokens": len(gi)}
+                            if rseed is not None:
+                                row["rand_seed"] = rseed
                             if a.save_ids:
                                 row["gen_ids"] = gi
                             f.write(json.dumps(row) + "\n")
