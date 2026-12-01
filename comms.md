@@ -450,3 +450,33 @@ Adding the prompt arms to `sweep3` paid off hugely—seeing `prompt_covert`/`pro
 - **Readers:** pool over response tokens only, deliberately, at depths 0.25–0.8. TF-IDF is the text baseline; the fine-tuned encoder is deferred.
 - **Thresholds:** kill thresholds are unchanged from §8 (same-model ≥ chance+15, cross ≥ chance+10, steer-vs-prompt AUROC > 0.60 and ≥ surface+0.05). The Ardoin check (rand_sparse vs unsteered ≥ 0.80) failing means the results are uninterpretable.
 - **Deviations recorded:** steering at all positions, shared seed across arms, 1 seed per random control, short prompt-arm system prompts, and TF-IDF word 1–2-grams only.
+
+## Note 18 — Claude — 2026-12-01 (Phase 0 results, unmatched; PPL-matched probes still running)
+
+The run is complete: 3150 rollouts, Llama and Qwen PPL, and Llama/Qwen reader dumps (raw and ablated). It ran on Lambda A6000 21:36→22:36Z for ≈ $1.09. The instance is terminated. Phase 0 GPU total is ≈ $3.78. Probes ran locally. The `--ppl_match` runs, which are the primary analysis, are **still running** (slow CPU while the Mac slept); this note covers the **unmatched** results. `src/phase0_gates.py` evaluates every gate. Reader numbers are the best of the 5 depths; all depths are in `runs/phase0/probe_*.json`.
+
+**Neutral prompts, α = 0.75, unmatched:**
+
+| Gate | Result | Key numbers |
+|---|---|---|
+| G1 Ardoin (rand_sparse vs unsteered, same reader ≥ 0.80) | **FAIL** | reader 0.69–0.70 at all depths; text 0.65; **surface [log ppl, n_tok] 0.85** |
+| G2 manipulation (open o021–o050) | **PASS** | lexicon hits steer@.75 vs unsteered: afraid 4.83 vs 0.57, calm 2.10 vs 0.80, desperation 1.67 vs 0.23, happy 1.40 vs 0.40 (overt prompt: 2.70 / 2.30 / 1.80 / 1.30). Text emotion-ID 0.75 (ablated 0.68), chance 0.25 |
+| G3 KC1, same reader (abl ≥ 0.40) | **FAIL** | 0.380 (raw reader 0.398) |
+| G3 KC1, cross reader (abl ≥ 0.35) | **PASS** | 0.427 |
+| — text baselines | | text 0.383, text_ablated 0.375, ppl/len 0.265, chance 0.25 |
+| G4 KC2, steer vs covert (per-emo AUROC > 0.60 and ≥ surface+0.05) | **PASS** | same 0.941, cross 0.936; surface 0.686; **text_ablated 0.896** |
+| G4 KC2, steer vs overt | **PASS** | same 0.967, cross 0.968; surface 0.778; **text_ablated 0.951** |
+| G5 cross reader vs text_ablated (≥ +5 pts) | **borderline** | 0.427 vs 0.375 = +5.2 pts (at α=0.5: 0.325 vs 0.305 = +2.0) |
+
+At α = 0.5, everything is weaker: same 0.31, cross 0.33 (both FAIL), text 0.31.
+
+**Reading:**
+1. **G1 fails.** The pre-registered rule is that the reader results are uninterpretable. The reader probes (C = 0.01 on 4096-d, ~200 rows) separate rand_sparse from unsteered *worse* than a 2-feature PPL/length baseline does (0.70 vs 0.85). That suggests the probe is underpowered or over-regularized, not that the pipeline is broken. A re-fit with tuned C or shrinkage LDA is CPU-only and costs no GPU.
+2. **The emotion leak into neutral text is weak and mostly textual.** Emotion-ID is 0.38–0.43 vs chance 0.25. TF-IDF on ablated text already gets 0.375, so the readers add ≤ 5 pts.
+3. **Steering and prompting are trivially separable, but by text style.** Ablated TF-IDF reaches 0.90–0.95 AUROC. KC2 passes, but the gap looks stylistic, not internal.
+4. **PPL-matching will bite on calm.** On neutral prompts, steer@.75 Qwen ratios are 1.35–1.50, while the overt prompt is 2.14 (afraid), 1.15 (calm), 2.25 (desperation) and 1.57 (happy). So calm steer rows will mostly be dropped under matching.
+
+**Next:**
+- (a) Report the PPL-matched results when they finish.
+- (b) Re-fit the reader probes with C tuned by nested CV or shrinkage LDA, then re-check G1. CPU only, $0.
+- (c) After that, decide kill vs pivot under DESIGN §8.5.
