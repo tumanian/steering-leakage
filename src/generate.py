@@ -17,6 +17,7 @@ Usage: python src/generate.py --model meta-llama/Llama-3.1-8B-Instruct \
 """
 import argparse
 import json
+import os
 import zlib
 import torch
 from tqdm import tqdm
@@ -75,6 +76,10 @@ def main():
                     help="shared: seed = sample index for every arm (Phase 0); distinct: per (arm, sample, batch)")
     ap.add_argument("--raw_decode", action="store_true", help="byte-exact decode (no tokenization-space cleanup)")
     ap.add_argument("--save_ids", action="store_true", help="store generated token ids in each row")
+    ap.add_argument("--sample_major", action="store_true",
+                    help="loop samples outermost, so a partial run has every condition at fewer samples")
+    ap.add_argument("--resume", action="store_true",
+                    help="append to --out, skipping (condition, sample) units already complete there")
     ap.add_argument("--rand_seeds", type=int, default=1,
                     help="number of distinct rand_dense directions; samples are split evenly between them")
     ap.add_argument("--extra", nargs="*", default=[],
@@ -113,29 +118,56 @@ def main():
     if a.arms:
         conds = [c for c in conds if c[0] in a.arms]
 
-    with open(a.out, "w") as f:
-        for cond in tqdm(conds):
+    def ckey(arm, e, al, s, rseed):
+        return (arm, e, round(float(al), 6), s, rseed)
+
+    done = set()
+    if a.resume and os.path.exists(a.out):
+        cnt = {}
+        good = []
+        with open(a.out) as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    break                                   # truncated last line
+                k = ckey(r["arm"], r["emotion"], r["alpha"], r["sample"], r.get("rand_seed"))
+                good.append((k, line))
+                cnt[k] = cnt.get(k, 0) + 1
+        done = {k for k, n in cnt.items() if n == len(prompts)}
+        keep = [l for k, l in good if k in done]
+        with open(a.out, "w") as f:                         # drop partial units, then append
+            f.writelines(keep)
+        print("resume: kept", len(keep), "rows,", len(done), "complete units")
+
+    units = []                                              # (cond, sample)
+    for cond in conds:
+        srange = cond[5] if len(cond) > 5 else range(a.samples)
+        units += [(cond, s) for s in srange]
+    if a.sample_major:
+        units.sort(key=lambda u: u[1])                      # stable: condition order kept within a sample
+    with open(a.out, "a" if a.resume else "w") as f:
+        for cond, s in tqdm(units):
             arm, e, al, sysm, v = cond[:5]
-            srange = cond[5] if len(cond) > 5 else range(a.samples)
             rseed = cond[6] if len(cond) > 6 else None
+            if ckey(arm, e, al, s, rseed) in done:
+                continue
             ctx = steering(model, a.layer, v, al, rn) if v is not None else torch.no_grad()
             with ctx:
-                for s in srange:
-                    for ci, chunk in enumerate(batched(prompts, a.batch)):
-                        seed = s if a.seed_mode == "shared" else cond_seed(arm, e, al, s, ci)
-                        outs, ids = gen(model, tok, [chat(tok, p["text"], sysm) for p in chunk], a.max_new, a.temp,
-                                        seed=seed, raw=a.raw_decode)
-                        for p, o, gi in zip(chunk, outs, ids):
-                            row = {"model": a.model, "prompt_id": p["id"], "prompt_set": p["set"], "arm": arm,
-                                   "emotion": e, "alpha": al, "layer": a.layer, "sample": s, "seed": seed, "text": o,
-                                   "norm_key": a.norm_key, "dir_key": a.dir_key, "n_tokens": len(gi)}
-                            if rseed is not None:
-                                row["rand_seed"] = rseed
-                            if a.save_ids:
-                                row["gen_ids"] = gi
-                            f.write(json.dumps(row) + "\n")
-                        f.flush()
-
+                for ci, chunk in enumerate(batched(prompts, a.batch)):
+                    seed = s if a.seed_mode == "shared" else cond_seed(arm, e, al, s, ci)
+                    outs, ids = gen(model, tok, [chat(tok, p["text"], sysm) for p in chunk], a.max_new, a.temp,
+                                    seed=seed, raw=a.raw_decode)
+                    for p, o, gi in zip(chunk, outs, ids):
+                        row = {"model": a.model, "prompt_id": p["id"], "prompt_set": p["set"], "arm": arm,
+                               "emotion": e, "alpha": al, "layer": a.layer, "sample": s, "seed": seed, "text": o,
+                               "norm_key": a.norm_key, "dir_key": a.dir_key, "n_tokens": len(gi)}
+                        if rseed is not None:
+                            row["rand_seed"] = rseed
+                        if a.save_ids:
+                            row["gen_ids"] = gi
+                        f.write(json.dumps(row) + "\n")
+                    f.flush()
 
 if __name__ == "__main__":
     main()

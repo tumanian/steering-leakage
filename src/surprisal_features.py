@@ -82,6 +82,8 @@ def main():
     ap.add_argument("--splits", nargs="*", help="only rows in these splits (splits.py), e.g. test test_seen")
     ap.add_argument("--arms", nargs="*", help="only rows of these arms")
     ap.add_argument("--max_samples", type=int, help="only rows with sample index < this (oracle subsampling)")
+    ap.add_argument("--shard", type=int, default=0, help="score only rows with (index %% nshards) == shard")
+    ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--steer_emotion", help="oracle: also score under the model steered with this emotion")
     ap.add_argument("--directions")
     ap.add_argument("--dir_key", default="directions_last")
@@ -95,7 +97,7 @@ def main():
     rows = read_jsonl(a.rollouts)
     idx = [i for i, r in enumerate(rows)
            if (not a.splits or split(r) in a.splits) and (not a.arms or r["arm"] in a.arms)
-           and (a.max_samples is None or r.get("sample", 0) < a.max_samples)]
+           and (a.max_samples is None or r.get("sample", 0) < a.max_samples) and i % a.nshards == a.shard]
     steer_ctx = None
     if a.steer_emotion:
         D = torch.load(a.directions)

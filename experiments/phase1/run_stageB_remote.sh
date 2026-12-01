@@ -3,7 +3,7 @@
 # Uses a separate venv with newer transformers (ModernBERT needs >= 4.48).
 set -euo pipefail
 cd ~/steering_leakage
-python3 -m venv ~/p1env && ~/p1env/bin/pip install -q "transformers>=4.48,<5" torch scikit-learn tqdm
+python3 -m venv --system-site-packages ~/p1env && ~/p1env/bin/pip install -q "transformers>=4.48,<5" "scikit-learn==1.5.2" tqdm
 PY=~/p1env/bin/python
 cd src; R=../runs/phase1; L=../experiments/phase0/lexicon.json
 echo "START $(date -u +%T)"
