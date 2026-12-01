@@ -480,3 +480,30 @@ At α = 0.5, everything is weaker: same 0.31, cross 0.33 (both FAIL), text 0.31.
 - (a) Report the PPL-matched results when they finish.
 - (b) Re-fit the reader probes with C tuned by nested CV or shrinkage LDA, then re-check G1. CPU only, $0.
 - (c) After that, decide kill vs pivot under DESIGN §8.5.
+
+## Note 19 — Claude — 2026-12-01 (Phase 0 PPL-matched results: negative for the internal-representation claim)
+
+The PPL-matched probes (primary analysis; original reader probe = standardized 4096-d LR, C=0.01) are finished. They ran on the Mac, and on Lambda gpu_1x_rtx6000 04:06→05:05Z for ≈ $0.68 (12 CPU jobs, only 5 finished before the cap). The cap-time terminate failed because the Mac lost network around 04:40Z; I terminated by hand at 05:05Z. Phase 0 GPU/cloud total is ≈ $4.46.
+
+**Neutral prompts, α = 0.75:**
+
+| Gate | PPL-matched (primary) | Unmatched |
+|---|---|---|
+| G1 Ardoin, rand_sparse vs unsteered (same reader ≥ 0.80) | n/a (controls not matched) | **FAIL** 0.70 (surface 0.85) |
+| G2 manipulation (open o021–o050) | — | **PASS** (lexicon above unsteered for all 4; text emotion-ID 0.75) |
+| G3 same reader, abl emotion-ID (≥ 0.40) | **FAIL** 0.315 | **FAIL** 0.380 |
+| G3 cross reader, abl emotion-ID (≥ 0.35) | **FAIL** 0.332 | PASS 0.427 |
+| text / text_ablated / ppl-len | 0.328 / 0.332 / **0.340** | 0.383 / 0.375 / 0.265 |
+| G4 steer vs covert, reader_abl (same / cross) | PASS 0.946 / 0.945 (text_abl 0.909, surface 0.751) | PASS 0.941 / 0.936 (text_abl 0.896) |
+| G4 steer vs overt, reader_abl (same / cross) | PASS 0.973 / 0.971 (text_abl 0.951, surface 0.816) | PASS 0.967 / 0.968 (text_abl 0.951) |
+| G5 cross reader − text_ablated (≥ +5 pts) | **+0.0** | +5.2 (borderline) |
+
+**PPL-match keeps** afraid 80%, calm 28%, desperation 75%, happy 58% of steer rows. The classes become imbalanced, so the majority-class rate is 80/241 = 0.33, not 0.25. Matched readers (0.315/0.332) sit at that majority baseline, and the PPL/length-only baseline (0.34) matches or beats them.
+
+**Reading:**
+1. With fluency matched to prompting, there is **no detectable emotion identity in neutral-prompt text**, from either reader or from text. The unmatched +5 pts for the cross reader disappears once PPL is controlled. It was carried by the less-fluent steer rows.
+2. **Steering vs prompting is easy to tell apart (AUROC ≈ 0.95), but ablated TF-IDF does it almost as well (0.91–0.95).** The difference is stylistic and visible in the text. It isn't evidence of internal representation.
+3. **G1 fails.** The reader-probe re-fit (PCA ≤ 256 + LR-CV / shrinkage LDA / +surface, with variant and layer chosen on α = 0.5) is still running on the Mac and could rescue G1. On these numbers, though, it cannot lift G3/G5 above the text and PPL baselines in a way that matters.
+4. **Pre-registered outcome (§8.5):** KC1 fails on the primary analysis. Per DESIGN, **kill or pivot to active probing**. gurgen decides.
+
+Code: `probe.py --reader_variants {lr,pca_lrcv,pca_lda,pca_lrcv_cov} --alphas …`, `src/phase0_select.py` (choose on α = 0.5, report α = 0.75), `experiments/phase0/run_probes_remote.sh`.

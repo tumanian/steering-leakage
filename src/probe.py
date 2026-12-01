@@ -21,7 +21,9 @@ import re
 from pathlib import Path
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+from sklearn.decomposition import PCA
+from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
+from sklearn.linear_model import LogisticRegression, LogisticRegressionCV
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import StandardScaler
@@ -40,18 +42,37 @@ def ablate(texts, lex):
 
 
 def cv_scores(X_fn, y, groups, binary, C=1.0, n_splits=5):
-    """Out-of-fold predictions with prompt-grouped CV. X_fn(train_idx, test_idx) -> (Xtr, Xte)."""
+    """Out-of-fold predictions with prompt-grouped CV. X_fn(train_idx, test_idx) -> (Xtr, Xte).
+    C is either an L2 strength for LogisticRegression or a factory make_clf(train_groups) -> estimator."""
     n_splits = min(n_splits, len(set(groups)))
     oof = np.zeros(len(y)) if binary else np.empty(len(y), dtype=object)
+    groups = np.asarray(groups)
     for tr, te in GroupKFold(n_splits).split(np.zeros(len(y)), y, groups):
         Xtr, Xte = X_fn(tr, te)
-        clf = LogisticRegression(max_iter=2000, C=C)
+        clf = C(groups[tr]) if callable(C) else LogisticRegression(max_iter=2000, C=C)
         clf.fit(Xtr, y[tr])
         oof[te] = clf.predict_proba(Xte)[:, 1] if binary else clf.predict(Xte)
     return oof
 
 
-def featurizers(rows, texts, reader, reader_abl, reader_c):
+def lrcv(groups_tr):
+    """Logistic regression with C chosen by an inner prompt-grouped 3-fold CV (log-loss)."""
+    inner = list(GroupKFold(min(3, len(set(groups_tr)))).split(np.zeros(len(groups_tr)), groups=groups_tr))
+    return LogisticRegressionCV(Cs=np.logspace(-4, 1, 8), cv=inner, scoring="neg_log_loss", max_iter=3000)
+
+
+def lda(_groups_tr):
+    return LinearDiscriminantAnalysis(solver="lsqr", shrinkage="auto")
+
+
+READER_VARIANTS = {  # name -> (use_pca, add_surface_covariates, classifier)
+    "pca_lrcv": (True, False, lrcv),
+    "pca_lda": (True, False, lda),
+    "pca_lrcv_cov": (True, True, lrcv),
+}
+
+
+def featurizers(rows, texts, reader, reader_abl, reader_c, variants=("lr",)):
     covs = np.array([[np.log(max(r.get("ppl", 1.0), 1e-6)), r.get("n_tokens", len(r["text"].split()))] for r in rows])
     out = {}
 
@@ -67,16 +88,33 @@ def featurizers(rows, texts, reader, reader_abl, reader_c):
             return s.fit_transform(mat[tr]), s.transform(mat[te])
         return f
 
-    # (featurizer_fn, C)
+    def pca_feats(mat, with_covs, k=256):
+        # Scaler + PCA fit on the training fold only; optionally append standardized surface covariates.
+        def f(tr, te):
+            s = StandardScaler().fit(mat[tr])
+            p = PCA(n_components=min(k, len(tr) - 1, mat.shape[1]), random_state=0).fit(s.transform(mat[tr]))
+            Xtr, Xte = p.transform(s.transform(mat[tr])), p.transform(s.transform(mat[te]))
+            Xtr, Xte = Xtr / np.sqrt(p.explained_variance_[0]), Xte / np.sqrt(p.explained_variance_[0])
+            if with_covs:
+                c = StandardScaler().fit(covs[tr])
+                Xtr, Xte = np.hstack([Xtr, c.transform(covs[tr])]), np.hstack([Xte, c.transform(covs[te])])
+            return Xtr, Xte
+        return f
+
+    # (featurizer_fn, C or classifier factory)
     out["text"] = (tfidf(texts["raw"]), 1.0)
     out["text_ablated"] = (tfidf(texts["ablated"]), 1.0)
     out["ppl_length_only"] = (scaled(covs), 1.0)
-    if reader is not None:
-        for j, l in enumerate(reader["layers"]):
-            out[f"reader_L{l}"] = (scaled(reader["feats"][:, j]), reader_c)
-    if reader_abl is not None:
-        for j, l in enumerate(reader_abl["layers"]):
-            out[f"reader_abl_L{l}"] = (scaled(reader_abl["feats"][:, j]), reader_c)
+    for tag, rd in (("reader", reader), ("reader_abl", reader_abl)):
+        if rd is None:
+            continue
+        for j, l in enumerate(rd["layers"]):
+            for v in variants:
+                if v == "lr":
+                    out[f"{tag}_L{l}"] = (scaled(rd["feats"][:, j]), reader_c)
+                else:
+                    use_pca, with_covs, clf = READER_VARIANTS[v]
+                    out[f"{tag}_{v}_L{l}"] = (pca_feats(rd["feats"][:, j], with_covs), clf)
     return out
 
 
@@ -97,6 +135,10 @@ def main():
     ap.add_argument("--reader", help="npz from reader_dump.py (rows aligned with --rollouts)")
     ap.add_argument("--reader_ablated", help="ablated npz (auto-detected as <reader>_ablated.npz if omitted)")
     ap.add_argument("--reader_c", type=float, default=0.01, help="L2 C for high-dim reader probes (default 0.01)")
+    ap.add_argument("--reader_variants", nargs="+", default=["lr"], choices=["lr", *READER_VARIANTS],
+                    help="lr = standardized 4096-d + LogisticRegression(C=reader_c); pca_* = PCA<=256 per fold + "
+                         "LogisticRegressionCV / shrinkage LDA; *_cov also appends [log ppl, n_tokens]")
+    ap.add_argument("--alphas", type=float, nargs="+", help="restrict to these steer alphas (default: all)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--all_prompts", action="store_true")
     ap.add_argument("--open_eval", action="store_true",
@@ -142,13 +184,15 @@ def main():
             results[f"{al}/ppl_match_kept/{e}"] = kept / n
             print(f"ppl_match {k}: kept {kept}/{n} (cap {a.ppl_field} <= {caps[e]:.3f})")
     alphas = sorted({r["alpha"] for r in allrows if r["arm"] == "steer"})
+    if a.alphas:
+        alphas = [al for al in alphas if al in a.alphas]
 
     def subset(idx):
         rows = [allrows[i] for i in idx]
         raw = [r["text"] for r in rows]
         rd = None if reader is None else {"layers": reader["layers"], "feats": reader["feats"][idx]}
         rd_abl = None if reader_abl is None else {"layers": reader_abl["layers"], "feats": reader_abl["feats"][idx]}
-        return rows, featurizers(rows, {"raw": raw, "ablated": ablate(raw, lex)}, rd, rd_abl, a.reader_c)
+        return rows, featurizers(rows, {"raw": raw, "ablated": ablate(raw, lex)}, rd, rd_abl, a.reader_c, a.reader_variants)
 
     for al in alphas:
         # 1. Emotion ID among steered rows
