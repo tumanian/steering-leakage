@@ -13,4 +13,5 @@ Budget: $50 total (gurgen, 2026-11-30).
 | 2026-12-01 | Phase 1 Stage A (generation ran 06:53→~09:18Z; Mac session died mid-pull; remote self-terminate ~10:26Z; **results lost**) | Lambda gpu_1x_a6000 | ~3.55 h × $1.09/h ≈ $3.87 (est.) |
 | 2026-12-01 | Phase 1 Stage A rerun (33.6k rollouts, 4 oracles, 4 surprisal shards; completed & synced; instance confirmed terminated) | Lambda gpu_1x_a6000 | 18:50→22:42Z, ~3.87 h × $1.09/h ≈ $4.22 (est.) |
 | 2026-12-02 | Phase 1 Stage B attempt 1 (hit .npz loop bug, hot-patched; `pred_surp_steer_vs_unsteered.jsonl` synced; crashed on ModernBertModel import; cleanly terminated) | Lambda gpu_1x_a6000 | 23:55→00:32Z, ~0.62 h × $1.09/h ≈ $0.68 (est.) |
+| 2026-12-02 | Phase 1 Stage B attempt 2 (all 4 Surprisal + 4 ModernBERT raw + 2 ModernBERT lexicon-masked completed & synced; ByT5 OOM'd at max_len=1536 bs=16; cleanly terminated) | Lambda gpu_1x_a6000 | 00:34→01:22Z, ~0.80 h × $1.09/h ≈ $0.87 (est.) |
 | 2026-12-01 | Phase 1 Stage A rerun (33,600 rollouts, oracle ×4, surprisal; all synced to Mac; terminate requested on JOB_DONE) | Lambda gpu_1x_a6000 | 18:50:09→22:21:39Z, 3.53 h × $1.09/h ≈ $3.84 |
