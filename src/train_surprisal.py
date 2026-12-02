@@ -20,9 +20,13 @@ Q = [0.05, 0.25, 0.5, 0.75, 0.95]
 
 def per_row(npz):
     off = npz["offsets"]
-    for k, r in enumerate(npz["rows"]):
+    rows = npz["rows"]
+    lp = npz["lp"]
+    ent = npz["ent"]
+    rank = npz["rank"]
+    for k, r in enumerate(rows):
         s, e = off[k], off[k + 1]
-        yield int(r), npz["lp"][s:e], npz["ent"][s:e], npz["rank"][s:e]
+        yield int(r), lp[s:e], ent[s:e], rank[s:e]
 
 
 def stats(lp, ent, rank):

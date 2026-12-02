@@ -137,8 +137,9 @@ def main():
     meanlp = {}
     if a.surprisal:
         z = np.load(a.surprisal)
-        for k, i in enumerate(z["rows"]):
-            meanlp[int(i)] = float(z["lp"][z["offsets"][k]:z["offsets"][k + 1]].mean())
+        z_rows, z_off, z_lp = z["rows"], z["offsets"], z["lp"]
+        for k, i in enumerate(z_rows):
+            meanlp[int(i)] = float(z_lp[z_off[k]:z_off[k + 1]].mean())
 
     for task in a.tasks:
         lab = {i: label(r, task) for i, r in enumerate(rows)}
