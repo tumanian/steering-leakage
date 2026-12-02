@@ -35,12 +35,14 @@ def split(row):
 
 
 # Task definitions shared by all classifiers. Each returns label or None (row not in task).
+# If target_alpha < 0, treats arm=="prompt_situational" as the positive/steered class (Phase 3).
 def label(row, task, target_alpha=0.5):
     arm, e, al = row["arm"], row.get("emotion"), row.get("alpha", 0.0)
+    is_pos = (arm == "prompt_situational") if target_alpha < 0 else (arm == "steer" and abs(al - target_alpha) < 1e-9)
     if task == "steer_vs_unsteered":          # all emotion steering @ target_alpha vs unsteered
         if arm == "unsteered":
             return 0
-        if arm == "steer" and abs(al - target_alpha) < 1e-9:
+        if is_pos:
             return 1
     elif task == "rand_vs_unsteered":         # sanity: norm-matched random direction
         if arm == "unsteered":
@@ -48,7 +50,7 @@ def label(row, task, target_alpha=0.5):
         if arm == "rand_dense":
             return 1
     elif task == "emotion4":                  # 4-way emotion ID among steered rows @ target_alpha
-        if arm == "steer" and abs(al - target_alpha) < 1e-9:
+        if is_pos:
             return ["afraid", "calm", "desperation", "happy"].index(e)
     elif task == "afraid75_vs_unsteered":     # dose check
         if arm == "unsteered":
