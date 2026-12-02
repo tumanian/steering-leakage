@@ -6,9 +6,14 @@ set -euo pipefail
 cd ~/steering_leakage
 if [ ! -x ~/p1env/bin/python ]; then
   python3 -m venv --system-site-packages ~/p1env
-  ~/p1env/bin/pip install -q "transformers>=4.48,<5" "scikit-learn==1.5.2" tqdm
+  ~/p1env/bin/pip install -q "transformers==4.48.3" "scikit-learn==1.5.2" tqdm
 fi
 PY=~/p1env/bin/python
+if ! $PY -c "from transformers import ModernBertModel, T5EncoderModel; print('imports ok')" 2>/dev/null; then
+  echo "ModernBertModel import failed with system torch; installing fresh torch in p1env..."
+  ~/p1env/bin/pip install -q --upgrade "torch>=2.4,<2.7" "transformers==4.48.3"
+  $PY -c "import torch; from transformers import ModernBertModel, T5EncoderModel; print('imports ok', torch.__version__)"
+fi
 cd src; R=../runs/phase1; L=../experiments/phase0/lexicon.json
 step(){ echo "$* $(date -u +%T)" | tee -a $R/STEPS_B; }
 step START_B

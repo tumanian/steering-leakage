@@ -65,7 +65,7 @@ fi
 if ! $SSH 'test -f steering_leakage/sweep.pid'; then
   rsync -az -e "ssh $SSHO" --exclude .git --exclude .env --exclude .keys --exclude runs --exclude __pycache__ ./ "ubuntu@${IP}:steering_leakage/" || terminate DEPLOY_FAILED
   $SSH "mkdir -p steering_leakage/runs/phase1" && \
-    rsync -az -e "ssh $SSHO" runs/phase1/rollouts.jsonl runs/phase1/surprisal.npz runs/phase1/oracle_*.npz "ubuntu@${IP}:steering_leakage/runs/phase1/" || terminate DEPLOY_FAILED
+    rsync -az -e "ssh $SSHO" runs/phase1/rollouts.jsonl runs/phase1/surprisal.npz runs/phase1/oracle_*.npz runs/phase1/pred_*.jsonl "ubuntu@${IP}:steering_leakage/runs/phase1/" || terminate DEPLOY_FAILED
   log "data uploaded"
   printf '%s\n' "$HF_TOKEN" | $SSH 'read -r HF_TOKEN; export HF_TOKEN; cd steering_leakage; nohup setsid bash experiments/phase1/run_stageB_remote.sh > runs/phase1/stageB.log 2>&1 < /dev/null & echo $! > sweep.pid; echo pid $(cat sweep.pid)'
   log "stageB job launched"
