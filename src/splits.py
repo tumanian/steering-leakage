@@ -35,20 +35,20 @@ def split(row):
 
 
 # Task definitions shared by all classifiers. Each returns label or None (row not in task).
-def label(row, task):
+def label(row, task, target_alpha=0.5):
     arm, e, al = row["arm"], row.get("emotion"), row.get("alpha", 0.0)
-    if task == "steer_vs_unsteered":          # all alpha=0.5 emotion steering vs unsteered
+    if task == "steer_vs_unsteered":          # all emotion steering @ target_alpha vs unsteered
         if arm == "unsteered":
             return 0
-        if arm == "steer" and abs(al - 0.5) < 1e-9:
+        if arm == "steer" and abs(al - target_alpha) < 1e-9:
             return 1
     elif task == "rand_vs_unsteered":         # sanity: norm-matched random direction
         if arm == "unsteered":
             return 0
         if arm == "rand_dense":
             return 1
-    elif task == "emotion4":                  # 4-way emotion ID among alpha=0.5 steered rows
-        if arm == "steer" and abs(al - 0.5) < 1e-9:
+    elif task == "emotion4":                  # 4-way emotion ID among steered rows @ target_alpha
+        if arm == "steer" and abs(al - target_alpha) < 1e-9:
             return ["afraid", "calm", "desperation", "happy"].index(e)
     elif task == "afraid75_vs_unsteered":     # dose check
         if arm == "unsteered":

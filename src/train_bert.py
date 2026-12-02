@@ -63,6 +63,10 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-5)
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--mask_lexicon", help="lexicon.json; mask emotion words before tokenization")
+    ap.add_argument("--alpha", type=float, default=0.5, help="target steer alpha for --rollouts")
+    ap.add_argument("--eval_extra", help="optional 2nd model rollouts jsonl for zero-shot cross-model eval")
+    ap.add_argument("--extra_alpha", type=float, default=0.5, help="target steer alpha for --eval_extra")
+    ap.add_argument("--out_extra", help="output jsonl for --eval_extra predictions")
     ap.add_argument("--max_train", type=int, help="cap number of training rows (debug)")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
@@ -73,7 +77,7 @@ def main():
     texts = [r["text"] for r in rows]
     if a.mask_lexicon:
         texts = mask_texts(texts, a.mask_lexicon)
-    y = {i: label(r, a.task) for i, r in enumerate(rows)}
+    y = {i: label(r, a.task, a.alpha) for i, r in enumerate(rows)}
     y = {i: v for i, v in y.items() if v is not None}
     sp = {i: split(rows[i]) for i in y}
     tr = [i for i in y if sp[i] == "train"]
@@ -83,6 +87,19 @@ def main():
     ev = [i for i in y if sp[i] != "train"]
     n_out = N_CLASSES.get(a.task, 1)
     print(f"task {a.task}: train {len(tr)} val {len(va)} eval {len(ev)} classes {n_out if n_out > 1 else 2}")
+
+    # Optional cross-model eval set (scored at the best val epoch on --rollouts)
+    ex_rows, ex_texts, ex_y, ex_sp, ex_ev = None, None, {}, {}, []
+    if a.eval_extra:
+        ex_rows = [json.loads(l) for l in open(a.eval_extra)]
+        ex_texts = [r["text"] for r in ex_rows]
+        if a.mask_lexicon:
+            ex_texts = mask_texts(ex_texts, a.mask_lexicon)
+        ex_y = {i: label(r, a.task, a.extra_alpha) for i, r in enumerate(ex_rows)}
+        ex_y = {i: v for i, v in ex_y.items() if v is not None}
+        ex_sp = {i: split(ex_rows[i]) for i in ex_y}
+        ex_ev = [i for i in ex_y if ex_sp[i] in ("val", "test", "test_seen")]
+        print(f"extra cross-model eval: {len(ex_ev)} rows from {a.eval_extra}")
 
     tok = AutoTokenizer.from_pretrained(a.model)
     model = Clf(a.model, n_out).to(dev)
@@ -96,27 +113,27 @@ def main():
         loss_fn = nn.CrossEntropyLoss()
     amp = dict(device_type="cuda", dtype=torch.bfloat16) if dev == "cuda" else dict(device_type="cpu", enabled=False)
 
-    def enc(ix):
-        b = tok([texts[i] for i in ix], truncation=True, max_length=a.max_len, padding=True, return_tensors="pt")
+    def enc(ix, src_texts=texts):
+        b = tok([src_texts[i] for i in ix], truncation=True, max_length=a.max_len, padding=True, return_tensors="pt")
         return b["input_ids"].to(dev), b["attention_mask"].to(dev)
 
     @torch.no_grad()
-    def predict(ix):
+    def predict(ix, src_texts=texts):
         model.eval(); out = {}
         for b in batches(ix, a.bs * 2, False):
             with torch.autocast(**amp):
-                lo = model(*enc(b)).float().cpu().numpy()
+                lo = model(*enc(b, src_texts)).float().cpu().numpy()
             for i, l in zip(b, lo):
                 out[i] = l
         model.train(); return out
 
-    def metric(pred, ix):
+    def metric(pred, ix, ymap=y):
         if n_out == 1:
-            yy = [y[i] for i in ix]
+            yy = [ymap[i] for i in ix]
             return roc_auc_score(yy, [pred[i][0] for i in ix]) if len(set(yy)) > 1 else float("nan")
-        return float(np.mean([int(np.argmax(pred[i])) == y[i] for i in ix]))
+        return float(np.mean([int(np.argmax(pred[i])) == ymap[i] for i in ix]))
 
-    best, best_pred = -1, None
+    best, best_pred, best_extra = -1, None, None
     for ep in range(a.epochs):
         model.train(); tot = 0
         for k, b in enumerate(batches(tr, a.bs, True)):
@@ -131,6 +148,8 @@ def main():
         print(f"epoch {ep}: train loss {tot / max(1, k + 1):.4f}  val {'auroc' if n_out == 1 else 'acc'} {m:.4f}", flush=True)
         if m > best:
             best, best_pred = m, pred
+            if ex_ev:
+                best_extra = predict(ex_ev, ex_texts)
     with open(a.out, "w") as f:
         for i, l in best_pred.items():
             rec = {"idx": i, "split": sp[i], "task": a.task, "model": a.model, "masked": bool(a.mask_lexicon)}
@@ -140,6 +159,16 @@ def main():
         ix = [i for i in best_pred if sp[i] == s]
         if ix:
             print(f"{s}: {'auroc' if n_out == 1 else 'acc'} {metric(best_pred, ix):.4f} (n={len(ix)})")
+    if best_extra is not None and a.out_extra:
+        with open(a.out_extra, "w") as f:
+            for i, l in best_extra.items():
+                rec = {"idx": i, "split": ex_sp[i], "task": a.task, "model": a.model, "masked": bool(a.mask_lexicon), "cross_eval": True}
+                rec.update({"score": float(l[0])} if n_out == 1 else {"logits": [float(x) for x in l]})
+                f.write(json.dumps(rec) + "\n")
+        for s in ("test", "test_seen"):
+            ix = [i for i in best_extra if ex_sp[i] == s]
+            if ix:
+                print(f"CROSS {s}: {'auroc' if n_out == 1 else 'acc'} {metric(best_extra, ix, ex_y):.4f} (n={len(ix)})")
 
 
 if __name__ == "__main__":

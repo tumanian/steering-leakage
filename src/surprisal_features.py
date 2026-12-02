@@ -111,15 +111,20 @@ def main():
             pre_cache[pid] = tok(chat(tok, ptext[pid]), add_special_tokens=False).input_ids
         return pre_cache[pid]
 
-    # sort by length for efficient batching
-    lens = {i: len(rows[i].get("gen_ids") or tok(rows[i]["text"], add_special_tokens=False).input_ids) for i in idx}
+    # sort by length for efficient batching; only reuse gen_ids if same model/tokenizer
+    def resp_ids(r):
+        if r.get("gen_ids") and r.get("model") == a.model:
+            return r["gen_ids"]
+        return tok(r["text"], add_special_tokens=False).input_ids
+
+    lens = {i: len(resp_ids(rows[i])) for i in idx}
     order = sorted(idx, key=lambda i: lens[i])
     keys = ["lp", "ent", "rank"] + (["lp_steer", "kl"] if steer_ctx else [])
     res = {}
     for j in tqdm(range(0, len(order), a.batch)):
         chunk = order[j:j + a.batch]
         pres = [prefix(rows[i]["prompt_id"]) for i in chunk]
-        resp = [rows[i].get("gen_ids") or tok(rows[i]["text"], add_special_tokens=False).input_ids for i in chunk]
+        resp = [resp_ids(rows[i]) for i in chunk]
         for i, d in zip(chunk, score_batch(model, tok, pres, resp, steer_ctx)):
             res[i] = d
     kept = [i for i in idx if res.get(i) is not None]
