@@ -142,3 +142,29 @@ Single forward pass (`use_cache=False`, no sampling) on next-token logits after 
 - **Judge Detects Signal:** Primary judge (`Mistral-7B-Instruct-v0.3`, `scale_1_9`) achieves `k=20` AUROC `≥ 0.65` (95% CI `> 0.50`) on `desperation vs. unsteered` on at least one model (or comes within `0.05` AUROC of cross-model `ModernBERT_masked` at `k=20`).
 - **Sub-Perceptual to Untrained Judge:** Cross-model `ModernBERT_masked` beats the best zero-shot judge by `≥ +0.10` AUROC at `k=20` on `desperation vs. unsteered` (and/or `desperation vs. calm`), while the primary judge remains near chance (`k=20` AUROC `< 0.60` or 95% CI spans `0.50`).
 - **`[MASK]` Shortcut Threshold:** If cross-model `ModernBERT_masked` drops `< 0.05` AUROC at `k=20` when restricted to `mask_count == 0`, `[MASK]` frequency does not drive cross-family transfer; if it drops `≥ 0.05`, flag `[MASK]` leakage prominently.
+
+---
+
+## 6. Stage 2a: KL-Matched Qwen Whisper Replication (Cap `\$2.50`)
+
+**Goal:** Eliminate the `1.92×` full-`test` KL dose mismatch found in Stage 0e (`Qwen α=0.08`: `0.1439` nats/tok vs. `Llama α=0.5`: `0.0751` nats/tok) by calibrating Qwen down to match Llama's `~0.0751` nats/tok steered KL ("whisper regime"), and evaluate both cross-family survival (`L → Q_matched`) and whisper-teacher training (`Q_matched → L`) on **full 300 prompts (`L0_full`)** and **127 code prompts (`L2_code_raw` & `L3_pure_code`)**.
+
+### 6.1 Full-`val` KL Calibration (Zero `test` Leakage)
+- Sweep `α ∈ {0.045, 0.050, 0.055, 0.060, 0.065}` on `Qwen/Qwen2.5-7B-Instruct` (`L16`, `runs/phase2/qwen_directions_chat.pt`, `directions_last`, `resid_norm_tok`) across **all 60 `val` prompts** (`experiments/phase1/prompt_splits.json`) × all 4 emotions (`afraid`, `calm`, `desperation`, `happy`, 1 sample/prompt, `max_new=256`, `T=0.7`, `top_p=0.95`).
+- Compute exact token-weighted mean steered KL on each `(α, emotion)`'s own 60 steered sequences, average across the 4 emotions, and select:
+  $$\alpha^* = \arg\min_{\alpha} |\overline{\text{KL}}_{\text{steered, val}}(\alpha) - 0.0751|$$
+- **Re-plan gate:** If `α*` hits either grid boundary (`0.045` with `KL > 0.11` or `0.065` with `KL < 0.04`), stop and re-plan before full rollout generation.
+
+### 6.2 Rollout Generation & Full-`test` KL Verification
+- Reuse the exact `2,400` `unsteered` (`α=0.0`) rows from `runs/phase2/qwen_rollouts.jsonl`.
+- Generate `12,000` new Qwen rows (`300 prompts × 8 samples × 5 arms`: 4 emotions at `α*` + 4-seed interleaved `rand_dense` at `α*`, `max_new=256`, `T=0.7`, `top_p=0.95`, `seed_mode=distinct`, `--raw_decode --save_ids`, `--resume`) and merge into `runs/paper/stage2a/qwen_klmatched_rollouts.jsonl` (`14,400` rows).
+- Compute full-`test` KL across all 4 emotions (`max_samples=5` on `test`, matching Phase 2) via `src/surprisal_features.py`.
+
+### 6.3 Detectors & Metrics (`k ∈ {1, 5, 20}`, 95% CIs, TPR @ 1% FPR)
+1. **Full 300 Prompts (`L0_full`, 208-word lexicon-masked):** `ModernBERT-base` (`seed=0`, `epochs=3`, `bs=32`) for `L → Q_matched`, `Q_matched → Q_matched`, and `Q_matched → L` on `steer_vs_unsteered`, `rand_vs_unsteered`, and `emotion4`. Report `steer_vs_unsteered`, headline `desperation_vs_unsteered`, `rand_vs_unsteered`, `Surface-20` baseline, and post-hoc `desperation vs. calm`.
+2. **127 Code Prompts (`L2_code_raw` & `L3_pure_code`, matching Stage 1.5):** `ModernBERT-base` (`seed=0`, `epochs=3`, `bs=32`) for `L → Q_matched`, `Q_matched → Q_matched`, and `Q_matched → L` on `steer_vs_unsteered` and `rand_vs_unsteered`. Report pooled `steer`, **all 4 individual emotions** (`afraid`, `calm`, `desperation`, `happy` vs. `unsteered`), `rand_vs_unsteered`, TPR @ 1% FPR, and `SURF7`.
+
+### 6.4 Pre-Registered Pass / Interpretation Criteria
+- **KL Match Pass:** Full-`test` steered token KL ratio `Qwen(α*) / Llama(0.5)` ∈ `[0.75×, 1.25×]`.
+- **Cross-Model Survival (`L0_full` & `L2_code_raw`):** `steer_vs_unsteered` `k=20` AUROC `≥ 0.70` (95% CI `> 0.50`), beating `rand_vs_unsteered` and `Surface-20`/`SURF7` by `≥ +0.05`.
+- **Whisper-Teacher Comparison:** Report `Q_matched → L` vs. `Q_0.08 → L` transparently on both `L0_full` and `L2_code_raw` (`steer` and `desperation`).
