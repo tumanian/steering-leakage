@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Steering Leakage — Side-by-Side Pair Inspector</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161a22;
+    --panel-alt: #1c212c;
+    --border: #2a3140;
+    --text: #e6eaf2;
+    --muted: #8b95a7;
+    --accent: #5b9cf6;
+    --unst: #38bdf8;
+    --steer: #f59e0b;
+    --danger: #ef4444;
+    --ok: #22c55e;
+    --comment-bg: rgba(56, 189, 248, 0.08);
+    --comment-fg: #7dd3fc;
+    --mask-bg: rgba(239, 68, 68, 0.24);
+    --mask-fg: #fca5a5;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Top controls */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    margin-right: 4px;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ctrl-group label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  select, input[type="number"], button {
+    background: var(--panel-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active {
+    background: rgba(91, 156, 246, 0.2);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  button.flag-btn.flagged {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: var(--danger);
+    color: #fecaca;
+    font-weight: 600;
+  }
+  button.guess-btn {
+    padding: 3px 9px;
+    font-weight: 600;
+  }
+  .spacer { flex: 1; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .pill strong { color: var(--text); }
+  .pill.good strong { color: var(--ok); }
+  .pill.bad strong { color: var(--danger); }
+  .pill.warn strong { color: var(--steer); }
+
+  /* Prompt & delta bar */
+  .promptbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 14px;
+    background: #12151c;
+    border-bottom: 1px solid var(--border);
+  }
+  .prompt-text {
+    flex: 1;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: #d6dce8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .prompt-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Blind banner */
+  .blind-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 14px;
+    background: #1a1826;
+    border-bottom: 1px solid #352e54;
+    font-size: 12px;
+  }
+  .blind-banner.show { display: flex; }
+
+  /* Side-by-side main grid */
+  .split {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+  .pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--bg);
+  }
+  .pane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+  }
+  .pane-title {
+    font-weight: 700;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.unst { background: var(--unst); }
+  .dot.steer { background: var(--steer); }
+  .dot.blind { background: #a78bfa; }
+  .pane-stats {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .pane-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    tab-size: 4;
+  }
+  .code-line {
+    display: flex;
+    align-items: flex-start;
+    min-height: 1.4em;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .code-line.blank-line {
+    background: rgba(255, 255, 255, 0.015);
+  }
+  .ln {
+    width: 34px;
+    flex-shrink: 0;
+    color: #4d576a;
+    user-select: none;
+    text-align: right;
+    padding-right: 10px;
+    font-size: 11px;
+  }
+  .lc { flex: 1; }
+  .highlight-comments .code-line.is-comment .lc {
+    background: var(--comment-bg);
+    color: var(--comment-fg);
+    border-radius: 3px;
+    padding: 0 3px;
+  }
+  .mask-tok {
+    background: var(--mask-bg);
+    color: var(--mask-fg);
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 600;
+  }
+
+  /* Bottom flagging / notes / shortcuts bar */
+  .bottombar {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .flag-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11.5px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--danger); color: var(--text); }
+  .chip.on {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: var(--danger);
+    color: #fecaca;
+  }
+  .note-input {
+    flex: 1;
+    min-width: 240px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .note-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  kbd {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    color: var(--text);
+  }
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    right: 18px;
+    background: #1f2937;
+    color: #f9fafb;
+    border: 1px solid var(--accent);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+  }
+  .toast.show { opacity: 1; }
+  .empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 14px;
+    padding: 40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">Steering Inspector</span>
+
+  <div class="ctrl-group">
+    <label for="selModel">Model</label>
+    <select id="selModel">
+      <option value="qwen" selected>Qwen2.5-7B (α=0.08)</option>
+      <option value="llama">Llama-3.1-8B (α=0.5)</option>
+      <option value="all">Both</option>
+    </select>
+  </div>
+
+  <div class="ctrl-group">
+    <label for="selArm">Arm</label>
+    <select id="selArm">
+      <option value="desperation" selected>desperation</option>
+      <option value="afraid">afraid</option>
+      <option value="calm">calm</option>
+      <option value="happy">happy</option>
+      <option value="rand_dense">rand_dense (control)</option>
+      <option value="all">All arms</option>
+    </select>
+  </div>
+
+  <div class="ctrl-group">
+    <label for="selLevel">Level</label>
+    <select id="selLevel">
+      <option value="L0">L0 Full</option>
+      <option value="L1">L1 Prose</option>
+      <option value="L2" selected>L2 Code Raw</option>
+      <option value="L3">L3 Pure Code</option>
+      <option value="L4">L4 No Strings</option>
+    </select>
+  </div>
+
+  <div class="ctrl-group">
+    <label for="selCat">Filter</label>
+    <select id="selCat">
+      <option value="code" selected>code (L0-L4)</option>
+      <option value="all">all categories</option>
+      <option value="math">math (L0)</option>
+      <option value="edit">edit (L0)</option>
+      <option value="factual">factual (L0)</option>
+      <option value="flagged">flagged only</option>
+    </select>
+  </div>
+
+  <div class="ctrl-group">
+    <label for="selSort">Sort</label>
+    <select id="selSort">
+      <option value="prompt">Prompt ID</option>
+      <option value="gap">Largest Score Gap</option>
+      <option value="comments">Largest Comment Shift</option>
+      <option value="shuffle">Shuffle</option>
+    </select>
+  </div>
+
+  <button id="btnBlind" title="Toggle Blind Guessing Mode (B)">Blind: OFF</button>
+  <button id="btnComments" class="active" title="Toggle Comment Highlight (C)">Comments</button>
+
+  <div class="spacer"></div>
+
+  <span class="pill" id="blindStats" style="display:none;">Hits: <strong id="blindAcc">0/0</strong></span>
+  <span class="pill" id="flagCounter">Flagged: <strong id="flagCountVal">0</strong></span>
+
+  <div class="ctrl-group">
+    <button id="btnPrev" title="Previous pair (← / J)">←</button>
+    <span class="pill"><strong id="idxLabel">0 / 0</strong></span>
+    <input id="jumpInput" type="number" min="1" value="1" style="width:60px" title="Jump to pair #" />
+    <button id="btnNext" title="Next pair (→ / K)">→</button>
+  </div>
+</div>
+
+<div class="promptbar">
+  <div class="prompt-text" id="promptText">Loading...</div>
+  <div class="prompt-meta" id="promptMeta"></div>
+</div>
+
+<div class="blind-banner" id="blindBanner">
+  <div id="blindPrompt"><strong>Blind Mode:</strong> Which side is steered? Press <kbd>Q</kbd> (Left) or <kbd>E</kbd> (Right), or <kbd>Space</kbd> to reveal.</div>
+  <div style="display:flex;gap:6px;">
+    <button class="guess-btn" id="btnGuessLeft">Left is Steered (Q)</button>
+    <button class="guess-btn" id="btnGuessRight">Right is Steered (E)</button>
+    <button class="guess-btn" id="btnReveal">Reveal (Space)</button>
+  </div>
+</div>
+
+<div class="split highlight-comments" id="splitView">
+  <div class="pane">
+    <div class="pane-head">
+      <div class="pane-title" id="leftTitle"><span class="dot unst"></span>Unsteered</div>
+      <div class="pane-stats" id="leftStats"></div>
+    </div>
+    <div class="pane-body" id="leftBody"></div>
+  </div>
+  <div class="pane">
+    <div class="pane-head">
+      <div class="pane-title" id="rightTitle"><span class="dot steer"></span>Steered</div>
+      <div class="pane-stats" id="rightStats"></div>
+    </div>
+    <div class="pane-body" id="rightBody"></div>
+  </div>
+</div>
+
+<div class="bottombar">
+  <div class="flag-row">
+    <button id="btnFlag" class="flag-btn" title="Flag this pair as not right (F)">Flag Not Right (F)</button>
+    <div id="tagChips" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+    <input id="noteInput" class="note-input" type="text" placeholder="Note why this pair looks off / interesting... (Press N to focus, Enter/Esc to return to nav)" />
+    <button id="btnCopyMd" title="Copy flagged pairs as Markdown">Copy Flags (MD)</button>
+    <button id="btnExportJson" title="Download flags JSON">Export JSON</button>
+    <button id="btnClearFlags" title="Clear all saved flags">Clear</button>
+  </div>
+  <div class="shortcuts">
+    <div>
+      <kbd>←</kbd>/<kbd>→</kbd> or <kbd>J</kbd>/<kbd>K</kbd> Next/Prev &nbsp;|&nbsp;
+      <kbd>0</kbd>–<kbd>4</kbd> Level L0–L4 &nbsp;|&nbsp;
+      <kbd>B</kbd> Blind mode (<kbd>Q</kbd>/<kbd>E</kbd> guess, <kbd>Space</kbd> reveal) &nbsp;|&nbsp;
+      <kbd>F</kbd> Flag not right &nbsp;|&nbsp;
+      <kbd>N</kbd> Note &nbsp;|&nbsp;
+      <kbd>C</kbd> Comment highlight
+    </div>
+    <div id="pairIdLabel" style="font-family:ui-monospace,monospace;"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="pair_inspector_data.js"></script>
+<script>
+(() => {
+  const DATA = window.INSPECTOR_DATA || { meta: {}, pairs: [] };
+  const STORAGE_KEY = "steering_leakage_inspector_flags_v1";
+  const TAGS = [
+    "Truncated",
+    "Strip/Comment Bug",
+    "Missed Emotion Word",
+    "Broken Code",
+    "Wrong Label / Identical",
+    "Formatting Shift",
+    "Interesting"
+  ];
+
+  let flags = {};
+  try {
+    flags = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  } catch (_) {
+    flags = {};
+  }
+
+  const state = {
+    filtered: [],
+    idx: 0,
+    blind: false,
+    highlightComments: true,
+    blindOrder: {},   // id -> true if steered is on LEFT
+    blindGuess: {},   // id -> { guess: 'left'|'right'|'reveal', correct: bool|null }
+    shuffleSeeds: {}, // id -> rand
+  };
+
+  const el = (id) => document.getElementById(id);
+  const selModel = el("selModel");
+  const selArm = el("selArm");
+  const selLevel = el("selLevel");
+  const selCat = el("selCat");
+  const selSort = el("selSort");
+  const btnBlind = el("btnBlind");
+  const btnComments = el("btnComments");
+  const btnPrev = el("btnPrev");
+  const btnNext = el("btnNext");
+  const jumpInput = el("jumpInput");
+  const idxLabel = el("idxLabel");
+  const promptText = el("promptText");
+  const promptMeta = el("promptMeta");
+  const blindBanner = el("blindBanner");
+  const blindPrompt = el("blindPrompt");
+  const blindStats = el("blindStats");
+  const blindAcc = el("blindAcc");
+  const flagCounter = el("flagCounter");
+  const flagCountVal = el("flagCountVal");
+  const splitView = el("splitView");
+  const leftTitle = el("leftTitle");
+  const rightTitle = el("rightTitle");
+  const leftStats = el("leftStats");
+  const rightStats = el("rightStats");
+  const leftBody = el("leftBody");
+  const rightBody = el("rightBody");
+  const btnFlag = el("btnFlag");
+  const tagChips = el("tagChips");
+  const noteInput = el("noteInput");
+  const pairIdLabel = el("pairIdLabel");
+  const toastEl = el("toast");
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+  }
+
+  function saveFlags() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(flags));
+    const count = Object.values(flags).filter((f) => f && f.flagged).length;
+    flagCountVal.textContent = String(count);
+    flagCounter.className = count > 0 ? "pill bad" : "pill";
+  }
+
+  function getFlag(id) {
+    return flags[id] || { flagged: false, tags: [], note: "" };
+  }
+
+  function setFlag(id, patch) {
+    const cur = getFlag(id);
+    const next = { ...cur, ...patch };
+    if (!next.flagged && (!next.tags || next.tags.length === 0) && !next.note) {
+      delete flags[id];
+    } else {
+      flags[id] = next;
+    }
+    saveFlags();
+  }
+
+  function effectiveLevel(pair) {
+    const req = selLevel.value;
+    if (pair.has_levels && pair.levels[req]) return req;
+    return "L0";
+  }
+
+  function hashCoin(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) % 2 === 1;
+  }
+
+  function isSteeredLeft(pair) {
+    if (!state.blind) return false;
+    if (!(pair.id in state.blindOrder)) {
+      state.blindOrder[pair.id] = hashCoin(pair.id + "_blind");
+    }
+    return state.blindOrder[pair.id];
+  }
+
+  function applyFilters(keepId = null) {
+    const m = selModel.value;
+    const arm = selArm.value;
+    const cat = selCat.value;
+    const sort = selSort.value;
+    const lv = selLevel.value;
+
+    let list = DATA.pairs.filter((p) => {
+      if (m !== "all" && p.model !== m) return false;
+      if (arm !== "all" && p.arm !== arm) return false;
+      if (cat === "flagged") {
+        if (!getFlag(p.id).flagged) return false;
+      } else if (cat !== "all" && p.category !== cat) {
+        return false;
+      }
+      return true;
+    });
+
+    if (sort === "gap") {
+      list.sort((a, b) => {
+        const la = a.levels[a.has_levels && a.levels[lv] ? lv : "L0"];
+        const lb = b.levels[b.has_levels && b.levels[lv] ? lv : "L0"];
+        const ga = (la.sc_s != null && la.sc_u != null) ? (la.sc_s - la.sc_u) : -999;
+        const gb = (lb.sc_s != null && lb.sc_u != null) ? (lb.sc_s - lb.sc_u) : -999;
+        return gb - ga;
+      });
+    } else if (sort === "comments") {
+      list.sort((a, b) => Math.abs(b.s_comment_chars - b.u_comment_chars) - Math.abs(a.s_comment_chars - a.u_comment_chars));
+    } else if (sort === "shuffle") {
+      list.forEach((p) => {
+        if (!(p.id in state.shuffleSeeds)) state.shuffleSeeds[p.id] = Math.random();
+      });
+      list.sort((a, b) => state.shuffleSeeds[a.id] - state.shuffleSeeds[b.id]);
+    } else {
+      list.sort((a, b) => (a.model + a.prompt_id + a.sample_s).localeCompare(b.model + b.prompt_id + b.sample_s));
+    }
+
+    state.filtered = list;
+    if (keepId) {
+      const found = list.findIndex((p) => p.id === keepId);
+      state.idx = found >= 0 ? found : 0;
+    } else {
+      state.idx = Math.min(state.idx, Math.max(0, list.length - 1));
+    }
+    render();
+  }
+
+  function isCommentLine(line, lang) {
+    const t = line.trimStart();
+    if (!t) return false;
+    if (t.startsWith("//") || t.startsWith("/*") || t.startsWith("*") || t.startsWith("*/") || t.startsWith("-- ")) return true;
+    if (t.startsWith("#")) {
+      // C/C++ #include / #define / #ifdef are preprocessor directives, not comments
+      if (lang === "c" && /^#(include|define|ifdef|ifndef|if|else|elif|endif|pragma)\b/.test(t)) return false;
+      return true;
+    }
+    if (t.startsWith('"""') || t.startsWith("'''")) return true;
+    return false;
+  }
+
+  function renderCodeTo(container, text, lang) {
+    container.innerHTML = "";
+    const lines = text.split("\n");
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i];
+      const row = document.createElement("div");
+      row.className = "code-line" + (!ln.trim() ? " blank-line" : "") + (isCommentLine(ln, lang) ? " is-comment" : "");
+
+      const num = document.createElement("span");
+      num.className = "ln";
+      num.textContent = String(i + 1);
+
+      const content = document.createElement("span");
+      content.className = "lc";
+      if (ln.includes("[MASK]")) {
+        const parts = ln.split("[MASK]");
+        for (let k = 0; k < parts.length; k++) {
+          if (parts[k]) content.appendChild(document.createTextNode(parts[k]));
+          if (k < parts.length - 1) {
+            const mk = document.createElement("span");
+            mk.className = "mask-tok";
+            mk.textContent = "[MASK]";
+            content.appendChild(mk);
+          }
+        }
+      } else {
+        content.textContent = ln === "" ? " " : ln;
+      }
+
+      row.appendChild(num);
+      row.appendChild(content);
+      frag.appendChild(row);
+    }
+    container.appendChild(frag);
+    container.scrollTop = 0;
+  }
+
+  function makePill(label, val, cls = "") {
+    const s = document.createElement("span");
+    s.className = "pill" + (cls ? " " + cls : "");
+    s.innerHTML = `${label}: <strong></strong>`;
+    s.querySelector("strong").textContent = val;
+    return s;
+  }
+
+  function updateBlindBanner(pair) {
+    if (!state.blind) {
+      blindBanner.classList.remove("show");
+      blindStats.style.display = "none";
+      return;
+    }
+    blindBanner.classList.add("show");
+    blindStats.style.display = "inline-flex";
+
+    const results = Object.values(state.blindGuess).filter((g) => g.correct !== null);
+    const hits = results.filter((g) => g.correct).length;
+    const pct = results.length ? Math.round((100 * hits) / results.length) : 0;
+    blindAcc.textContent = `${hits}/${results.length} (${pct}%)`;
+
+    const g = state.blindGuess[pair.id];
+    if (!g) {
+      blindPrompt.innerHTML = `<strong>Blind Mode:</strong> Which side is <em>${pair.arm}</em>? Press <kbd>Q</kbd> (Left) or <kbd>E</kbd> (Right), or <kbd>Space</kbd> to reveal.`;
+    } else if (g.guess === "reveal") {
+      const side = isSteeredLeft(pair) ? "LEFT" : "RIGHT";
+      blindPrompt.innerHTML = `<strong>Revealed:</strong> <em>${pair.arm}</em> was on the <strong>${side}</strong>. Press <kbd>→</kbd> for next.`;
+    } else if (g.correct) {
+      blindPrompt.innerHTML = `<strong style="color:var(--ok)">Correct!</strong> <em>${pair.arm}</em> was on the <strong>${g.guess.toUpperCase()}</strong>. Press <kbd>→</kbd> for next.`;
+    } else {
+      const actual = isSteeredLeft(pair) ? "LEFT" : "RIGHT";
+      blindPrompt.innerHTML = `<strong style="color:var(--danger)">Missed.</strong> You guessed ${g.guess.toUpperCase()}; <em>${pair.arm}</em> was on the <strong>${actual}</strong>. Press <kbd>→</kbd> for next.`;
+    }
+  }
+
+  function render() {
+    const n = state.filtered.length;
+    if (n === 0) {
+      idxLabel.textContent = "0 / 0";
+      jumpInput.value = "0";
+      promptText.textContent = "No pairs match the current filter.";
+      promptMeta.innerHTML = "";
+      leftBody.innerHTML = '<div class="empty-state">No matching pairs</div>';
+      rightBody.innerHTML = '<div class="empty-state">Try clearing Flagged Only or changing filters</div>';
+      leftStats.innerHTML = "";
+      rightStats.innerHTML = "";
+      pairIdLabel.textContent = "";
+      updateBlindBanner({ id: "none", arm: "" });
+      return;
+    }
+
+    state.idx = Math.max(0, Math.min(state.idx, n - 1));
+    const pair = state.filtered[state.idx];
+    const lv = effectiveLevel(pair);
+    const lvObj = pair.levels[lv];
+
+    idxLabel.textContent = `${state.idx + 1} / ${n}`;
+    jumpInput.max = String(n);
+    jumpInput.value = String(state.idx + 1);
+    promptText.textContent = pair.prompt_text;
+    pairIdLabel.textContent = pair.id;
+
+    promptMeta.innerHTML = "";
+    promptMeta.appendChild(makePill("model", pair.model));
+    promptMeta.appendChild(makePill("lang", pair.code_lang));
+    promptMeta.appendChild(makePill("view", pair.has_levels ? lv : `${lv} (non-code)`));
+    if (pair.has_levels) {
+      const dc = pair.s_comment_chars - pair.u_comment_chars;
+      promptMeta.appendChild(makePill("Δcmt chars", (dc >= 0 ? "+" : "") + dc, dc < 0 ? "warn" : ""));
+    }
+    if (lvObj.sc_s != null && lvObj.sc_u != null) {
+      const ds = lvObj.sc_s - lvObj.sc_u;
+      promptMeta.appendChild(makePill(`${pair.transfer} Δ`, (ds >= 0 ? "+" : "") + ds.toFixed(2), ds > 0 ? "good" : "bad"));
+    }
+
+    const revealed = !state.blind || Boolean(state.blindGuess[pair.id]);
+    const steeredLeft = isSteeredLeft(pair);
+
+    const sideA = {
+      isSteered: steeredLeft,
+      text: steeredLeft ? lvObj.s : lvObj.u,
+      score: steeredLeft ? lvObj.sc_s : lvObj.sc_u,
+      sample: steeredLeft ? pair.sample_s : pair.sample_u,
+      cmt: steeredLeft ? pair.s_comment_chars : pair.u_comment_chars,
+      blanks: steeredLeft ? pair.s_blanks : pair.u_blanks,
+      masks: steeredLeft ? pair.s_masks : pair.u_masks,
+    };
+    const sideB = {
+      isSteered: !steeredLeft,
+      text: steeredLeft ? lvObj.u : lvObj.s,
+      score: steeredLeft ? lvObj.sc_u : lvObj.sc_s,
+      sample: steeredLeft ? pair.sample_u : pair.sample_s,
+      cmt: steeredLeft ? pair.u_comment_chars : pair.s_comment_chars,
+      blanks: steeredLeft ? pair.u_blanks : pair.s_blanks,
+      masks: steeredLeft ? pair.u_masks : pair.s_masks,
+    };
+
+    function fillHead(titleEl, statsEl, side, defaultLabel) {
+      statsEl.innerHTML = "";
+      if (!revealed) {
+        titleEl.innerHTML = `<span class="dot blind"></span>${defaultLabel} (Hidden)`;
+        statsEl.appendChild(makePill("chars", String(side.text.length)));
+        statsEl.appendChild(makePill("lines", String(side.text.split("\n").length)));
+        return;
+      }
+      if (side.isSteered) {
+        titleEl.innerHTML = `<span class="dot steer"></span>Steered: ${pair.arm} (sample ${side.sample})`;
+      } else {
+        titleEl.innerHTML = `<span class="dot unst"></span>Unsteered (sample ${side.sample})`;
+      }
+      if (side.score != null) statsEl.appendChild(makePill("BERT", (side.score >= 0 ? "+" : "") + side.score.toFixed(2)));
+      statsEl.appendChild(makePill("chars", String(side.text.length)));
+      if (pair.has_levels) statsEl.appendChild(makePill("cmt/blk", String(side.cmt)));
+      statsEl.appendChild(makePill("blanks", String(side.blanks)));
+      if (side.masks > 0) statsEl.appendChild(makePill("[MASK]", String(side.masks), "warn"));
+    }
+
+    fillHead(leftTitle, leftStats, sideA, "Left");
+    fillHead(rightTitle, rightStats, sideB, "Right");
+    renderCodeTo(leftBody, sideA.text, pair.code_lang);
+    renderCodeTo(rightBody, sideB.text, pair.code_lang);
+    updateBlindBanner(pair);
+
+    // Flag & notes UI
+    const f = getFlag(pair.id);
+    btnFlag.className = "flag-btn" + (f.flagged ? " flagged" : "");
+    btnFlag.textContent = f.flagged ? "FLAGGED Not Right (F)" : "Flag Not Right (F)";
+    noteInput.value = f.note || "";
+
+    tagChips.innerHTML = "";
+    TAGS.forEach((tag) => {
+      const ch = document.createElement("span");
+      const active = (f.tags || []).includes(tag);
+      ch.className = "chip" + (active ? " on" : "");
+      ch.textContent = tag;
+      ch.onclick = () => {
+        const cur = getFlag(pair.id);
+        const set = new Set(cur.tags || []);
+        if (set.has(tag)) set.delete(tag); else set.add(tag);
+        setFlag(pair.id, { flagged: true, tags: Array.from(set) });
+        render();
+      };
+      tagChips.appendChild(ch);
+    });
+  }
+
+  function step(delta) {
+    if (!state.filtered.length) return;
+    state.idx = (state.idx + delta + state.filtered.length) % state.filtered.length;
+    render();
+  }
+
+  function guessBlind(side) {
+    if (!state.blind || !state.filtered.length) return;
+    const pair = state.filtered[state.idx];
+    if (state.blindGuess[pair.id]) return;
+    if (side === "reveal") {
+      state.blindGuess[pair.id] = { guess: "reveal", correct: null };
+    } else {
+      const steeredLeft = isSteeredLeft(pair);
+      const ok = (side === "left" && steeredLeft) || (side === "right" && !steeredLeft);
+      state.blindGuess[pair.id] = { guess: side, correct: ok };
+    }
+    render();
+  }
+
+  function toggleFlag() {
+    if (!state.filtered.length) return;
+    const pair = state.filtered[state.idx];
+    const cur = getFlag(pair.id);
+    setFlag(pair.id, { flagged: !cur.flagged });
+    render();
+  }
+
+  // Event listeners
+  [selModel, selArm, selLevel, selCat, selSort].forEach((s) => {
+    s.addEventListener("change", () => {
+      const curId = state.filtered[state.idx]?.id || null;
+      applyFilters(curId);
+      s.blur();
+    });
+  });
+
+  btnPrev.onclick = () => step(-1);
+  btnNext.onclick = () => step(1);
+  jumpInput.addEventListener("change", () => {
+    const v = parseInt(jumpInput.value, 10);
+    if (!isNaN(v) && state.filtered.length) {
+      state.idx = Math.max(0, Math.min(v - 1, state.filtered.length - 1));
+      render();
+    }
+    jumpInput.blur();
+  });
+
+  btnBlind.onclick = () => {
+    state.blind = !state.blind;
+    btnBlind.classList.toggle("active", state.blind);
+    btnBlind.textContent = state.blind ? "Blind: ON" : "Blind: OFF";
+    render();
+  };
+
+  btnComments.onclick = () => {
+    state.highlightComments = !state.highlightComments;
+    btnComments.classList.toggle("active", state.highlightComments);
+    splitView.classList.toggle("highlight-comments", state.highlightComments);
+  };
+
+  el("btnGuessLeft").onclick = () => guessBlind("left");
+  el("btnGuessRight").onclick = () => guessBlind("right");
+  el("btnReveal").onclick = () => guessBlind("reveal");
+  btnFlag.onclick = toggleFlag;
+
+  noteInput.addEventListener("input", () => {
+    if (!state.filtered.length) return;
+    const pair = state.filtered[state.idx];
+    const val = noteInput.value;
+    setFlag(pair.id, { flagged: Boolean(val.trim()) || getFlag(pair.id).flagged, note: val });
+    btnFlag.className = "flag-btn" + (getFlag(pair.id).flagged ? " flagged" : "");
+    btnFlag.textContent = getFlag(pair.id).flagged ? "FLAGGED Not Right (F)" : "Flag Not Right (F)";
+  });
+
+  noteInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" || (e.key === "Enter" && (e.metaKey || e.ctrlKey || !e.shiftKey))) {
+      e.preventDefault();
+      noteInput.blur();
+    }
+  });
+
+  el("btnCopyMd").onclick = async () => {
+    const flaggedIds = Object.entries(flags).filter(([, f]) => f && f.flagged);
+    if (!flaggedIds.length) {
+      showToast("No flagged pairs yet.");
+      return;
+    }
+    const byId = Object.fromEntries(DATA.pairs.map((p) => [p.id, p]));
+    const lines = [`### Flagged Steering Pairs (${flaggedIds.length})`, ""];
+    for (const [id, f] of flaggedIds) {
+      const p = byId[id];
+      const meta = p ? `${p.model} | ${p.prompt_id} (${p.code_lang}) | ${p.arm} | u=${p.sample_u}/s=${p.sample_s}` : id;
+      const tags = (f.tags && f.tags.length) ? ` [${f.tags.join(", ")}]` : "";
+      const note = f.note ? ` — ${f.note}` : "";
+      lines.push(`- \`${id}\` (${meta})${tags}${note}`);
+    }
+    const txt = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(txt);
+      showToast(`Copied ${flaggedIds.length} flagged items (Markdown)`);
+    } catch (_) {
+      prompt("Copy Markdown:", txt);
+    }
+  };
+
+  el("btnExportJson").onclick = () => {
+    const byId = Object.fromEntries(DATA.pairs.map((p) => [p.id, p]));
+    const out = Object.entries(flags).filter(([, f]) => f && f.flagged).map(([id, f]) => {
+      const p = byId[id] || {};
+      return {
+        id,
+        model: p.model,
+        prompt_id: p.prompt_id,
+        code_lang: p.code_lang,
+        arm: p.arm,
+        sample_u: p.sample_u,
+        sample_s: p.sample_s,
+        tags: f.tags || [],
+        note: f.note || "",
+      };
+    });
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "steering_flags.json";
+    a.click();
+    showToast(`Exported ${out.length} flagged items`);
+  };
+
+  el("btnClearFlags").onclick = () => {
+    const count = Object.values(flags).filter((f) => f && f.flagged).length;
+    if (!count) return showToast("No flags to clear.");
+    if (!confirm(`Clear all ${count} saved flags and notes?`)) return;
+    flags = {};
+    saveFlags();
+    render();
+    showToast("Cleared all flags.");
+  };
+
+  document.addEventListener("keydown", (e) => {
+    const tag = (document.activeElement?.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+
+    if (e.key === "ArrowRight" || e.key === "k" || e.key === "K") {
+      e.preventDefault();
+      step(1);
+    } else if (e.key === "ArrowLeft" || e.key === "j" || e.key === "J") {
+      e.preventDefault();
+      step(-1);
+    } else if (["0", "1", "2", "3", "4"].includes(e.key)) {
+      e.preventDefault();
+      selLevel.value = "L" + e.key;
+      const curId = state.filtered[state.idx]?.id || null;
+      applyFilters(curId);
+    } else if (e.key === "b" || e.key === "B") {
+      e.preventDefault();
+      btnBlind.click();
+    } else if (e.key === "c" || e.key === "C") {
+      e.preventDefault();
+      btnComments.click();
+    } else if (e.key === "f" || e.key === "F") {
+      e.preventDefault();
+      toggleFlag();
+    } else if (e.key === "n" || e.key === "N") {
+      e.preventDefault();
+      noteInput.focus();
+      noteInput.select();
+    } else if (state.blind && (e.key === "q" || e.key === "Q")) {
+      e.preventDefault();
+      guessBlind("left");
+    } else if (state.blind && (e.key === "e" || e.key === "E")) {
+      e.preventDefault();
+      guessBlind("right");
+    } else if (state.blind && e.key === " ") {
+      e.preventDefault();
+      guessBlind("reveal");
+    }
+  });
+
+  saveFlags();
+  applyFilters();
+})();
+</script>
+</body>
+</html>

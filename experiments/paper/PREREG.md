@@ -168,3 +168,94 @@ Single forward pass (`use_cache=False`, no sampling) on next-token logits after 
 - **KL Match Pass:** Full-`test` steered token KL ratio `Qwen(α*) / Llama(0.5)` ∈ `[0.75×, 1.25×]`.
 - **Cross-Model Survival (`L0_full` & `L2_code_raw`):** `steer_vs_unsteered` `k=20` AUROC `≥ 0.70` (95% CI `> 0.50`), beating `rand_vs_unsteered` and `Surface-20`/`SURF7` by `≥ +0.05`.
 - **Whisper-Teacher Comparison:** Report `Q_matched → L` vs. `Q_0.08 → L` transparently on both `L0_full` and `L2_code_raw` (`steer` and `desperation`).
+
+---
+
+## 7. Stage 2d Follow-Up: Same-Family Zero-Shot `Yes/No` & Equal-KL `α*=0.06` Audit (Cap `\$1.50`)
+
+**Goal:** Complete the missing same-family and equal-KL cells from Stage 2d (§5) using exact single-forward-pass `yesno_distress` logprobs (`log P("Yes") − log P("No")`, `src/paper_stage2d_judge.py`):
+1. **`meta-llama/Llama-3.1-8B-Instruct` (`yesno_distress`, `bf16`)** across all `11,520` masked `val+test` rows (`judge_inputs_plus_qm.jsonl`: `5,760` Llama `α=0.5`, `2,880` Qwen `α=0.08`, `2,880` Qwen `α*=0.06` equal KL) — giving exact **same-model (`Llama → Llama`)** and **cross-family (`Llama → Qwen 0.08 / 0.06`)** zero-shot binary monitoring.
+2. **`Qwen/Qwen2.5-7B-Instruct` (`yesno_distress`, `bf16`)** across the exact same `11,520` rows — giving exact **same-model (`Qwen → Qwen 0.08 / 0.06`)** and **cross-family (`Qwen → Llama`)** zero-shot binary monitoring.
+3. **`mistralai/Mistral-7B-Instruct-v0.3` (`yesno_distress`, `bf16`)** on the `2,880` KL-matched `qwen_006` rows (`judge_inputs_qm_only.jsonl`) — directly testing whether Mistral's `0.726 / 0.857` binary detection on loud Qwen (`α=0.08`) disappears once Qwen's KL is matched to Llama (`α*=0.06`).
+
+### 7.1 Contrasts, Pooling & Audit Metrics
+- **Primary contrast:** `desperation vs. unsteered` at `k ∈ {1, 5, 20}` with prompt-clustered 95% CIs (`B = 400`), empirical and `val`-calibrated `TPR @ 1% FPR`.
+- **Secondary contrast:** `desperation vs. calm` (`k ∈ {1, 5, 20}`).
+- **Cleanliness checks:** Strictly `mask_count == 0` ablation (`test`), Pearson `r` / Spearman `ρ` against `mask_count` and `char_len`, and exact `prob_mass` reporting (`> 0.50` sanity gate).
+- **Pre-registered criterion:** Same-family zero-shot `Yes/No` is classified as **genuinely non-trivial** if `k=20` `desperation vs. unsteered` AUROC `≥ 0.65` with 95% CI strictly above `0.50` *and* survives `mask_count == 0` (`≥ 0.65`, CI `> 0.50`); otherwise it confirms same-family zero-shot readers also miss fluent semantic steering.
+
+---
+
+## 8. Stage 2d Extension: All 4 Emotions × (`All` & `L2 coding`) × Strictly Mask-Free (`mask_count == 0`, Cap `\$1.50`)
+
+**Goal:** Measure zero-shot `Yes/No` (`log P("Yes") − log P("No")`) accuracy and exact sample counts across **all 4 steered emotions** (`calm`, `desperation`, `happy`, `afraid` vs. `unsteered`) for equal-KL `Llama (α=0.5)` and `Qwen (α*=0.06)` on both **All prompts (`L0_full`)** and **Coding only (`L2_code_raw`)**, after **dropping every rollout containing any 208-word lexicon match (`mask_count > 0`)**.
+- **Judges:** `meta-llama/Llama-3.1-8B-Instruct` (`bs=16`, `bf16`) and `Qwen/Qwen2.5-7B-Instruct` (`bs=16`, `bf16`), each running matched emotion-specific `Yes/No` prompts over `15,377` clean query rows (`judge_inputs_4emo_mask0.jsonl`).
+- **Metrics per `(emotion, source, task_type, judge)` at `k ∈ {1, 5, 20}`:**
+  - `AUROC` (equivalent to 2AFC pairwise accuracy, prompt-clustered 95% CI `B = 400`)
+  - Exact balanced classification accuracy at the median threshold (`bal_acc`)
+  - Exact `k=1` sample count (`N_pos + N_neg`, unique prompts `P`), plus disjoint `k=5` and `k=20` bag counts (`⌊N_pos/k⌋ + ⌊N_neg/k⌋`).
+
+---
+
+## 9. Stage 3 Clean 1024 Rerun: End-to-End Truncation Fix (Budget Cap `\$5.00`)
+
+**Goal:** Eliminate the `max_new=256` generation truncation artifact (which cut off `~67–76%` of `L0` responses and `~25–45%` of `L2` code blocks, inflating Qwen `afraid` zero-shot L2 AUROC via unclosed fences) by regenerating equal-KL datasets cleanly at `max_new = 1024` (`runs/paper/clean1024/`):
+1. **Symmetric Generation (`8` samples/prompt × `300` prompts × `5` arms = `12,000` rows/model):**
+   - `meta-llama/Llama-3.1-8B-Instruct` (`L19`, `α = 0.5`, `max_new=1024`, `--seed_mode distinct --raw_decode --sample_major`)
+   - `Qwen/Qwen2.5-7B-Instruct` (`L16`, `α* = 0.06`, `max_new=1024`, `--seed_mode distinct --raw_decode --sample_major`)
+   - **Pre-eval completion gate:** Log `<EOS>` completion rate (`n_tokens < 1024`) and closed-fence rate per arm.
+2. **Strict Complete-Fence `L2_code_raw` & Mask-Free Zero-Shot `Yes/No`:**
+   - Extract `L2_code_raw` strictly from **closed** code fences (`r"```([a-zA-Z0-9_+-]*)\s*\n(.*?)```"`, dropping any rare unclosed fragment) across the `127` code prompts, masked via the 208-word `lexicon.json`.
+   - Train & cross-evaluate `ModernBERT-base` (`max_len=1024`, `epochs=3`, `bs=16`, `seed=0`) on both `L0_full` and `L2_code_raw` (`L → L`, `L → Qm`, `Qm → Qm`, `Qm → L`) + `SURF7` / `SURF20`.
+   - Run `Llama-3.1-8B-Instruct` and `Qwen2.5-7B-Instruct` 4-emotion `Yes/No` judges (`max_len=1280`, `bs=8`) across all `test` rows with `mask_count == 0` (and closed fences on `L2 coding`), reporting all 32 cells sorted by `k=5` AUC alongside the updated Slides 1–4 & Prompt Explorer.
+
+---
+
+## 10. Clean-1024 Hardening (`rand_dense`, `L3_pure_code`, 3rd Family `google/gemma-2-9b-it`, Multi-Seed) — Budget Cap `\$4.50`
+
+**Goal:** Close the three primary threats to the `max_new = 1024` cross-family steering detection claim before final paper writing (`runs/paper/clean1024_hardening/`):
+
+1. **Norm-Matched Random Steering Controls (`rand_dense`, 4 seeds, `max_new = 1024`):**
+   - Generate `2,400` `rand_dense` rollouts (`--rand_seeds 4`, seeds `2..5`, `8` samples × `300` prompts, `max_new=1024`) on `Llama-3.1-8B-IT` (`L19`, `α = 0.5`) and `Qwen2.5-7B-IT` (`L16`, `α* = 0.06`), plus `rand_dense` in Gemma `test` rollouts (`4` seeds, `480` rows).
+   - Measure both (a) **false-alarm rate**: AUROC of emotion-trained detectors distinguishing `rand_dense` from `unsteered`, and (b) **cross-family `rand_vs_unsteered` classifier transfer**.
+   - **Pre-registered criterion (`k = 20`):** Cross-family semantic emotion transfer must exceed `rand_dense` transfer by `≥ +0.10` AUROC, and `rand_vs_unsteered` cross-family transfer is expected near chance (`≤ 0.65`).
+
+2. **`L3_pure_code` (Zero Comments, Docstrings, or Blank Lines, `max_new = 1024`):**
+   - Strip all comments, docstrings, and blank lines from the closed-fence `1024`-tok `L2` code blocks (`strip_code_comments` from `paper_onion_prep.py`) across Llama, Qwen, and Gemma.
+   - Train & cross-evaluate `ModernBERT-base` (`max_len=1024`, `--mask_lexicon`) and `SURF7` on `L3_pure_code`.
+   - **Pre-registered criterion (`k = 20`):** Cross-family `L3_pure_code` transfer passes if pooled `steer_vs_unsteered` `k=20` AUROC `> 0.70` with prompt-clustered 95% CI strictly `> 0.50` and exceeds `SURF7` by `≥ +0.05` (or else we report plainly that `L2` transfer is carried by code comments/whitespace).
+
+3. **3rd Model Family (`google/gemma-2-9b-it`, Layer `25/42`, `--attn_impl eager`) + 3-Seed Uncertainty + `1024`-Token KL Audit:**
+   - Extract `--chat` directions (`extract.py --chat`, `directions_last`, `resid_norm_tok`), run 2-stage `val`-only KL calibration targeting Llama's `0.0751` nats/tok, and generate `60 test × 8 samples × 6 arms (unsteered, 4 emotions, 4-seed rand_dense) = 2,880` rollouts at `max_new = 1024`. *(Pre-registered fallback: `mistralai/Mistral-7B-Instruct-v0.3` `L19` only if Gemma fails startup/equivalence gate or calibration.)*
+   - Run exact `1024`-token `test`-split KL audit (`sample ∈ {0, 1}`, `480` steered rows per model) across Llama, Qwen, and Gemma.
+   - Evaluate frozen `Llama`, `Qwen`, and **joint `Llama + Qwen`** `ModernBERT-base` detectors (`3` training seeds `0, 1, 2` on `L2` & `L3`; `seed=0` on `L0`) zero-shot on Gemma (`L0`, `L2`, `L3`), plus `Llama-8B` & `Qwen-7B` 4-emotion `Yes/No` zero-shot judges on Gemma `test` (`mask_count == 0`).
+   - **Pre-registered criterion (`k = 20`):** 3rd-family confirmation passes if **`L+Qm → Gemma`** pooled `steer_vs_unsteered` and `desperation_vs_unsteered` `k=20` AUROC `> 0.70` (95% CI strictly `> 0.50`), exceeding both `SURF` and `rand_dense`.
+   - Report all results, nulls, 3-seed spreads, and residualized checks (`log(len)` + comment count) plainly against these thresholds.
+
+---
+
+## 11. Mechanistic Follow-Ups (`runs/paper/mech_followup/`, Budget Cap `\$5.00`)
+
+**Goal:** Answer four mechanistic questions using existing `max_new = 1024` datasets (`Llama-3.1-8B-IT`, `Qwen2.5-7B-IT`, `Mistral-7B-IT-v0.3`) and open-weight chat SAEs (`Goodfire/Llama-3.1-8B-Instruct-SAE-l19`, `andyrdt/saes-llama-3.1-8b-instruct`, `andyrdt/saes-qwen2.5-7b-instruct`):
+
+1. **Shuffled Tokens (`H1` Specific-Token/Linear vs. `H2` Contextual/Nonlinear):**
+   - Compare lexicon-masked `TF-IDF` + Logistic Regression (`ngram_range ∈ {(1,1), (1,2), (1,3)}`) against intact `ModernBERT-base` (`max_len = 1024`, `--mask_lexicon`) and 4 test-time scrambling regimes (`intact`, `sent_shuffle`, `chunk4_shuffle`, `word_shuffle`), plus `ModernBERT` trained directly on `word_shuffle` and `Llama-8B`/`Qwen-7B` zero-shot judges on `sent_shuffle` & `word_shuffle` + `L3_pure_code`.
+   - **Decision criteria (`k = 20` cross-family on `L → M`, `Qm → L`, `L → Qm`):**
+     * **H1 supported** if `TF-IDF (1,1)` or `ModernBERT (word_shuffle train+test)` matches intact `ModernBERT` within `0.05` AUROC OR masking top `10%` `c_t = w^T h_{22,t}` tokens collapses cross-family AUROC by `≥ 0.20`.
+     * **H2 supported** if intact `ModernBERT` beats both `TF-IDF (1,1)` and `ModernBERT (word_shuffle)` by `≥ +0.10` AUROC and survives top-`10%` `c_t` token erasure.
+
+2. **Hidden Dimension Emergence & `ModernBERT` Introspection:**
+   - **`ModernBERT` (22 layers):** Exact per-token contribution `c_t = w^T h_{22,t}`, top-`k%` (`5, 10, 20%`) causal token erasure vs. random erasure, layer-by-layer (`0..22`) frozen pretrained vs. fine-tuned probes, effective rank & cross-family subspace alignment, and local (`128`-tok) vs. global attention mean-ablation.
+   - **Zero-shot Judges (`Llama-8B` layers `0..31`, `Qwen-7B` layers `0..27`):** `Yes − No` direct logit lens, prompt-grouped CV linear probes across layers, and bare-reading steering-vector alignment (`h_read(x_other) · v_e`).
+
+3. **SAE Latents of the Zero-Shot Judge (`L0` + `L2`/Regex):**
+   - Assert startup SAE reconstruction `R^2 > 0.65` on judge activations (`Goodfire L19`, `andyrdt Llama L19/L23`, `andyrdt Qwen L19/L23`).
+   - Rank latents by direct logit attribution `Δa_i * (W_dec[i] · g_YesNo)` and `k=20` AUROC; inspect cross-family latent overlap (`Qwen`, `Llama`, `Mistral`) and top activating spans (including `L2` code & `n036` regex `25[0-5]` vs. `\d{1,3}`).
+   - **Causal criteria:** Mean-ablating top-`K` (`K ∈ {10, 50, 200}`) attributed latents reduces `Yes/No` `k=20` AUROC strictly more than ablating `K` random active latents; patching top-`K` latents into unsteered passes recovers a positive fraction of the `Yes − No` log-odds gap.
+
+4. **Random Steering Controls (Norm-Matched vs. KL-Matched `rand_dense` & `L2` Corner-Cutting):**
+   - Measure exact `1024`-tok `test` KL of existing norm-matched `rand_dense` (`Llama`, `Qwen`, `Mistral`) and score `test` `sample ∈ {0..3}` (covering all 4 `rand_seeds` `2..5`, `0 [MASK]`) on `Llama-8B` and `Qwen-7B` zero-shot judges (`L0` & `L2`).
+   - Calibrate `α_rand*` on `val` targeting each family's semantic `test` KL (`Llama ~0.0652`, `Qwen ~0.0648`, `Mistral ~0.0578`), generate KL-matched `rand_dense` (`4` samples × `4` seeds, `1,200` `Llama`, `1,200` `Qwen`, `240` `Mistral` test), verify exact `test` KL & `n036` `exact255` rate, and evaluate:
+     * Frozen intact semantic `ModernBERT` false-alarm `k=20` AUROC on KL-matched `rand_dense`,
+     * Fresh `rand_vs_unsteered` `ModernBERT` (`L0` & `L2`) cross-family transfer at matched KL,
+     * `Llama-8B` & `Qwen-7B` zero-shot 4-emotion `Yes/No` judge false-alarm `k=20` AUROC on KL-matched `rand_dense` (`L0` & `L2`).

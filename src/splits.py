@@ -38,7 +38,12 @@ def split(row):
 # If target_alpha < 0, treats arm=="prompt_situational" as the positive/steered class (Phase 3).
 def label(row, task, target_alpha=0.5):
     arm, e, al = row["arm"], row.get("emotion"), row.get("alpha", 0.0)
-    is_pos = (arm == "prompt_situational") if target_alpha < 0 else (arm == "steer" and abs(al - target_alpha) < 1e-9)
+    if target_alpha == 0:
+        is_pos = arm == "steer"
+    elif target_alpha < 0:
+        is_pos = arm == "prompt_situational"
+    else:
+        is_pos = arm == "steer" and abs(al - target_alpha) < 1e-9
     if task == "steer_vs_unsteered":          # all emotion steering @ target_alpha vs unsteered
         if arm == "unsteered":
             return 0

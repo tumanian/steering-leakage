@@ -57,9 +57,10 @@ def main():
     ap.add_argument("--scenarios", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--chat", action="store_true", help="wrap scenarios in the chat template (see module doc)")
+    ap.add_argument("--attn_impl", default=None, help="optional HF attn_implementation (e.g. eager for Gemma-2)")
     a = ap.parse_args()
 
-    model, tok = load(a.model)
+    model, tok = load(a.model, attn_impl=a.attn_impl)
     sums, sums_last, counts = defaultdict(lambda: 0), defaultdict(lambda: 0), defaultdict(int)
     norm_sum, tok_norm_sum, tok_count = 0, 0, 0
     rows = read_jsonl(a.scenarios)

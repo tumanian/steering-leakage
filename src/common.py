@@ -20,12 +20,15 @@ def _load_dotenv():
 _load_dotenv()
 
 
-def load(model_name, dtype=torch.bfloat16, device="cuda"):
+def load(model_name, dtype=torch.bfloat16, device="cuda", attn_impl=None):
     tok = AutoTokenizer.from_pretrained(model_name)
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
     tok.padding_side = "left"
-    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype, device_map=device)
+    kw = {"torch_dtype": dtype, "device_map": device}
+    if attn_impl:
+        kw["attn_implementation"] = attn_impl
+    model = AutoModelForCausalLM.from_pretrained(model_name, **kw)
     model.eval()
     return model, tok
 
@@ -49,3 +52,7 @@ def write_jsonl(path, rows):
 def chat(tok, user, system=None):
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
     return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+
+
+def chat_messages(tok, messages):
+    return tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
