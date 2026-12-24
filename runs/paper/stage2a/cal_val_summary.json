@@ -1,0 +1,183 @@
+{
+  "target_llama_kl": 0.0751,
+  "n_prompts": 60,
+  "alphas": {
+    "0.045": {
+      "alpha": 0.045,
+      "mean_steered_tok_kl": 0.033911373220369995,
+      "mean_steered_resp_kl": 0.039349547928802436,
+      "per_emotion": {
+        "afraid": {
+          "tok_kl": 0.03578620417720523,
+          "resp_kl_mean": 0.04113775029377615,
+          "resp_kl_sd": 0.03448688494584937,
+          "n_tokens": 13309,
+          "n_rows": 60
+        },
+        "calm": {
+          "tok_kl": 0.031237007031973442,
+          "resp_kl_mean": 0.03696545299958431,
+          "resp_kl_sd": 0.02713522893418848,
+          "n_tokens": 12845,
+          "n_rows": 60
+        },
+        "desperation": {
+          "tok_kl": 0.031949182626058156,
+          "resp_kl_mean": 0.0359624979693032,
+          "resp_kl_sd": 0.028609129612210925,
+          "n_tokens": 13384,
+          "n_rows": 60
+        },
+        "happy": {
+          "tok_kl": 0.036673099046243156,
+          "resp_kl_mean": 0.04333249045254608,
+          "resp_kl_sd": 0.030721752805825158,
+          "n_tokens": 13331,
+          "n_rows": 60
+        }
+      }
+    },
+    "0.050": {
+      "alpha": 0.05,
+      "mean_steered_tok_kl": 0.042757659101781184,
+      "mean_steered_resp_kl": 0.04874704024101707,
+      "per_emotion": {
+        "afraid": {
+          "tok_kl": 0.04592136682126341,
+          "resp_kl_mean": 0.048649030968521176,
+          "resp_kl_sd": 0.02952567191449673,
+          "n_tokens": 13385,
+          "n_rows": 60
+        },
+        "calm": {
+          "tok_kl": 0.03868312482829431,
+          "resp_kl_mean": 0.04526838629739753,
+          "resp_kl_sd": 0.03306305149287669,
+          "n_tokens": 12912,
+          "n_rows": 60
+        },
+        "desperation": {
+          "tok_kl": 0.04074887069591626,
+          "resp_kl_mean": 0.046942623585423456,
+          "resp_kl_sd": 0.04149812318404895,
+          "n_tokens": 13133,
+          "n_rows": 60
+        },
+        "happy": {
+          "tok_kl": 0.045677274061650744,
+          "resp_kl_mean": 0.054128120112726136,
+          "resp_kl_sd": 0.039509103570455686,
+          "n_tokens": 13355,
+          "n_rows": 60
+        }
+      }
+    },
+    "0.055": {
+      "alpha": 0.055,
+      "mean_steered_tok_kl": 0.055657263695916115,
+      "mean_steered_resp_kl": 0.06405740777316044,
+      "per_emotion": {
+        "afraid": {
+          "tok_kl": 0.06248933129401088,
+          "resp_kl_mean": 0.06739479755345461,
+          "resp_kl_sd": 0.05189264472369216,
+          "n_tokens": 13386,
+          "n_rows": 60
+        },
+        "calm": {
+          "tok_kl": 0.04852642390606856,
+          "resp_kl_mean": 0.05840908147973802,
+          "resp_kl_sd": 0.04161249906912887,
+          "n_tokens": 12714,
+          "n_rows": 60
+        },
+        "desperation": {
+          "tok_kl": 0.048974549407465456,
+          "resp_kl_mean": 0.05469508827028271,
+          "resp_kl_sd": 0.040032227872203015,
+          "n_tokens": 13140,
+          "n_rows": 60
+        },
+        "happy": {
+          "tok_kl": 0.06263875017611954,
+          "resp_kl_mean": 0.07573066378916637,
+          "resp_kl_sd": 0.06340332241534864,
+          "n_tokens": 13327,
+          "n_rows": 60
+        }
+      }
+    },
+    "0.060": {
+      "alpha": 0.06,
+      "mean_steered_tok_kl": 0.06762949888469486,
+      "mean_steered_resp_kl": 0.07863011149840335,
+      "per_emotion": {
+        "afraid": {
+          "tok_kl": 0.0723100592504925,
+          "resp_kl_mean": 0.07949497050801191,
+          "resp_kl_sd": 0.0686219636821154,
+          "n_tokens": 13544,
+          "n_rows": 60
+        },
+        "calm": {
+          "tok_kl": 0.060378924090151956,
+          "resp_kl_mean": 0.07396432647572003,
+          "resp_kl_sd": 0.056912935212263184,
+          "n_tokens": 12805,
+          "n_rows": 60
+        },
+        "desperation": {
+          "tok_kl": 0.06384538404885694,
+          "resp_kl_mean": 0.07208548007379104,
+          "resp_kl_sd": 0.05700343567825962,
+          "n_tokens": 13230,
+          "n_rows": 60
+        },
+        "happy": {
+          "tok_kl": 0.07398362814927807,
+          "resp_kl_mean": 0.08897566893609038,
+          "resp_kl_sd": 0.07559489025266758,
+          "n_tokens": 13442,
+          "n_rows": 60
+        }
+      }
+    },
+    "0.065": {
+      "alpha": 0.065,
+      "mean_steered_tok_kl": 0.08420270216965288,
+      "mean_steered_resp_kl": 0.09758955718535786,
+      "per_emotion": {
+        "afraid": {
+          "tok_kl": 0.09554460677994818,
+          "resp_kl_mean": 0.10323192765759963,
+          "resp_kl_sd": 0.09111766609474524,
+          "n_tokens": 13525,
+          "n_rows": 60
+        },
+        "calm": {
+          "tok_kl": 0.07323669347517235,
+          "resp_kl_mean": 0.08851337507340065,
+          "resp_kl_sd": 0.06750376635049397,
+          "n_tokens": 12841,
+          "n_rows": 60
+        },
+        "desperation": {
+          "tok_kl": 0.07308804471962008,
+          "resp_kl_mean": 0.08276145397033782,
+          "resp_kl_sd": 0.06473391121374736,
+          "n_tokens": 13307,
+          "n_rows": 60
+        },
+        "happy": {
+          "tok_kl": 0.0949414637038709,
+          "resp_kl_mean": 0.11585147204009341,
+          "resp_kl_sd": 0.09743900410134468,
+          "n_tokens": 13667,
+          "n_rows": 60
+        }
+      }
+    }
+  },
+  "selected_alpha": 0.06,
+  "selected_val_tok_kl": 0.06762949888469486
+}

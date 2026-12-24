@@ -1,0 +1,186 @@
+imports ok
+START_B 00:44:53
+SURP_steer_vs_unsteered 00:44:53
+2026-12-02 00:45:00.395897: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796172300.419163    2403 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796172300.426674    2403 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796172300.445755    2403 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172300.445797    2403 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172300.445806    2403 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172300.445814    2403 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task steer_vs_unsteered: train 10800 val 4800 eval 13200 classes 2
+epoch 0: train loss 0.2673  val auroc 0.7284
+epoch 1: train loss 0.1898  val auroc 0.8008
+epoch 2: train loss 0.1143  val auroc 0.7996
+test: auroc 0.8016 (n=4800)
+test_seen: auroc 0.8990 (n=1800)
+MBERT_steer_vs_unsteered 00:50:45
+cnn epoch 0: val 0.7701
+cnn epoch 1: val 0.8932
+cnn epoch 2: val 0.9088
+cnn epoch 3: val 0.9190
+cnn epoch 4: val 0.9249
+cnn epoch 5: val 0.9290
+cnn epoch 6: val 0.9332
+cnn epoch 7: val 0.9352
+cnn epoch 8: val 0.9370
+cnn epoch 9: val 0.9379
+wrote ../runs/phase1/pred_surp_rand_vs_unsteered.jsonl 10560
+SURP_rand_vs_unsteered 00:51:05
+2026-12-02 00:51:11.348812: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796172671.371619    3306 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796172671.379126    3306 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796172671.398119    3306 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172671.398159    3306 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172671.398169    3306 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172671.398179    3306 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task rand_vs_unsteered: train 4320 val 1920 eval 5280 classes 2
+epoch 0: train loss 0.7078  val auroc 0.5284
+epoch 1: train loss 0.6844  val auroc 0.5521
+epoch 2: train loss 0.6634  val auroc 0.5652
+test: auroc 0.6089 (n=1920)
+test_seen: auroc 0.6366 (n=720)
+MBERT_rand_vs_unsteered 00:53:28
+cnn epoch 0: val 0.2599
+cnn epoch 1: val 0.2578
+cnn epoch 2: val 0.2589
+cnn epoch 3: val 0.2789
+cnn epoch 4: val 0.2784
+cnn epoch 5: val 0.2711
+cnn epoch 6: val 0.2677
+cnn epoch 7: val 0.2833
+cnn epoch 8: val 0.2773
+cnn epoch 9: val 0.2711
+wrote ../runs/phase1/pred_surp_emotion4.jsonl 21120
+SURP_emotion4 00:53:49
+2026-12-02 00:53:55.353601: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796172835.376432    3681 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796172835.384029    3681 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796172835.403162    3681 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172835.403203    3681 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172835.403211    3681 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796172835.403220    3681 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task emotion4: train 8640 val 3840 eval 10560 classes 4
+epoch 0: train loss 1.3735  val acc 0.3422
+epoch 1: train loss 1.2582  val acc 0.3573
+epoch 2: train loss 1.1171  val acc 0.3794
+test: acc 0.3737 (n=3840)
+test_seen: acc 0.4486 (n=1440)
+MBERT_emotion4 00:58:20
+cnn epoch 0: val 0.8269
+cnn epoch 1: val 0.9889
+cnn epoch 2: val 0.9945
+cnn epoch 3: val 0.9951
+cnn epoch 4: val 0.9955
+cnn epoch 5: val 0.9961
+cnn epoch 6: val 0.9964
+cnn epoch 7: val 0.9967
+cnn epoch 8: val 0.9968
+cnn epoch 9: val 0.9967
+wrote ../runs/phase1/pred_surp_afraid75_vs_unsteered.jsonl 10560
+SURP_afraid75_vs_unsteered 00:58:39
+2026-12-02 00:58:45.622588: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796173125.645354    4026 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796173125.652889    4026 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796173125.672003    4026 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173125.672046    4026 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173125.672056    4026 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173125.672066    4026 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task afraid75_vs_unsteered: train 4320 val 1920 eval 5280 classes 2
+epoch 0: train loss 0.5313  val auroc 0.8994
+epoch 1: train loss 0.2309  val auroc 0.9194
+epoch 2: train loss 0.0940  val auroc 0.9209
+test: auroc 0.9213 (n=1920)
+test_seen: auroc 0.9885 (n=720)
+MBERT_afraid75_vs_unsteered 01:01:03
+2026-12-02 01:01:36.383265: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796173296.406188    4276 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796173296.413740    4276 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796173296.432838    4276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173296.432878    4276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173296.432887    4276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173296.432895    4276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task steer_vs_unsteered: train 10800 val 4800 eval 13200 classes 2
+epoch 0: train loss 0.2668  val auroc 0.7466
+epoch 1: train loss 0.1869  val auroc 0.8033
+epoch 2: train loss 0.1137  val auroc 0.8070
+test: auroc 0.8145 (n=4800)
+test_seen: auroc 0.9203 (n=1800)
+MBERT_MASKED_steer_vs_unsteered 01:07:05
+2026-12-02 01:07:38.962747: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796173658.985593    4623 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796173658.993095    4623 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796173659.012584    4623 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173659.012627    4623 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173659.012637    4623 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173659.012647    4623 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task emotion4: train 8640 val 3840 eval 10560 classes 4
+epoch 0: train loss 1.3640  val acc 0.3151
+epoch 1: train loss 1.2399  val acc 0.3656
+epoch 2: train loss 1.1033  val acc 0.3797
+test: acc 0.3867 (n=3840)
+test_seen: acc 0.4688 (n=1440)
+MBERT_MASKED_emotion4 01:12:04
+2026-12-02 01:12:10.371765: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796173930.394626    4944 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796173930.402108    4944 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796173930.421112    4944 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173930.421154    4944 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173930.421164    4944 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796173930.421174    4944 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task steer_vs_unsteered: train 10800 val 4800 eval 13200 classes 2
+Traceback (most recent call last):
+  File "/home/ubuntu/steering_leakage/src/train_bert.py", line 146, in <module>
+    main()
+  File "/home/ubuntu/steering_leakage/src/train_bert.py", line 124, in main
+    lo = model(*enc(b))
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/steering_leakage/src/train_bert.py", line 35, in forward
+    h = self.enc(input_ids=input_ids, attention_mask=attention_mask).last_hidden_state
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/models/t5/modeling_t5.py", line 2086, in forward
+    encoder_outputs = self.encoder(
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/models/t5/modeling_t5.py", line 1124, in forward
+    layer_outputs = layer_module(
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/models/t5/modeling_t5.py", line 725, in forward
+    hidden_states = self.layer[-1](hidden_states)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/models/t5/modeling_t5.py", line 339, in forward
+    forwarded_states = self.DenseReluDense(forwarded_states)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/models/t5/modeling_t5.py", line 307, in forward
+    hidden_gelu = self.act(self.wi_0(hidden_states))
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/activations.py", line 56, in forward
+    return 0.5 * input * (1.0 + torch.tanh(math.sqrt(2.0 / math.pi) * (input + 0.044715 * torch.pow(input, 3.0))))
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 286.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 264.75 MiB is free. Including non-PyTorch memory, this process has 44.15 GiB memory in use. Of the allocated memory 43.13 GiB is allocated by PyTorch, and 729.87 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

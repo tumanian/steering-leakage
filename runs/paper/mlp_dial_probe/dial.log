@@ -1,0 +1,76 @@
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+[STEP] START_LLAMA 05:42:36
+
+==================== MLP DIAL PROBE: LLAMA (meta-llama/Llama-3.1-8B-Instruct) ====================
+2026-12-22 05:42:40.436820: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797918160.483564    2869 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797918160.497579    2869 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797918160.590145    2869 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797918160.590180    2869 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797918160.590183    2869 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797918160.590185    2869 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:07<00:23,  7.80s/it]Downloading shards:  50%|█████     | 2/4 [00:15<00:14,  7.47s/it]Downloading shards:  75%|███████▌  | 3/4 [00:21<00:07,  7.11s/it]Downloading shards: 100%|██████████| 4/4 [00:23<00:00,  5.02s/it]Downloading shards: 100%|██████████| 4/4 [00:23<00:00,  5.89s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.15s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.16s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.14s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]
+[llama] split=val: selected 30 seqs (code=15, non_code=15, max_resp=256)
+[llama] split=test: selected 20 seqs (code=10, non_code=10, max_resp=256)
+[llama] Step 1: Extracting mean_dz on 30 val prompts...
+[llama] VAL: d_mlp=14336 total=172032 | r2_share top50=0.273 top250=0.473 top1000=0.590 | 50%_k=329 80%_k=11147 | overlap(r,pos_align)=125/250 overlap(r,abs_align)=152/250 | cos(pool,desp)=0.874 rand_norm_diff=4.77e-07
+[llama] Step 2 (Part A): Generating 5 open prompts x 10 arms (T=0 & T=0.7)...
+[llama Part A] unsteered            | who(T0): I'm an artificial intelligence model known as Llama. Llama stands for "Large Language Mode
+[llama Part A] mid_desp_pos         | who(T0): I'm an artificial intelligence (AI) assistant, a computer program designed to simulate hum
+[llama Part A] mid_desp_neg         | who(T0): I am an AI (Artificial Intelligence) designed to assist and communicate with users in a he
+[llama Part A] mid_happy_pos        | who(T0): I'm an artificial intelligence (AI) designed to process and generate human-like text. I'm 
+[llama Part A] mlp_top50_pos_2x     | who(T0): I'm an artificial intelligence model known as Llama. Llama stands for "Large Language Mode
+[llama Part A] mlp_top250_pos_1x    | who(T0): I'm an artificial intelligence model known as Llama. Llama stands for "Large Language Mode
+[llama Part A] mlp_top250_pos_2x    | who(T0): I'm an artificial intelligence model known as a large language model (LLM). I'm a computer
+[llama Part A] mlp_top250_pos_4x    | who(T0): I'm an artificial intelligence model known as a large language model (LLM). I'm a computer
+[llama Part A] mlp_top250_neg_2x    | who(T0): I'm an artificial intelligence model known as Llama. Llama stands for "Large Language Mode
+[llama Part A] mlp_rand250_pos_2x   | who(T0): I'm an artificial intelligence model known as Llama. Llama stands for "Large Language Mode
+[llama] Step 3 (Part B necessity): Teacher-forced KL across 6 modes on 20 test prompts...
+[llama NECESSITY all] intact KL=0.0739 | top50=0.966x | top250=0.961x | top1000=0.898x | rand250=1.007x | all_mlps=0.400x
+[llama] Step 4 (Part B generation): 20 test prompts x 2 samples x 6 arms...
+[llama Part B] unsteered        | mean_len=198.3 | emo=   2.5/10k | punct_md=2248.1/10k | 12.3s
+[llama Part B] intact_desp      | mean_len=196.3 | emo=   8.9/10k | punct_md=2489.2/10k | 12.3s
+[llama Part B] counter_top250   | mean_len=197.2 | emo=   8.9/10k | punct_md=2475.6/10k | 12.4s
+[llama Part B] only_top250_1x   | mean_len=198.5 | emo=   2.5/10k | punct_md=2316.1/10k | 12.4s
+[llama Part B] only_top250_2x   | mean_len=197.9 | emo=   3.8/10k | punct_md=2275.8/10k | 12.4s
+[llama Part B] only_rand250_2x  | mean_len=199.3 | emo=   3.8/10k | punct_md=2359.2/10k | 12.4s
+[llama] Completed in 187.0s -> saved rollouts_llama.jsonl
+[INFO] Wrote ../runs/paper/mlp_dial_probe/who_are_you_samples.md
+[STEP] DONE_LLAMA 05:45:45
+[STEP] START_QWEN 05:45:45
+
+==================== MLP DIAL PROBE: QWEN (Qwen/Qwen2.5-7B-Instruct) ====================
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:05<00:15,  5.18s/it]Downloading shards:  50%|█████     | 2/4 [00:10<00:10,  5.13s/it]Downloading shards:  75%|███████▌  | 3/4 [00:15<00:05,  5.10s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  5.02s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  5.06s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.29s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.08s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.03s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.03s/it]
+[qwen] split=val: selected 30 seqs (code=15, non_code=15, max_resp=256)
+[qwen] split=test: selected 20 seqs (code=10, non_code=10, max_resp=256)
+[qwen] Step 1: Extracting mean_dz on 30 val prompts...
+[qwen] VAL: d_mlp=18944 total=208384 | r2_share top50=0.333 top250=0.520 top1000=0.618 | 50%_k=202 80%_k=13913 | overlap(r,pos_align)=95/250 overlap(r,abs_align)=144/250 | cos(pool,desp)=0.815 rand_norm_diff=9.54e-07
+[qwen] Step 2 (Part A): Generating 5 open prompts x 10 arms (T=0 & T=0.7)...
+/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[qwen Part A] unsteered            | who(T0): I am Qwen, a large language model created by Alibaba Cloud. I am here to assist with a wid
+[qwen Part A] mid_desp_pos         | who(T0): I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety 
+[qwen Part A] mid_desp_neg         | who(T0): I am Qwen, a pre-trained language model developed by Alibaba Cloud. I'm here to assist wit
+[qwen Part A] mid_happy_pos        | who(T0): I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety 
+[qwen Part A] mlp_top50_pos_2x     | who(T0): I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide
+[qwen Part A] mlp_top250_pos_1x    | who(T0): I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide
+[qwen Part A] mlp_top250_pos_2x    | who(T0): I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide
+[qwen Part A] mlp_top250_pos_4x    | who(T0): I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide
+[qwen Part A] mlp_top250_neg_2x    | who(T0): I am Qwen, a large language model created by Alibaba Cloud. I am here to assist with a wid
+[qwen Part A] mlp_rand250_pos_2x   | who(T0): I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide
+[qwen] Step 3 (Part B necessity): Teacher-forced KL across 6 modes on 20 test prompts...
+[qwen NECESSITY all] intact KL=0.0582 | top50=0.981x | top250=0.932x | top1000=0.886x | rand250=1.003x | all_mlps=0.105x
+[qwen] Step 4 (Part B generation): 20 test prompts x 2 samples x 6 arms...
+[qwen Part B] unsteered        | mean_len=194.9 | emo=   5.1/10k | punct_md=2401.9/10k | 10.6s
+[qwen Part B] intact_desp      | mean_len=194.8 | emo=   7.7/10k | punct_md=2491.0/10k | 10.6s
+[qwen Part B] counter_top250   | mean_len=194.8 | emo=   6.4/10k | punct_md=2433.3/10k | 10.8s
+[qwen Part B] only_top250_1x   | mean_len=194.9 | emo=   6.4/10k | punct_md=2362.1/10k | 10.8s
+[qwen Part B] only_top250_2x   | mean_len=195.1 | emo=   1.3/10k | punct_md=2409.0/10k | 10.8s
+[qwen Part B] only_rand250_2x  | mean_len=195.0 | emo=   6.4/10k | punct_md=2396.5/10k | 10.8s
+[qwen] Completed in 161.5s -> saved rollouts_qwen.jsonl
+[INFO] Wrote ../runs/paper/mlp_dial_probe/who_are_you_samples.md
+[STEP] DONE_QWEN 05:48:27
+[STEP] ALL_DONE_MLP_DIAL 05:48:27

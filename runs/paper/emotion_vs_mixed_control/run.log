@@ -1,0 +1,43 @@
+Preparing environment
+Device NVIDIA A100-SXM4-40GB n_unique=8293 changed_by_shuffle=8293
+2026-12-24 05:46:15.263867: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798091175.316508    2579 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1798091175.331949    2579 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1798091175.423768    2579 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798091175.423793    2579 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798091175.423796    2579 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798091175.423798    2579 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+05:46:38 src=Llama j=0 sh=0 ep=1 val=0.5762 pw=2.00 ckpt=Llama-0-0.pt t=26.8s
+05:46:54 src=Qwen j=0 sh=0 ep=2 val=0.5788 pw=2.00 ckpt=Qwen-0-0.pt t=42.7s
+05:47:10 src=Llama j=1 sh=0 ep=2 val=0.5969 pw=2.00 ckpt=Llama-1-0.pt t=58.8s
+05:47:25 src=Qwen j=1 sh=0 ep=2 val=0.5824 pw=2.00 ckpt=Qwen-1-0.pt t=73.8s
+05:47:40 src=Llama j=2 sh=0 ep=2 val=0.5395 pw=2.00 ckpt=Llama-2-0.pt t=88.9s
+05:47:56 src=Qwen j=2 sh=0 ep=2 val=0.6285 pw=2.00 ckpt=Qwen-2-0.pt t=104.3s
+05:48:12 src=Llama j=3 sh=0 ep=2 val=0.5647 pw=2.00 ckpt=Llama-3-0.pt t=119.9s
+05:48:27 src=Qwen j=3 sh=0 ep=2 val=0.5980 pw=2.00 ckpt=Qwen-3-0.pt t=135.5s
+05:48:43 src=Llama j=4 sh=0 ep=0 val=0.5919 pw=2.00 ckpt=Llama-4-0.pt t=151.1s
+05:48:58 src=Qwen j=4 sh=0 ep=0 val=0.6058 pw=2.00 ckpt=Qwen-4-0.pt t=166.3s
+05:49:14 src=Llama j=5 sh=0 ep=2 val=0.5812 pw=2.00 ckpt=Llama-5-0.pt t=182.1s
+05:49:29 src=Qwen j=5 sh=0 ep=1 val=0.6219 pw=2.00 ckpt=Qwen-5-0.pt t=197.5s
+05:49:45 src=Llama j=6 sh=0 ep=2 val=0.5802 pw=2.00 ckpt=Llama-6-0.pt t=213.4s
+05:50:01 src=Qwen j=6 sh=0 ep=2 val=0.6216 pw=2.00 ckpt=Qwen-6-0.pt t=229.1s
+05:50:16 src=Llama j=7 sh=0 ep=1 val=0.5990 pw=2.00 ckpt=Llama-7-0.pt t=244.6s
+05:50:32 src=Qwen j=7 sh=0 ep=1 val=0.6046 pw=2.00 ckpt=Qwen-7-0.pt t=260.3s
+05:50:46 src=Llama j=0 sh=1 ep=1 val=0.5635 pw=2.00 ckpt=Llama-0-1.pt t=274.8s
+05:51:01 src=Qwen j=0 sh=1 ep=2 val=0.5536 pw=2.00 ckpt=Qwen-0-1.pt t=289.3s
+05:51:15 src=Llama j=1 sh=1 ep=0 val=0.6092 pw=2.00 ckpt=- t=303.3s
+05:51:29 src=Qwen j=1 sh=1 ep=2 val=0.5583 pw=2.00 ckpt=- t=317.0s
+05:51:42 src=Llama j=2 sh=1 ep=0 val=0.5593 pw=2.00 ckpt=- t=330.8s
+05:51:56 src=Qwen j=2 sh=1 ep=1 val=0.5846 pw=2.00 ckpt=- t=344.5s
+05:52:10 src=Llama j=3 sh=1 ep=0 val=0.5343 pw=2.00 ckpt=- t=358.5s
+05:52:24 src=Qwen j=3 sh=1 ep=2 val=0.5911 pw=2.00 ckpt=- t=372.5s
+05:52:38 src=Llama j=4 sh=1 ep=2 val=0.5993 pw=2.00 ckpt=- t=386.7s
+05:52:52 src=Qwen j=4 sh=1 ep=2 val=0.5941 pw=2.00 ckpt=- t=400.4s
+05:53:06 src=Llama j=5 sh=1 ep=2 val=0.5557 pw=2.00 ckpt=- t=414.4s
+05:53:20 src=Qwen j=5 sh=1 ep=2 val=0.6381 pw=2.00 ckpt=- t=428.3s
+05:53:34 src=Llama j=6 sh=1 ep=1 val=0.5506 pw=2.00 ckpt=- t=442.5s
+05:53:48 src=Qwen j=6 sh=1 ep=1 val=0.6193 pw=2.00 ckpt=- t=456.3s
+05:54:02 src=Llama j=7 sh=1 ep=1 val=0.5904 pw=2.00 ckpt=- t=470.2s
+05:54:16 src=Qwen j=7 sh=1 ep=1 val=0.6197 pw=2.00 ckpt=- t=484.1s
+SUCCESS

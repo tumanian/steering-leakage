@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 16,
+  "alpha": 0.06,
+  "audit_samples": [
+    0,
+    1
+  ],
+  "pooled_steered_tok_kl": 0.06479435731603506,
+  "mean_emo_tok_kl": 0.06436849437400347,
+  "total_tokens": 183002,
+  "per_emotion": {
+    "afraid": {
+      "tok_kl": 0.06918412027947062,
+      "sum_kl": 3487.433135047555,
+      "resp_kl_mean": 0.09237206954326746,
+      "resp_kl_sd": 0.09121029942766291,
+      "n_tokens": 50408,
+      "n_rows": 120
+    },
+    "calm": {
+      "tok_kl": 0.05938512930001929,
+      "sum_kl": 2237.631672024727,
+      "resp_kl_mean": 0.11191434149306015,
+      "resp_kl_sd": 0.17923312575701614,
+      "n_tokens": 37680,
+      "n_rows": 120
+    },
+    "desperation": {
+      "tok_kl": 0.059462178415252136,
+      "sum_kl": 2732.5249468944967,
+      "resp_kl_mean": 0.08066836954586712,
+      "resp_kl_sd": 0.08880861083386953,
+      "n_tokens": 45954,
+      "n_rows": 120
+    },
+    "happy": {
+      "tok_kl": 0.06944254950127181,
+      "sum_kl": 3399.9072235822678,
+      "resp_kl_mean": 0.11959334194629243,
+      "resp_kl_sd": 0.15516963634628156,
+      "n_tokens": 48960,
+      "n_rows": 120
+    }
+  }
+}

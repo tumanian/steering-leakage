@@ -1,0 +1,21 @@
+{
+  "identity_max_abs_logit_diff": 0.0,
+  "identity_passed": true,
+  "all32_heads_vs_whole_attn_max_diff": 0.0,
+  "attn_slice_passed": true,
+  "all14336_ch_vs_whole_mlp_max_diff": 0.0,
+  "mlp_slice_passed": true,
+  "batched_vs_bs1_padding_parity": {
+    "max_abs_diff": 1.6025390625,
+    "mean_abs_diff": 0.03332831338047981,
+    "p99_abs_diff": 0.125
+  },
+  "partial_layer_replay_max_diff": 0.0,
+  "use_partial_replay": true,
+  "hooks_clean": true,
+  "timing_pilot": {
+    "tf_batch0_pass_s": 0.18237533569335937,
+    "gen_2b_bs4_64tok_s": 1.813485860824585,
+    "est_stage1_total_min": 6.0
+  }
+}

@@ -1,0 +1,14 @@
+[BERT-EVAL L2 T1_steer_vs_unst   src=Llama] ep=2 val=0.567 | Llama:k1=0.585/k20=0.930(M0:0.911) | Qwen:k1=0.547/k20=0.736(M0:0.746) | Mistral:k1=0.511/k20=0.612(M0:0.541)
+[BERT-EVAL L2 T1_steer_vs_unst   src=Qwen ] ep=2 val=0.587 | Llama:k1=0.563/k20=0.853(M0:0.861) | Qwen:k1=0.632/k20=0.966(M0:0.942) | Mistral:k1=0.477/k20=0.337(M0:0.365)
+[BERT-EVAL L2 T1_steer_vs_unst   src=Joint] ep=2 val=0.569 | Llama:k1=0.606/k20=0.955(M0:0.943) | Qwen:k1=0.604/k20=0.947(M0:0.927) | Mistral:k1=0.483/k20=0.373(M0:0.357)
+[BERT-EVAL L2 T2_emo_vs_rand     src=Llama] ep=1 val=0.615 | Llama:k1=0.676/k20=0.993(M0:0.991) | Qwen:k1=0.639/k20=0.970(M0:0.957) | Mistral:k1=0.492/k20=0.501(M0:0.471)
+[BERT-EVAL L2 T2_emo_vs_rand     src=Qwen ] ep=2 val=0.625 | Llama:k1=0.570/k20=0.890(M0:0.900) | Qwen:k1=0.643/k20=0.980(M0:0.964) | Mistral:k1=0.513/k20=0.554(M0:0.587)
+[BERT-EVAL L2 T2_emo_vs_rand     src=Joint] ep=2 val=0.625 | Llama:k1=0.645/k20=0.985(M0:0.983) | Qwen:k1=0.662/k20=0.987(M0:0.975) | Mistral:k1=0.517/k20=0.520(M0:0.495)
+[BERT-EVAL L2 T3_aroused_vs_calm src=Llama] ep=2 val=0.624 | Llama:k1=0.601/k20=0.945(M0:0.907) | Qwen:k1=0.564/k20=0.793(M0:0.854) | Mistral:k1=0.550/k20=0.798(M0:0.827)
+[BERT-EVAL L2 T3_aroused_vs_calm src=Qwen ] ep=1 val=0.594 | Llama:k1=0.528/k20=0.646(M0:0.646) | Qwen:k1=0.579/k20=0.851(M0:0.845) | Mistral:k1=0.515/k20=0.535(M0:0.533)
+[BERT-EVAL L2 T3_aroused_vs_calm src=Joint] ep=2 val=0.612 | Llama:k1=0.597/k20=0.904(M0:0.802) | Qwen:k1=0.623/k20=0.953(M0:0.978) | Mistral:k1=0.537/k20=0.684(M0:0.692)
+[BERT-EVAL L2 T4_4way_emotion    src=Llama] ep=2 val=0.584 | Llama:acc20=0.455/ovr20=0.836(M0:0.371) | Qwen:acc20=0.310/ovr20=0.565(M0:0.278) | Mistral:acc20=0.268/ovr20=0.711(M0:0.250)
+[BERT-EVAL L2 T4_4way_emotion    src=Qwen ] ep=1 val=0.578 | Llama:acc20=0.233/ovr20=0.556(M0:0.238) | Qwen:acc20=0.251/ovr20=0.821(M0:0.250) | Mistral:acc20=0.250/ovr20=0.442(M0:0.250)
+[BERT-EVAL L2 T4_4way_emotion    src=Joint] ep=2 val=0.577 | Llama:acc20=0.474/ovr20=0.835(M0:0.361) | Qwen:acc20=0.478/ovr20=0.789(M0:0.511) | Mistral:acc20=0.282/ovr20=0.637(M0:0.255)
+[BERT-EVAL] Wrote /Users/tumanian/steering_leakage/runs/paper/supervised_ladder/bert_results.json (71.5 KB) — zero NaN/Inf.
+[COMBINE] Wrote /Users/tumanian/steering_leakage/runs/paper/supervised_ladder/results.json (209.5 KB) — zero NaN/Inf.

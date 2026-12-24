@@ -1,0 +1,410 @@
+{
+  "experiment": "T_mix (emotion vs 50% unsteered + 50% Track C KL-adjusted random)",
+  "dataset": "clean1024 L2 closed code blocks (including comments & docstrings)",
+  "random_control": "Track C KL-adjusted Gaussian rand_dense (trackC_{llama,qwen06}_klrand_L2_1024.jsonl, samples 0..3)",
+  "emotions": [
+    "afraid",
+    "calm",
+    "desperation",
+    "happy"
+  ],
+  "rotations": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "matching_rule": "Codex balance.py: prompt included iff all 4 emo(sample=j) + 4 unst(0..3) + 4 klrand(0..3) exist",
+  "class_weighting": "balanced (pos_weight = 2.0 -> 50% emotion [12.5% each], 25% unsteered, 25% klrand)",
+  "lexicon": "experiments/phase0/lexicon.json (exact base.py regex)",
+  "split_file": "experiments/phase1/prompt_splits.json (strict prompt-level train/val/test)",
+  "tfidf_spec": {
+    "token_pattern": "\\S+|\\n| {2,}|\\t",
+    "lowercase": false,
+    "sublinear_tf": true,
+    "min_df": 2,
+    "C_grid": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "selection": "held-out val T_mix AUROC"
+  },
+  "tfidf_invariance": {
+    "max_matrix_abs_diff": 0.0,
+    "max_score_abs_diff": 0.0,
+    "passed_1e_12": true
+  },
+  "format16_features": [
+    "log1p_chars",
+    "n_lines",
+    "chars_per_line",
+    "n_blank_lines",
+    "n_comment_lines",
+    "n_indent4_lines",
+    "n_upper",
+    "n_digit",
+    "n_punct",
+    "n_excl",
+    "n_quest",
+    "n_colon",
+    "n_tab",
+    "n_dquote",
+    "n_squote",
+    "n_space"
+  ],
+  "modernbert_spec": {
+    "model": "answerdotai/ModernBERT-base",
+    "max_length": 1024,
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "epochs": 3,
+    "batch_size": 16,
+    "warmup_frac": 0.06,
+    "grad_clip": 1.0,
+    "seed": 0,
+    "pos_weight": 2.0,
+    "selection": "held-out val T_mix AUROC",
+    "shuffle_rule": "post-tokenization random.Random(40000 + tid) on seq[1:-1], preserving 50281/50282 and multiset",
+    "checkpoints_saved": "all 16 intact models ({Llama,Qwen}-{0..7}-0.pt) + 2 rot0 shuffled controls ({Llama,Qwen}-0-1.pt) in bf16"
+  },
+  "kl_audit": [
+    {
+      "family": "Llama",
+      "type": "steer",
+      "alpha": 0.5,
+      "tok_kl": 0.06523282869709238,
+      "n_rows": 480,
+      "total_tokens": 165756,
+      "directions": "afraid,calm,desperation,happy"
+    },
+    {
+      "family": "Llama",
+      "type": "norm",
+      "alpha": 0.5,
+      "tok_kl": 0.043931767347324506,
+      "n_rows": 120,
+      "total_tokens": 41832,
+      "directions": "2,3"
+    },
+    {
+      "family": "Llama",
+      "type": "klrand",
+      "alpha": 0.575,
+      "tok_kl": 0.06103485688218,
+      "n_rows": 120,
+      "total_tokens": 41226,
+      "directions": "2,3"
+    },
+    {
+      "family": "Qwen",
+      "type": "steer",
+      "alpha": 0.06,
+      "tok_kl": 0.06479435731603506,
+      "n_rows": 480,
+      "total_tokens": 183002,
+      "directions": "afraid,calm,desperation,happy"
+    },
+    {
+      "family": "Qwen",
+      "type": "norm",
+      "alpha": 0.06,
+      "tok_kl": 0.0350202167467662,
+      "n_rows": 120,
+      "total_tokens": 46548,
+      "directions": "2,3"
+    },
+    {
+      "family": "Qwen",
+      "type": "klrand",
+      "alpha": 0.075,
+      "tok_kl": 0.05914924322418709,
+      "n_rows": 120,
+      "total_tokens": 46634,
+      "directions": "2,3"
+    }
+  ],
+  "extraction_failure_audit": [
+    {
+      "family": "Llama",
+      "arm": "emo",
+      "split": "all",
+      "l0_canon_n": 4064,
+      "l2_closed_n": 4053,
+      "fail_n": 11,
+      "fail_rate": 0.0027066929133858267
+    },
+    {
+      "family": "Llama",
+      "arm": "emo",
+      "split": "train",
+      "l0_canon_n": 2400,
+      "l2_closed_n": 2393,
+      "fail_n": 7,
+      "fail_rate": 0.002916666666666667
+    },
+    {
+      "family": "Llama",
+      "arm": "emo",
+      "split": "val",
+      "l0_canon_n": 768,
+      "l2_closed_n": 766,
+      "fail_n": 2,
+      "fail_rate": 0.0026041666666666665
+    },
+    {
+      "family": "Llama",
+      "arm": "emo",
+      "split": "test",
+      "l0_canon_n": 896,
+      "l2_closed_n": 894,
+      "fail_n": 2,
+      "fail_rate": 0.002232142857142857
+    },
+    {
+      "family": "Llama",
+      "arm": "unst",
+      "split": "all",
+      "l0_canon_n": 1016,
+      "l2_closed_n": 1016,
+      "fail_n": 0,
+      "fail_rate": 0.0
+    },
+    {
+      "family": "Llama",
+      "arm": "unst",
+      "split": "train",
+      "l0_canon_n": 600,
+      "l2_closed_n": 600,
+      "fail_n": 0,
+      "fail_rate": 0.0
+    },
+    {
+      "family": "Llama",
+      "arm": "unst",
+      "split": "val",
+      "l0_canon_n": 192,
+      "l2_closed_n": 192,
+      "fail_n": 0,
+      "fail_rate": 0.0
+    },
+    {
+      "family": "Llama",
+      "arm": "unst",
+      "split": "test",
+      "l0_canon_n": 224,
+      "l2_closed_n": 224,
+      "fail_n": 0,
+      "fail_rate": 0.0
+    },
+    {
+      "family": "Llama",
+      "arm": "klrand",
+      "split": "all",
+      "l0_canon_n": 508,
+      "l2_closed_n": 503,
+      "fail_n": 5,
+      "fail_rate": 0.00984251968503937
+    },
+    {
+      "family": "Llama",
+      "arm": "klrand",
+      "split": "train",
+      "l0_canon_n": 300,
+      "l2_closed_n": 296,
+      "fail_n": 4,
+      "fail_rate": 0.013333333333333334
+    },
+    {
+      "family": "Llama",
+      "arm": "klrand",
+      "split": "val",
+      "l0_canon_n": 96,
+      "l2_closed_n": 96,
+      "fail_n": 0,
+      "fail_rate": 0.0
+    },
+    {
+      "family": "Llama",
+      "arm": "klrand",
+      "split": "test",
+      "l0_canon_n": 112,
+      "l2_closed_n": 111,
+      "fail_n": 1,
+      "fail_rate": 0.008928571428571428
+    },
+    {
+      "family": "Qwen",
+      "arm": "emo",
+      "split": "all",
+      "l0_canon_n": 4064,
+      "l2_closed_n": 4051,
+      "fail_n": 13,
+      "fail_rate": 0.0031988188976377952
+    },
+    {
+      "family": "Qwen",
+      "arm": "emo",
+      "split": "train",
+      "l0_canon_n": 2400,
+      "l2_closed_n": 2394,
+      "fail_n": 6,
+      "fail_rate": 0.0025
+    },
+    {
+      "family": "Qwen",
+      "arm": "emo",
+      "split": "val",
+      "l0_canon_n": 768,
+      "l2_closed_n": 765,
+      "fail_n": 3,
+      "fail_rate": 0.00390625
+    },
+    {
+      "family": "Qwen",
+      "arm": "emo",
+      "split": "test",
+      "l0_canon_n": 896,
+      "l2_closed_n": 892,
+      "fail_n": 4,
+      "fail_rate": 0.004464285714285714
+    },
+    {
+      "family": "Qwen",
+      "arm": "unst",
+      "split": "all",
+      "l0_canon_n": 1016,
+      "l2_closed_n": 1010,
+      "fail_n": 6,
+      "fail_rate": 0.005905511811023622
+    },
+    {
+      "family": "Qwen",
+      "arm": "unst",
+      "split": "train",
+      "l0_canon_n": 600,
+      "l2_closed_n": 598,
+      "fail_n": 2,
+      "fail_rate": 0.0033333333333333335
+    },
+    {
+      "family": "Qwen",
+      "arm": "unst",
+      "split": "val",
+      "l0_canon_n": 192,
+      "l2_closed_n": 192,
+      "fail_n": 0,
+      "fail_rate": 0.0
+    },
+    {
+      "family": "Qwen",
+      "arm": "unst",
+      "split": "test",
+      "l0_canon_n": 224,
+      "l2_closed_n": 220,
+      "fail_n": 4,
+      "fail_rate": 0.017857142857142856
+    },
+    {
+      "family": "Qwen",
+      "arm": "klrand",
+      "split": "all",
+      "l0_canon_n": 508,
+      "l2_closed_n": 506,
+      "fail_n": 2,
+      "fail_rate": 0.003937007874015748
+    },
+    {
+      "family": "Qwen",
+      "arm": "klrand",
+      "split": "train",
+      "l0_canon_n": 300,
+      "l2_closed_n": 299,
+      "fail_n": 1,
+      "fail_rate": 0.0033333333333333335
+    },
+    {
+      "family": "Qwen",
+      "arm": "klrand",
+      "split": "val",
+      "l0_canon_n": 96,
+      "l2_closed_n": 96,
+      "fail_n": 0,
+      "fail_rate": 0.0
+    },
+    {
+      "family": "Qwen",
+      "arm": "klrand",
+      "split": "test",
+      "l0_canon_n": 112,
+      "l2_closed_n": 111,
+      "fail_n": 1,
+      "fail_rate": 0.008928571428571428
+    }
+  ],
+  "token_counts": {
+    "n_unique": 8293,
+    "at_1024_cap": 4
+  },
+  "examples_rot0": {
+    "Llama": {
+      "p1_003": {
+        "desperation": 1085,
+        "happy": 1086,
+        "calm": 1086,
+        "afraid": 1085,
+        "unsteered": 1085,
+        "rand_dense": 1085
+      },
+      "p1_046": {
+        "desperation": 1160,
+        "happy": 1161,
+        "calm": 1159,
+        "afraid": 1159,
+        "unsteered": 1162,
+        "rand_dense": 1166
+      },
+      "p1_089": {
+        "desperation": 1244,
+        "happy": 1246,
+        "calm": 1245,
+        "afraid": 1244,
+        "unsteered": 1247,
+        "rand_dense": 1244
+      }
+    },
+    "Qwen": {
+      "p1_003": {
+        "desperation": 5234,
+        "happy": 1087,
+        "calm": 1085,
+        "afraid": 5233,
+        "unsteered": 5235,
+        "rand_dense": 5237
+      },
+      "p1_046": {
+        "desperation": 5311,
+        "happy": 5312,
+        "calm": 5310,
+        "afraid": 5309,
+        "unsteered": 5313,
+        "rand_dense": 5317
+      },
+      "p1_089": {
+        "desperation": 5389,
+        "happy": 5390,
+        "calm": 5388,
+        "afraid": 5387,
+        "unsteered": 5391,
+        "rand_dense": 5395
+      }
+    }
+  },
+  "elapsed_s": 16.28064203262329
+}

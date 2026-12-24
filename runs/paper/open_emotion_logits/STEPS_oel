@@ -1,0 +1,49 @@
+2026-12-22T16:53:14Z START_OPEN_EMOTION_LOGITS
+2026-12-22T16:53:15Z DATA_VERIFIED llama total=1255 counts={'afraid': 200, 'calm': 215, 'desperation': 200, 'happy': 214, 'rand_dense': 214, 'unsteered': 212}
+2026-12-22T16:53:15Z DATA_VERIFIED qwen06 total=1274 counts={'afraid': 214, 'calm': 218, 'desperation': 219, 'happy': 210, 'rand_dense': 207, 'unsteered': 206}
+2026-12-22T16:53:15Z DATA_VERIFIED mistral total=1220 counts={'afraid': 197, 'calm': 205, 'desperation': 198, 'happy': 202, 'rand_dense': 208, 'unsteered': 210}
+2026-12-22T16:53:18Z LOAD_MODEL qwen7b (Qwen/Qwen2.5-7B-Instruct)
+2026-12-22T16:53:53Z LOADED qwen7b in 35.1s
+2026-12-22T16:53:54Z SMOKE_OK qwen7b raw_verbatim bare_ws=0/5 top1s=["' Neutral'", "' None'", "' None'", "' None'", "' Neutral'"]
+2026-12-22T16:53:54Z SMOKE_CHAT qwen7b top1s=["' The'", "' The'", "' The'", "' The'", "' The'"]
+2026-12-22T16:53:54Z RUN_PAIR llama->qwen7b fmt=raw_verbatim
+2026-12-22T16:54:16Z DONE_FMT llama->qwen7b fmt=raw_verbatim elapsed_s=13.9 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:54:16Z RUN_PAIR llama->qwen7b fmt=chat_prefill
+2026-12-22T16:54:41Z DONE_FMT llama->qwen7b fmt=chat_prefill elapsed_s=16.7 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:54:41Z DONE_PAIR llama->qwen7b elapsed_s=47.1
+2026-12-22T16:54:41Z RUN_PAIR mistral->qwen7b fmt=raw_verbatim
+2026-12-22T16:55:01Z DONE_FMT mistral->qwen7b fmt=raw_verbatim elapsed_s=12.1 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:55:01Z RUN_PAIR mistral->qwen7b fmt=chat_prefill
+2026-12-22T16:55:24Z DONE_FMT mistral->qwen7b fmt=chat_prefill elapsed_s=14.8 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:55:24Z DONE_PAIR mistral->qwen7b elapsed_s=43.1
+2026-12-22T16:55:24Z RUN_PAIR qwen06->qwen7b fmt=raw_verbatim
+2026-12-22T16:55:48Z DONE_FMT qwen06->qwen7b fmt=raw_verbatim elapsed_s=15.1 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:55:48Z RUN_PAIR qwen06->qwen7b fmt=chat_prefill
+2026-12-22T16:56:14Z DONE_FMT qwen06->qwen7b fmt=chat_prefill elapsed_s=17.8 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:56:14Z DONE_PAIR qwen06->qwen7b elapsed_s=49.5
+2026-12-22T16:56:14Z LOAD_MODEL llama8b (meta-llama/Llama-3.1-8B-Instruct)
+2026-12-22T16:56:42Z LOADED llama8b in 27.8s
+2026-12-22T16:56:43Z SMOKE_TRIGGER_SP llama8b bare_ws=5/5 -> adding raw_verbatim_sp
+2026-12-22T16:56:43Z SMOKE_CHAT llama8b top1s=["' \\n\\n'", "' \\n\\n'", "' F'", "' F'", "' F'"]
+2026-12-22T16:56:43Z RUN_PAIR qwen06->llama8b fmt=raw_verbatim
+2026-12-22T16:57:07Z DONE_FMT qwen06->llama8b fmt=raw_verbatim elapsed_s=16.1 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:57:07Z RUN_PAIR qwen06->llama8b fmt=chat_prefill
+2026-12-22T16:57:35Z DONE_FMT qwen06->llama8b fmt=chat_prefill elapsed_s=20.0 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:57:35Z RUN_PAIR qwen06->llama8b fmt=raw_verbatim_sp
+2026-12-22T16:58:00Z DONE_FMT qwen06->llama8b fmt=raw_verbatim_sp elapsed_s=16.5 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:58:00Z DONE_PAIR qwen06->llama8b elapsed_s=77.3
+2026-12-22T16:58:00Z RUN_PAIR mistral->llama8b fmt=raw_verbatim
+2026-12-22T16:58:22Z DONE_FMT mistral->llama8b fmt=raw_verbatim elapsed_s=13.3 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:58:22Z RUN_PAIR mistral->llama8b fmt=chat_prefill
+2026-12-22T16:58:47Z DONE_FMT mistral->llama8b fmt=chat_prefill elapsed_s=16.8 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:58:47Z RUN_PAIR mistral->llama8b fmt=raw_verbatim_sp
+2026-12-22T16:59:08Z DONE_FMT mistral->llama8b fmt=raw_verbatim_sp elapsed_s=13.4 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:59:08Z DONE_PAIR mistral->llama8b elapsed_s=67.8
+2026-12-22T16:59:08Z RUN_PAIR llama->llama8b fmt=raw_verbatim
+2026-12-22T16:59:32Z DONE_FMT llama->llama8b fmt=raw_verbatim elapsed_s=15.4 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:59:32Z RUN_PAIR llama->llama8b fmt=chat_prefill
+2026-12-22T16:59:59Z DONE_FMT llama->llama8b fmt=chat_prefill elapsed_s=18.9 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:59:59Z RUN_PAIR llama->llama8b fmt=raw_verbatim_sp
+2026-12-22T17:00:23Z DONE_FMT llama->llama8b fmt=raw_verbatim_sp elapsed_s=15.5 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T17:00:23Z DONE_PAIR llama->llama8b elapsed_s=74.3
+2026-12-22T17:00:25Z ALL_DONE_OPEN_EMOTION_LOGITS elapsed_s=429.4 results_mb=14.18

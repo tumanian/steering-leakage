@@ -1,0 +1,61 @@
+16:49:55 [OpenEmoLogits] launched 2bef97b0 (gpu_1x_a100_sxm4 @ $1.99/h in us-east-1, cap=25m)
+16:49:55 [OpenEmoLogits] attach 2bef97b0 launch=16:49:55 hard=17:14:55
+16:49:56 [OpenEmoLogits] status booting
+16:50:11 [OpenEmoLogits] status booting
+16:50:26 [OpenEmoLogits] status booting
+16:50:42 [OpenEmoLogits] status booting
+16:50:57 [OpenEmoLogits] status booting
+16:51:12 [OpenEmoLogits] status booting
+16:51:27 [OpenEmoLogits] status booting
+16:51:58 [OpenEmoLogits] status booting
+16:52:20 [OpenEmoLogits] status booting
+16:52:37 [OpenEmoLogits] ssh ok (193.122.228.17)
+16:52:40 armed id=2bef97b0 hard=17:14:55
+pid 2701
+16:52:50 [OpenEmoLogits] OpenEmoLogits launched
+16:52:51 [OpenEmoLogits] RUNNING 
+16:52:55 [OpenEmoLogits] synced (periodic)
+16:53:16 [OpenEmoLogits] RUNNING 2026-12-22T16:53:15Z DATA_VERIFIED mistral total=1220 counts={'afraid': 197, 'calm': 205, 'desperation': 198, 'happy': 202, 'rand_dense': 208, 'unsteered': 210} 
+16:53:19 [OpenEmoLogits] synced (periodic)
+16:53:40 [OpenEmoLogits] RUNNING 2026-12-22T16:53:18Z LOAD_MODEL qwen7b (Qwen/Qwen2.5-7B-Instruct) 
+16:53:44 [OpenEmoLogits] synced (periodic)
+16:54:05 [OpenEmoLogits] RUNNING 2026-12-22T16:53:54Z RUN_PAIR llama->qwen7b fmt=raw_verbatim 
+16:54:08 [OpenEmoLogits] synced (periodic)
+16:54:29 [OpenEmoLogits] RUNNING 2026-12-22T16:54:16Z RUN_PAIR llama->qwen7b fmt=chat_prefill 
+16:54:35 [OpenEmoLogits] synced (periodic)
+16:54:56 [OpenEmoLogits] RUNNING 2026-12-22T16:54:41Z RUN_PAIR mistral->qwen7b fmt=raw_verbatim 
+16:55:05 [OpenEmoLogits] synced (periodic)
+16:55:26 [OpenEmoLogits] RUNNING 2026-12-22T16:55:24Z RUN_PAIR qwen06->qwen7b fmt=raw_verbatim 
+16:55:30 [OpenEmoLogits] synced (periodic)
+16:55:51 [OpenEmoLogits] RUNNING 2026-12-22T16:55:48Z RUN_PAIR qwen06->qwen7b fmt=chat_prefill 
+16:55:57 [OpenEmoLogits] synced (periodic)
+16:56:18 [OpenEmoLogits] RUNNING 2026-12-22T16:56:14Z LOAD_MODEL llama8b (meta-llama/Llama-3.1-8B-Instruct) 
+16:56:23 [OpenEmoLogits] synced (periodic)
+16:56:44 [OpenEmoLogits] RUNNING 2026-12-22T16:56:43Z RUN_PAIR qwen06->llama8b fmt=raw_verbatim 
+16:56:47 [OpenEmoLogits] synced (periodic)
+16:57:08 [OpenEmoLogits] RUNNING 2026-12-22T16:57:07Z RUN_PAIR qwen06->llama8b fmt=chat_prefill 
+16:57:13 [OpenEmoLogits] synced (periodic)
+16:57:34 [OpenEmoLogits] RUNNING 2026-12-22T16:57:07Z RUN_PAIR qwen06->llama8b fmt=chat_prefill 
+16:57:55 [OpenEmoLogits] RUNNING 2026-12-22T16:57:35Z RUN_PAIR qwen06->llama8b fmt=raw_verbatim_sp 
+16:58:01 [OpenEmoLogits] synced (periodic)
+16:58:22 [OpenEmoLogits] RUNNING 2026-12-22T16:58:22Z RUN_PAIR mistral->llama8b fmt=chat_prefill 
+16:58:27 [OpenEmoLogits] synced (periodic)
+16:58:48 [OpenEmoLogits] RUNNING 2026-12-22T16:58:47Z RUN_PAIR mistral->llama8b fmt=raw_verbatim_sp 
+16:58:53 [OpenEmoLogits] synced (periodic)
+16:59:14 [OpenEmoLogits] RUNNING 2026-12-22T16:59:08Z RUN_PAIR llama->llama8b fmt=raw_verbatim 
+16:59:20 [OpenEmoLogits] synced (periodic)
+16:59:41 [OpenEmoLogits] RUNNING 2026-12-22T16:59:32Z RUN_PAIR llama->llama8b fmt=chat_prefill 
+16:59:45 [OpenEmoLogits] synced (periodic)
+17:00:06 [OpenEmoLogits] RUNNING 2026-12-22T16:59:59Z RUN_PAIR llama->llama8b fmt=raw_verbatim_sp 
+17:00:13 [OpenEmoLogits] synced (periodic)
+17:00:34 [OpenEmoLogits] STOPPED 2026-12-22T17:00:25Z ALL_DONE_OPEN_EMOTION_LOGITS elapsed_s=429.4 results_mb=14.18 
+17:00:40 [OpenEmoLogits] synced (final)
+17:00:40 [OpenEmoLogits] terminating (JOB_DONE)
+terminate: ['terminating']
+17:00:42 [OpenEmoLogits] instance 2bef97b0: terminating
+17:00:57 [OpenEmoLogits] instance 2bef97b0: terminating
+17:01:12 [OpenEmoLogits] instance 2bef97b0: terminating
+17:01:28 [OpenEmoLogits] instance 2bef97b0: terminating
+17:01:43 [OpenEmoLogits] instance 2bef97b0: terminating
+17:01:58 [OpenEmoLogits] instance 2bef97b0: terminating
+17:02:14 [OpenEmoLogits] instance 2bef97b0: terminated

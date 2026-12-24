@@ -1,0 +1,62 @@
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+Device: NVIDIA A100-SXM4-40GB | VRAM: 39.5 GB
+[STEP] START 17:09:28
+STRUCT_SPEC=[50281, 50282, 50283] | mask_token_id=50284 (shuffled with content)
+[L2] Loaded 10130 rows | splits=train:5985(75p) val:1915(24p) test:2230(28p) | pos=8104 neg=2026
+[L2] Verified post-tok shuffle on 10130 rows | changed=10128/10130 (0.9998) | [MASK]_tok_count=1473
+[L0] Loaded 24000 rows | splits=train:14400(180p) val:4800(60p) test:4800(60p) | pos=19200 neg=4800
+[L0] Verified post-tok shuffle on 24000 rows | changed=24000/24000 (1.0000) | [MASK]_tok_count=10928
+[L2 mistral eval] Loaded 1071 test rows (28p) | pos=855 neg=216
+[L2] Verified post-tok shuffle on 1071 rows | changed=1071/1071 (1.0000) | [MASK]_tok_count=93
+[L0 mistral eval] Loaded 2400 test rows (60p) | pos=1920 neg=480
+[L0] Verified post-tok shuffle on 2400 rows | changed=2400/2400 (1.0000) | [MASK]_tok_count=669
+[L2 TFIDF-tokID] C=1.0 cv=0.5735 | LQm=0.5998 (k20=0.9050) | L=0.5996 Qm=0.6002 M=0.5055
+[L0 TFIDF-tokID] C=3.0 cv=0.7200 | LQm=0.6986 (k20=0.9962) | L=0.7350 Qm=0.6609 M=0.6100
+[STEP] DONE_TFIDF 17:12:01
+2026-12-20 17:12:02.486380: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797786722.568809    2827 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797786722.592493    2827 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797786722.756671    2827 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797786722.756704    2827 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797786722.756708    2827 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797786722.756712    2827 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+[L2_orig] Training 5985 train / 1915 val | bs=16 epochs=3 lr=3e-05 wd=0.01 pos_weight=0.2503
+  [L2_orig] epoch 0: train_loss=0.2805 val_auroc=0.5418
+  [L2_orig] epoch 1: train_loss=0.2755 val_auroc=0.5540
+  [L2_orig] epoch 2: train_loss=0.2638 val_auroc=0.5548
+[L2_orig] Saved ../runs/paper/bert_tokshuf_dims/ckpt_L2_orig.pt | best_val=0.5548 (ep 2) | 144.4s
+[STEP] DONE_TRAIN_L2_orig 17:14:37
+[L2_orig -> eval_orig] LQm raw_k1=0.6081 k5=0.7467 k20=0.9408 | L k20=0.9372 Qm k20=0.9614 M k20=0.3705
+[L2_orig -> eval_shuf] LQm raw_k1=0.5835 k5=0.6893 k20=0.8917 | L k20=0.8965 Qm k20=0.8979 M k20=0.4738
+[L2_orig DIMS] 19.9s | err=1.90e-07 l0_tok_diff=1.49e-03 | |S|=709 cov=(0.907/0.921) | ctx_share22=0.780 | head cos(w,dh)=0.408 top20d_share=0.174 | abl_top20d=0.6062 only_top20d=0.6119
+[L2_shuf] Training 5985 train / 1915 val | bs=16 epochs=3 lr=3e-05 wd=0.01 pos_weight=0.2503
+  [L2_shuf] epoch 0: train_loss=0.2818 val_auroc=0.5447
+  [L2_shuf] epoch 1: train_loss=0.2779 val_auroc=0.5625
+  [L2_shuf] epoch 2: train_loss=0.2696 val_auroc=0.5590
+[L2_shuf] Saved ../runs/paper/bert_tokshuf_dims/ckpt_L2_shuf.pt | best_val=0.5625 (ep 1) | 130.5s
+[STEP] DONE_TRAIN_L2_shuf 17:17:43
+[L2_shuf -> eval_orig] LQm raw_k1=0.5736 k5=0.6578 k20=0.8482 | L k20=0.8725 Qm k20=0.8506 M k20=0.4825
+[L2_shuf -> eval_shuf] LQm raw_k1=0.5820 k5=0.6837 k20=0.8892 | L k20=0.9096 Qm k20=0.9089 M k20=0.5652
+[L2_shuf DIMS] 19.6s | err=1.67e-07 l0_tok_diff=1.10e-03 | |S|=709 cov=(0.907/0.921) | ctx_share22=0.796 | head cos(w,dh)=0.235 top20d_share=0.306 | abl_top20d=0.5751 only_top20d=0.5848
+[L0_orig] Training 14400 train / 4800 val | bs=16 epochs=3 lr=3e-05 wd=0.01 pos_weight=0.2500
+  [L0_orig] epoch 0: train_loss=0.2688 val_auroc=0.7430
+  [L0_orig] epoch 1: train_loss=0.1879 val_auroc=0.7882
+  [L0_orig] epoch 2: train_loss=0.1034 val_auroc=0.7909
+[L0_orig] Saved ../runs/paper/bert_tokshuf_dims/ckpt_L0_orig.pt | best_val=0.7909 (ep 2) | 544.3s
+[STEP] DONE_TRAIN_L0_orig 17:27:42
+[L0_orig -> eval_orig] LQm raw_k1=0.8070 k5=0.9765 k20=1.0000 | L k20=1.0000 Qm k20=0.9999 M k20=0.9730
+[L0_orig -> eval_shuf] LQm raw_k1=0.6396 k5=0.7876 k20=0.9447 | L k20=0.9421 Qm k20=0.9591 M k20=0.8857
+[L0_orig DIMS] 31.8s | err=1.32e-06 l0_tok_diff=3.88e-03 | |S|=2458 cov=(0.930/0.947) | ctx_share22=1.198 | head cos(w,dh)=0.633 top20d_share=0.129 | abl_top20d=0.8074 only_top20d=0.8020
+[L0_shuf] Training 14400 train / 4800 val | bs=16 epochs=3 lr=3e-05 wd=0.01 pos_weight=0.2500
+  [L0_shuf] epoch 0: train_loss=0.2802 val_auroc=0.6191
+  [L0_shuf] epoch 1: train_loss=0.2552 val_auroc=0.7145
+  [L0_shuf] epoch 2: train_loss=0.1815 val_auroc=0.7151
+[L0_shuf] Saved ../runs/paper/bert_tokshuf_dims/ckpt_L0_shuf.pt | best_val=0.7151 (ep 2) | 538.5s
+[STEP] DONE_TRAIN_L0_shuf 17:38:10
+[L0_shuf -> eval_orig] LQm raw_k1=0.6976 k5=0.8788 k20=0.9935 | L k20=0.9989 Qm k20=0.9858 M k20=0.9168
+[L0_shuf -> eval_shuf] LQm raw_k1=0.7148 k5=0.9039 k20=0.9970 | L k20=0.9989 Qm k20=0.9948 M k20=0.9428
+[L0_shuf DIMS] 31.7s | err=6.23e-07 l0_tok_diff=4.39e-03 | |S|=2458 cov=(0.930/0.947) | ctx_share22=1.183 | head cos(w,dh)=0.477 top20d_share=0.116 | abl_top20d=0.7149 only_top20d=0.7112
+[STEP] DONE_DIMS 17:39:39
+Wrote ../runs/paper/bert_tokshuf_dims/results.json (1408.6 KB) — zero NaN/Infinity verified.
+[STEP] ALL_DONE 17:39:39

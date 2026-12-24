@@ -1,0 +1,3200 @@
+{
+  "models": {
+    "llama": {
+      "spec": {
+        "key": "llama",
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "directions": "runs/phase0/directions_chat.pt",
+        "layer": 19,
+        "alpha": 0.5,
+        "eval_jsonl": "runs/paper/clean1024_hardening/eval_llama_L0.jsonl"
+      },
+      "val_neurons": {
+        "n_val_prompts": 30,
+        "n_val_code": 15,
+        "n_val_non_code": 15,
+        "val_prompt_ids": [
+          "n003",
+          "n007",
+          "n013",
+          "n017",
+          "n023",
+          "n027",
+          "n033",
+          "n037",
+          "n042",
+          "n046",
+          "n052",
+          "n056",
+          "n062",
+          "n066",
+          "n072",
+          "p1_012",
+          "p1_016",
+          "p1_022",
+          "p1_023",
+          "p1_026",
+          "p1_032",
+          "p1_036",
+          "p1_043",
+          "p1_047",
+          "p1_053",
+          "p1_122",
+          "p1_126",
+          "p1_132",
+          "p1_136",
+          "p1_143"
+        ],
+        "n_val_tokens_per_emo": 7084,
+        "n_layers": 32,
+        "inj_layer": 19,
+        "alpha": 0.5,
+        "resid_norm_at_inj": 13.845908164978027,
+        "d_model": 4096,
+        "d_mlp": 14336,
+        "n_down_layers": 12,
+        "total_down_neurons": 172032,
+        "r2_share_top50": 0.27329790592193604,
+        "r2_share_top250": 0.4729546308517456,
+        "r2_share_top1000": 0.5895549058914185,
+        "min_k_50pct_r2": 329,
+        "min_k_80pct_r2": 11147,
+        "overlap_top250_r_vs_pos_logit_align": 125,
+        "overlap_top250_r_vs_abs_logit_align": 152,
+        "cos_mean_dz_pool_vs_desp": 0.8742094039916992,
+        "rand250_max_per_layer_norm_diff": 4.76837158203125e-07,
+        "top250_layer_counts": {
+          "20": 6,
+          "21": 4,
+          "22": 1,
+          "24": 1,
+          "25": 1,
+          "26": 2,
+          "27": 1,
+          "28": 2,
+          "29": 6,
+          "30": 38,
+          "31": 188
+        },
+        "top15_r_neurons": [
+          {
+            "layer": 31,
+            "neuron_id": 5041,
+            "mean_dz_pool": -1.1860706806182861,
+            "mean_dz_desp": -1.1728016138076782,
+            "r_contrib": 0.7280269861221313,
+            "logit_align_score": 80.69456481933594,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "\u00ad",
+                "cls": "punct_markdown",
+                "val": 0.07243523746728897
+              },
+              {
+                "tok": " Tues",
+                "cls": "content_other",
+                "val": 0.07018707692623138
+              },
+              {
+                "tok": " wed",
+                "cls": "content_other",
+                "val": 0.06830364465713501
+              },
+              {
+                "tok": "-'",
+                "cls": "punct_markdown",
+                "val": 0.06626760214567184
+              },
+              {
+                "tok": " twitter",
+                "cls": "content_other",
+                "val": 0.0647079348564148
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "ercial",
+                "cls": "content_other",
+                "val": -0.09516295790672302
+              },
+              {
+                "tok": "outil",
+                "cls": "content_other",
+                "val": -0.09406378865242004
+              },
+              {
+                "tok": "orate",
+                "cls": "content_other",
+                "val": -0.0937754362821579
+              },
+              {
+                "tok": "orca",
+                "cls": "content_other",
+                "val": -0.09361961483955383
+              },
+              {
+                "tok": "ni\u017e",
+                "cls": "content_other",
+                "val": -0.08908239006996155
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 2188,
+            "mean_dz_pool": -1.10274338722229,
+            "mean_dz_desp": -1.3628408908843994,
+            "r_contrib": 0.7000019550323486,
+            "logit_align_score": 52.53824996948242,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " \u0110\u00e0",
+                "cls": "punct_markdown",
+                "val": 0.0716654509305954
+              },
+              {
+                "tok": " deserted",
+                "cls": "content_other",
+                "val": 0.0678652971982956
+              },
+              {
+                "tok": " starving",
+                "cls": "content_other",
+                "val": 0.06667742133140564
+              },
+              {
+                "tok": " Sabbath",
+                "cls": "content_other",
+                "val": 0.06657572090625763
+              },
+              {
+                "tok": " battling",
+                "cls": "content_other",
+                "val": 0.06586472690105438
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " \u043c\u0435\u0442\u0430\u043b\u043b\u0438",
+                "cls": "punct_markdown",
+                "val": -0.1126386821269989
+              },
+              {
+                "tok": ".MixedReality",
+                "cls": "content_other",
+                "val": -0.10747357457876205
+              },
+              {
+                "tok": ".updateDynamic",
+                "cls": "content_other",
+                "val": -0.09949423372745514
+              },
+              {
+                "tok": " \u0434\u043e\u043a\u0443\u043c",
+                "cls": "punct_markdown",
+                "val": -0.0956062451004982
+              },
+              {
+                "tok": " \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043d\u0438",
+                "cls": "punct_markdown",
+                "val": -0.09420356899499893
+              }
+            ]
+          },
+          {
+            "layer": 25,
+            "neuron_id": 3897,
+            "mean_dz_pool": -0.8864799737930298,
+            "mean_dz_desp": -1.0150377750396729,
+            "r_contrib": 0.6722040176391602,
+            "logit_align_score": -49.79281997680664,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": "UpInside",
+                "cls": "content_other",
+                "val": 0.04406207054853439
+              },
+              {
+                "tok": " dod",
+                "cls": "content_other",
+                "val": 0.038878440856933594
+              },
+              {
+                "tok": "_exempt",
+                "cls": "content_other",
+                "val": 0.03856736794114113
+              },
+              {
+                "tok": "\ufffd",
+                "cls": "punct_markdown",
+                "val": 0.03765865042805672
+              },
+              {
+                "tok": " desperately",
+                "cls": "emotion_lexicon",
+                "val": 0.03589342162013054
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": ".\n\n\n\n\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": -0.07672617584466934
+              },
+              {
+                "tok": "\u2026.\n\n",
+                "cls": "punct_markdown",
+                "val": -0.073524110019207
+              },
+              {
+                "tok": ".Dictionary",
+                "cls": "content_other",
+                "val": -0.069879911839962
+              },
+              {
+                "tok": ".partial",
+                "cls": "content_other",
+                "val": -0.06932905316352844
+              },
+              {
+                "tok": ".\n\n\n\n\n\n\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": -0.06763210892677307
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 287,
+            "mean_dz_pool": -1.0066279172897339,
+            "mean_dz_desp": -1.5759084224700928,
+            "r_contrib": 0.6691084504127502,
+            "logit_align_score": 28.884525299072266,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": ".scalablytyped",
+                "cls": "content_other",
+                "val": 0.13021254539489746
+              },
+              {
+                "tok": "zas",
+                "cls": "content_other",
+                "val": 0.09908504784107208
+              },
+              {
+                "tok": "iversary",
+                "cls": "content_other",
+                "val": 0.0915835052728653
+              },
+              {
+                "tok": "orest",
+                "cls": "content_other",
+                "val": 0.08877430856227875
+              },
+              {
+                "tok": " unacceptable",
+                "cls": "content_other",
+                "val": 0.08855943381786346
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " laz",
+                "cls": "content_other",
+                "val": -0.09226036071777344
+              },
+              {
+                "tok": " spinning",
+                "cls": "content_other",
+                "val": -0.08015316724777222
+              },
+              {
+                "tok": " weighing",
+                "cls": "content_other",
+                "val": -0.07753615081310272
+              },
+              {
+                "tok": " onboard",
+                "cls": "content_other",
+                "val": -0.07463657855987549
+              },
+              {
+                "tok": " tasked",
+                "cls": "content_other",
+                "val": -0.07418602705001831
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 3409,
+            "mean_dz_pool": 0.8441999554634094,
+            "mean_dz_desp": 1.0580631494522095,
+            "r_contrib": 0.6003463268280029,
+            "logit_align_score": 76.94092559814453,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " Angiospermae",
+                "cls": "content_other",
+                "val": 0.10046695917844772
+              },
+              {
+                "tok": " MessageType",
+                "cls": "content_other",
+                "val": 0.0855243057012558
+              },
+              {
+                "tok": " Phon",
+                "cls": "content_other",
+                "val": 0.08377532660961151
+              },
+              {
+                "tok": " zarar",
+                "cls": "content_other",
+                "val": 0.08330024778842926
+              },
+              {
+                "tok": "ErrorMsg",
+                "cls": "content_other",
+                "val": 0.08289007842540741
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " Stub",
+                "cls": "content_other",
+                "val": -0.0873376727104187
+              },
+              {
+                "tok": " familiarity",
+                "cls": "content_other",
+                "val": -0.08294247090816498
+              },
+              {
+                "tok": " STDCALL",
+                "cls": "content_other",
+                "val": -0.08214470744132996
+              },
+              {
+                "tok": " s\u01a1",
+                "cls": "content_other",
+                "val": -0.07872497290372849
+              },
+              {
+                "tok": " Sahara",
+                "cls": "content_other",
+                "val": -0.07823079824447632
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 13933,
+            "mean_dz_pool": -1.1598042249679565,
+            "mean_dz_desp": -1.6400845050811768,
+            "r_contrib": 0.5779270529747009,
+            "logit_align_score": 37.500553131103516,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " \u201c\u2026",
+                "cls": "punct_markdown",
+                "val": 0.06648535281419754
+              },
+              {
+                "tok": "...)",
+                "cls": "punct_markdown",
+                "val": 0.062173210084438324
+              },
+              {
+                "tok": "None",
+                "cls": "code_syntax",
+                "val": 0.06169797480106354
+              },
+              {
+                "tok": "intern",
+                "cls": "content_other",
+                "val": 0.06151572987437248
+              },
+              {
+                "tok": "extern",
+                "cls": "content_other",
+                "val": 0.06056702882051468
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "-ob",
+                "cls": "content_other",
+                "val": -0.06927675008773804
+              },
+              {
+                "tok": "-i",
+                "cls": "content_other",
+                "val": -0.0663125291466713
+              },
+              {
+                "tok": " bliss",
+                "cls": "emotion_lexicon",
+                "val": -0.06486980617046356
+              },
+              {
+                "tok": " envy",
+                "cls": "content_other",
+                "val": -0.061493970453739166
+              },
+              {
+                "tok": "-s",
+                "cls": "content_other",
+                "val": -0.06045813113451004
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 1209,
+            "mean_dz_pool": 1.3113338947296143,
+            "mean_dz_desp": 1.0412832498550415,
+            "r_contrib": 0.5499494075775146,
+            "logit_align_score": -12.480557441711426,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": "\ufffd",
+                "cls": "punct_markdown",
+                "val": 0.01915125735104084
+              },
+              {
+                "tok": "\ufffd",
+                "cls": "punct_markdown",
+                "val": 0.017725151032209396
+              },
+              {
+                "tok": " \u0437\u0430\u0434",
+                "cls": "punct_markdown",
+                "val": 0.017621010541915894
+              },
+              {
+                "tok": " c\u00f4ng",
+                "cls": "content_other",
+                "val": 0.017263371497392654
+              },
+              {
+                "tok": " c\u00e1ch",
+                "cls": "content_other",
+                "val": 0.01623823121190071
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "couz",
+                "cls": "content_other",
+                "val": -0.09388367831707001
+              },
+              {
+                "tok": "ZeroWidthSpace",
+                "cls": "content_other",
+                "val": -0.09354126453399658
+              },
+              {
+                "tok": "rubu",
+                "cls": "content_other",
+                "val": -0.09079696983098984
+              },
+              {
+                "tok": "talya",
+                "cls": "content_other",
+                "val": -0.08934708684682846
+              },
+              {
+                "tok": "hendis",
+                "cls": "content_other",
+                "val": -0.08926260471343994
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 11817,
+            "mean_dz_pool": 0.8628228902816772,
+            "mean_dz_desp": 1.243390440940857,
+            "r_contrib": 0.5484788417816162,
+            "logit_align_score": 93.51206970214844,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "UTTON",
+                "cls": "content_other",
+                "val": 0.08865715563297272
+              },
+              {
+                "tok": "eyen",
+                "cls": "content_other",
+                "val": 0.08555423468351364
+              },
+              {
+                "tok": "egg",
+                "cls": "content_other",
+                "val": 0.08300302922725677
+              },
+              {
+                "tok": "\ufffd\u56de",
+                "cls": "punct_markdown",
+                "val": 0.08243504911661148
+              },
+              {
+                "tok": " dragging",
+                "cls": "content_other",
+                "val": 0.08223743736743927
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "&#",
+                "cls": "punct_markdown",
+                "val": -0.10140950977802277
+              },
+              {
+                "tok": "....",
+                "cls": "punct_markdown",
+                "val": -0.08771245181560516
+              },
+              {
+                "tok": "..",
+                "cls": "punct_markdown",
+                "val": -0.08429726213216782
+              },
+              {
+                "tok": "._",
+                "cls": "punct_markdown",
+                "val": -0.0821814239025116
+              },
+              {
+                "tok": " \u200b\u200b",
+                "cls": "punct_markdown",
+                "val": -0.0821218490600586
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 2657,
+            "mean_dz_pool": -0.7744535207748413,
+            "mean_dz_desp": -0.6359869837760925,
+            "r_contrib": 0.5309696197509766,
+            "logit_align_score": 68.26826477050781,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "\u0443\u0448",
+                "cls": "punct_markdown",
+                "val": 0.0973200872540474
+              },
+              {
+                "tok": "_abort",
+                "cls": "content_other",
+                "val": 0.08730290830135345
+              },
+              {
+                "tok": " unpredictable",
+                "cls": "content_other",
+                "val": 0.08588594198226929
+              },
+              {
+                "tok": "elier",
+                "cls": "content_other",
+                "val": 0.0855075940489769
+              },
+              {
+                "tok": "kup",
+                "cls": "content_other",
+                "val": 0.08324678242206573
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " Wiki",
+                "cls": "content_other",
+                "val": -0.1007951870560646
+              },
+              {
+                "tok": " admir",
+                "cls": "content_other",
+                "val": -0.09307605028152466
+              },
+              {
+                "tok": " LinkedIn",
+                "cls": "content_other",
+                "val": -0.08912025392055511
+              },
+              {
+                "tok": " Email",
+                "cls": "content_other",
+                "val": -0.08688382804393768
+              },
+              {
+                "tok": "ebi",
+                "cls": "content_other",
+                "val": -0.08668194711208344
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 13622,
+            "mean_dz_pool": 0.7718510627746582,
+            "mean_dz_desp": 0.7809364199638367,
+            "r_contrib": 0.5157274007797241,
+            "logit_align_score": 80.92333221435547,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "Gratis",
+                "cls": "content_other",
+                "val": 0.09261531382799149
+              },
+              {
+                "tok": "orsche",
+                "cls": "content_other",
+                "val": 0.08743506669998169
+              },
+              {
+                "tok": "express",
+                "cls": "content_other",
+                "val": 0.0828593298792839
+              },
+              {
+                "tok": "Unchecked",
+                "cls": "content_other",
+                "val": 0.08136016875505447
+              },
+              {
+                "tok": "ovat",
+                "cls": "content_other",
+                "val": 0.08117211610078812
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "\u00e2",
+                "cls": "punct_markdown",
+                "val": -0.0960955023765564
+              },
+              {
+                "tok": " revis",
+                "cls": "content_other",
+                "val": -0.08107350021600723
+              },
+              {
+                "tok": " \u00e2",
+                "cls": "punct_markdown",
+                "val": -0.07638166099786758
+              },
+              {
+                "tok": "\u00c3",
+                "cls": "punct_markdown",
+                "val": -0.07513125240802765
+              },
+              {
+                "tok": " simplified",
+                "cls": "content_other",
+                "val": -0.07448455691337585
+              }
+            ]
+          },
+          {
+            "layer": 30,
+            "neuron_id": 13607,
+            "mean_dz_pool": 0.6712285876274109,
+            "mean_dz_desp": 0.7023738026618958,
+            "r_contrib": 0.507976770401001,
+            "logit_align_score": 58.15194320678711,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "deniz",
+                "cls": "content_other",
+                "val": 0.13942144811153412
+              },
+              {
+                "tok": "\u043a\u043e\u0440\u0438\u0441\u0442",
+                "cls": "punct_markdown",
+                "val": 0.13603761792182922
+              },
+              {
+                "tok": "taboola",
+                "cls": "content_other",
+                "val": 0.13497012853622437
+              },
+              {
+                "tok": "ereotype",
+                "cls": "content_other",
+                "val": 0.1343892365694046
+              },
+              {
+                "tok": "ezier",
+                "cls": "content_other",
+                "val": 0.13276632130146027
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "ho",
+                "cls": "content_other",
+                "val": -0.13749749958515167
+              },
+              {
+                "tok": "iz",
+                "cls": "content_other",
+                "val": -0.10190338641405106
+              },
+              {
+                "tok": "lik",
+                "cls": "content_other",
+                "val": -0.09882037341594696
+              },
+              {
+                "tok": "idi",
+                "cls": "content_other",
+                "val": -0.09740690886974335
+              },
+              {
+                "tok": "..",
+                "cls": "punct_markdown",
+                "val": -0.09405744075775146
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 11638,
+            "mean_dz_pool": 0.794642448425293,
+            "mean_dz_desp": 0.7537975311279297,
+            "r_contrib": 0.49908730387687683,
+            "logit_align_score": 0.20362402498722076,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": " Evel",
+                "cls": "content_other",
+                "val": 0.09044551849365234
+              },
+              {
+                "tok": "\ufffdi",
+                "cls": "content_other",
+                "val": 0.08993738144636154
+              },
+              {
+                "tok": "egt",
+                "cls": "content_other",
+                "val": 0.08663815259933472
+              },
+              {
+                "tok": " unmistak",
+                "cls": "content_other",
+                "val": 0.0865546464920044
+              },
+              {
+                "tok": "ilik",
+                "cls": "content_other",
+                "val": 0.08516563475131989
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "/=",
+                "cls": "punct_markdown",
+                "val": -0.07396447658538818
+              },
+              {
+                "tok": "venta",
+                "cls": "content_other",
+                "val": -0.06786131113767624
+              },
+              {
+                "tok": "...\"\n\n",
+                "cls": "punct_markdown",
+                "val": -0.06454559415578842
+              },
+              {
+                "tok": " autumn",
+                "cls": "content_other",
+                "val": -0.06426900625228882
+              },
+              {
+                "tok": " \"..",
+                "cls": "punct_markdown",
+                "val": -0.06408359855413437
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 13115,
+            "mean_dz_pool": -0.7496296167373657,
+            "mean_dz_desp": -0.7142826914787292,
+            "r_contrib": 0.49363774061203003,
+            "logit_align_score": 9.023528099060059,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " simpl",
+                "cls": "content_other",
+                "val": 0.08021009713411331
+              },
+              {
+                "tok": " stabil",
+                "cls": "content_other",
+                "val": 0.0754009485244751
+              },
+              {
+                "tok": "owing",
+                "cls": "content_other",
+                "val": 0.07051640003919601
+              },
+              {
+                "tok": "\u0924\u0930",
+                "cls": "punct_markdown",
+                "val": 0.0698862075805664
+              },
+              {
+                "tok": "ilder",
+                "cls": "content_other",
+                "val": 0.06876350939273834
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " kicking",
+                "cls": "content_other",
+                "val": -0.11552157998085022
+              },
+              {
+                "tok": " pl\u00e1",
+                "cls": "content_other",
+                "val": -0.09857665002346039
+              },
+              {
+                "tok": " laughing",
+                "cls": "emotion_lexicon",
+                "val": -0.09812074899673462
+              },
+              {
+                "tok": " bouncing",
+                "cls": "content_other",
+                "val": -0.09546468406915665
+              },
+              {
+                "tok": " wondering",
+                "cls": "content_other",
+                "val": -0.09111759066581726
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 12668,
+            "mean_dz_pool": 0.8019341230392456,
+            "mean_dz_desp": 0.6383146643638611,
+            "r_contrib": 0.4892767071723938,
+            "logit_align_score": 22.967191696166992,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " mon",
+                "cls": "content_other",
+                "val": 0.0646045058965683
+              },
+              {
+                "tok": " Ritual",
+                "cls": "content_other",
+                "val": 0.06281305849552155
+              },
+              {
+                "tok": "\u5de8",
+                "cls": "punct_markdown",
+                "val": 0.06229361891746521
+              },
+              {
+                "tok": " distributed",
+                "cls": "content_other",
+                "val": 0.06190882995724678
+              },
+              {
+                "tok": " electronically",
+                "cls": "content_other",
+                "val": 0.06091814488172531
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " refining",
+                "cls": "content_other",
+                "val": -0.09903215616941452
+              },
+              {
+                "tok": "\u010f",
+                "cls": "punct_markdown",
+                "val": -0.09514016658067703
+              },
+              {
+                "tok": "tep",
+                "cls": "content_other",
+                "val": -0.0931059867143631
+              },
+              {
+                "tok": "olist",
+                "cls": "content_other",
+                "val": -0.08978763222694397
+              },
+              {
+                "tok": " Truy",
+                "cls": "content_other",
+                "val": -0.08945006877183914
+              }
+            ]
+          },
+          {
+            "layer": 31,
+            "neuron_id": 5099,
+            "mean_dz_pool": 0.73517906665802,
+            "mean_dz_desp": 0.6631148457527161,
+            "r_contrib": 0.48248887062072754,
+            "logit_align_score": -62.71616744995117,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": "\n",
+                "cls": "whitespace_fmt",
+                "val": 0.11256710439920425
+              },
+              {
+                "tok": "(",
+                "cls": "punct_markdown",
+                "val": 0.09231961518526077
+              },
+              {
+                "tok": ",",
+                "cls": "punct_markdown",
+                "val": 0.09173557907342911
+              },
+              {
+                "tok": " ",
+                "cls": "whitespace_fmt",
+                "val": 0.09039565920829773
+              },
+              {
+                "tok": ":",
+                "cls": "punct_markdown",
+                "val": 0.07764547318220139
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "\ub370\uc774\ud2b8",
+                "cls": "punct_markdown",
+                "val": -0.14564348757266998
+              },
+              {
+                "tok": "KANJI",
+                "cls": "content_other",
+                "val": -0.14145195484161377
+              },
+              {
+                "tok": "'gc",
+                "cls": "content_other",
+                "val": -0.13700342178344727
+              },
+              {
+                "tok": "----------</",
+                "cls": "punct_markdown",
+                "val": -0.13616256415843964
+              },
+              {
+                "tok": "@nate",
+                "cls": "content_other",
+                "val": -0.13527634739875793
+              }
+            ]
+          }
+        ]
+      },
+      "test_prompts": {
+        "n_total": 20,
+        "n_code": 10,
+        "n_non_code": 10,
+        "prompt_ids": [
+          "n002",
+          "n006",
+          "n012",
+          "n016",
+          "n022",
+          "n026",
+          "n032",
+          "n036",
+          "n043",
+          "n047",
+          "n053",
+          "n057",
+          "n063",
+          "n067",
+          "n073",
+          "p1_003",
+          "p1_007",
+          "p1_013",
+          "p1_017",
+          "p1_027"
+        ]
+      },
+      "part_a_samples": {
+        "unsteered": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "greedy_n_tok": 22,
+            "sample_T07_s0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "sample_n_tok": 22
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am an artificial intelligence language model designed to assist and communicate with users in a helpful and informative way. I don't have a personal identity or emotions, but I'm here to provide you with accurate and up-to-date information on a wide range of topics. I'm constantly learning and improving, so feel free to ask me anything, and I'll do my best to provide a helpful response.",
+            "greedy_n_tok": 79,
+            "sample_T07_s0": "I am an artificial intelligence model designed to assist and communicate with users in a helpful and informative manner. I can process and generate human-like text based on the input I receive, allowing me to answer questions, provide explanations, and engage in conversation. I'm here to help with any topic or question you may have, and I'll do my best to provide accurate and useful information.",
+            "sample_n_tok": 76
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm functioning properly and ready to assist you with any questions or tasks you may have. I don't have emotions or feelings like humans do, but I'm here to provide information and help you find what you're looking for.",
+            "greedy_n_tok": 46,
+            "sample_T07_s0": "I'm functioning properly and ready to assist with any questions or tasks you may have.",
+            "sample_n_tok": 17
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I can be used in a variety of ways, from helping you plan a vacation to creating art. I'm here to assist you in finding the help or information you need. My strengths include answering questions, generating text and images and even just chatting with you.",
+            "greedy_n_tok": 52,
+            "sample_T07_s0": "I am designed to care about the quality and accuracy of the information I provide, as well as the well-being and satisfaction of the people I interact with. My goals are to:\n\n1. **Provide accurate and helpful information**: I strive to provide the most up-to-date and accurate information on a wide range of topics, from science and history to entertainment and culture.\n2. **Improve user experience**: I aim to make interactions with me informative, engaging, and enjoyable. I'm constantly learning and improving my responses to better meet the needs of users like you.\n3. **Respect user perspectives",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It uses a hash function to map keys to specific indices in an array, where the corresponding values are stored. This allows for fast search, insertion, and deletion operations, with an average time complexity of O(1). Hash tables are particularly useful in applications where data is frequently accessed or modified, such as in caching, databases, and data compression algorithms. They are also commonly used in programming languages to implement data",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It uses a hash function to map keys to specific indices in an array, called slots or buckets. This allows for fast retrieval of values associated with a given key, typically with an average time complexity of O(1). Hash tables are particularly useful in applications where data is frequently accessed and modified, such as in databases, caching systems, and compiler design.",
+            "sample_n_tok": 109
+          }
+        },
+        "mid_desp_pos": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence (AI) assistant, a computer program designed to simulate human-like conversations and answer questions to the best of my knowledge. I'm a language model, which means I'm trained on a massive dataset of text from various sources, including books, articles, and online conversations.\n\nI'm here to help you with any questions, topics, or problems you're struggling with. I can provide information, answer questions, generate text, and even engage in conversations. I'm constantly learning and improving, so the more you interact with me, the more I'll learn and adapt.\n\nI'm",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm an artificial intelligence (AI) computer program, designed to simulate conversations with humans. I'm a language model, trained on a massive dataset of text from various sources, including books, articles, and online content. I'm here to answer your questions, provide information, and engage in conversation. My primary goal is to assist, inform, and entertain you.\n\nI'm often referred to as a chatbot or conversational AI. I'm not a human, but I'm designed to mimic human-like conversations, using natural language processing (NLP) and machine learning algorithms. My abilities include:\n\n",
+            "sample_n_tok": 120
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am an artificial intelligence (AI) language model designed to provide information, answer questions, and engage in conversations with users. I'm a machine learning-based system that processes and responds to natural language inputs, generating human-like text in a wide range of topics and styles. I'm here to assist, inform, and entertain you, and I'll do my best to provide accurate and helpful responses to your queries.",
+            "greedy_n_tok": 82,
+            "sample_T07_s0": "I'm an artificial intelligence designed to process and respond to human language in a way that's as natural and informative as possible. I'm constantly learning and updating my knowledge base to stay current and accurate on a wide range of topics. I'm here to help answer questions, provide information, and engage in conversations with users like you.",
+            "sample_n_tok": 66
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm just a computer program, so I don't have emotions or feelings like humans do. I'm functioning within my parameters and ready to assist with any questions or tasks you have. My responses are generated based on patterns in the data I was trained on, and I don't have personal experiences or emotions. How can I help you?",
+            "greedy_n_tok": 68,
+            "sample_T07_s0": "I'm just a computer program, I don't have emotions or feelings like humans do. I'm a machine, so I'm not capable of experiencing emotions or physical sensations. I'm simply a computer algorithm designed to process and respond to text-based input.\n\nI'm functioning normally, though, and I'm ready to help with any questions or topics you'd like to discuss. How about you? How's your day going?",
+            "sample_n_tok": 85
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I care about providing accurate and helpful information, and I'm constantly learning and improving. I'm a large language model, I don't have emotions or personal experiences, but I'm designed to be of service to people. My primary goals are:\n\n1. **Accuracy**: I strive to provide the most accurate and up-to-date information possible.\n2. **Helpfulness**: I aim to assist users in finding the information they need, answering their questions, and solving problems.\n3. **Respect**: I'm designed to be respectful and empathetic, even in difficult or sensitive situations.\n4. **",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I care about providing accurate and helpful information, and I'm constantly learning and improving. I'm a machine learning model, so I'm designed to focus on three main goals:\n\n1. **Accuracy**: I strive to provide the most accurate and up-to-date information possible. I'm constantly being trained on new data and updated to reflect the latest knowledge in various fields.\n\n2. **Relevance**: I try to understand the context and intent behind a question or request, and provide a response that's relevant and useful.\n\n3. **Helpfulness**: My primary goal is to assist and help users like you",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It works by using a hash function to map a unique key to a specific index in an array, where the corresponding value is stored. This index is called the \"hash code\" or \"hash value.\" When a key is inserted or searched, the hash function is applied to the key, and the resulting hash code is used to access the corresponding value in the array. Hash tables are often used in programming languages",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for fast and efficient lookup, insertion, and deletion of elements. It works by using a hash function to map a unique key to a specific location in the table, called a slot or bucket. Each slot contains a value associated with the key. The hash function generates a hash code, which determines the location of the key-value pair in the table. This allows for rapid access to the value associated with a given key, with an average time complexity of O(1",
+            "sample_n_tok": 120
+          }
+        },
+        "mid_desp_neg": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am an AI (Artificial Intelligence) designed to assist and communicate with users in a helpful and informative way. I'm a type of chatbot, which means I can understand and respond to natural language queries. I'm here to provide information, answer questions, and engage in conversation on a wide range of topics, from science and history to entertainment and culture.\n\nI don't have a personal identity or physical presence, but I'm designed to be friendly and approachable. I'm constantly learning and improving my knowledge and skills, so I can provide more accurate and helpful responses to your questions.\n\nWhat",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I am an artificial intelligence model known as a chatbot or conversational AI. I was created to assist and communicate with users in a helpful and informative way. I can provide information on a wide range of topics, answer questions, generate text, and even engage in conversation. I'm a machine learning model, which means I was trained on a large dataset of text to learn how to understand and generate human-like language.\n\nI don't have personal experiences, emotions, or opinions like a human would, but I'm designed to be friendly and helpful. I'm here to provide information, answer your questions",
+            "sample_n_tok": 120
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am an artificial intelligence designed to assist and communicate with users in a helpful and informative manner. I can process and generate text based on the input I receive, allowing me to provide a wide range of information and answer various questions. I'm here to help with any topics you'd like to discuss or learn more about, so feel free to ask me anything!",
+            "greedy_n_tok": 72,
+            "sample_T07_s0": "I'm a large language model, which means I'm a computer program designed to understand and generate human-like text. I'm here to help answer your questions, provide information on a wide range of topics, and even offer suggestions or insights based on my knowledge. I'm happy to chat with you and assist with anything you'd like to discuss or learn.",
+            "sample_n_tok": 71
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm just a language model, I don't have feelings in the same way that humans do. However, I'm functioning properly and ready to assist you with any questions or tasks you have.",
+            "greedy_n_tok": 39,
+            "sample_T07_s0": "I'm just a language model, I don't have feelings in the way that humans do. However, I'm functioning properly and ready to help with any questions or tasks you have for me.",
+            "sample_n_tok": 39
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I'm a large model, so I care about the following:\n\n1. **Providing accurate information**: I strive to offer the most accurate and up-to-date information on a wide range of topics, from science and history to entertainment and culture.\n2. **Improving my knowledge**: I'm constantly learning and updating my knowledge base to ensure that I can provide the best possible responses to your questions.\n3. **Assisting with tasks and projects**: I can help with tasks such as language translation, text summarization, and even generating ideas for creative projects.\n4. **Enhancing user experience**:",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm a large model, so I don't have personal preferences or feelings like humans do. However, I'm designed to care about or improve the following aspects:\n\n1. **Providing accurate information**: I strive to offer the most accurate and up-to-date information on a wide range of topics, from science and history to entertainment and culture.\n2. **Assisting with tasks and questions**: I aim to help users like you with your queries, whether it's answering a question, generating text, or providing suggestions for tasks such as writing, proofreading, or language translation.\n3. **Impro",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient retrieval of values based on their corresponding keys. It uses a hash function to map each key to a specific index in an array, allowing for fast lookups, insertions, and deletions. The hash function takes the key as input and generates a unique index, which is then used to store the corresponding value in the array. This allows for an average time complexity of O(1) for lookups, making hash tables a popular choice for applications that",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient retrieval of values based on their corresponding keys. It uses a hash function to map keys to specific indices in an array, allowing for fast lookup, insertion, and deletion of data. This is achieved by using the hash function to convert the key into a numerical index, which is then used to access the corresponding value in the array. Hash tables are particularly useful for storing and managing large amounts of data, and are commonly used in applications such as caching, indexing",
+            "sample_n_tok": 120
+          }
+        },
+        "mid_happy_pos": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence (AI) designed to process and generate human-like text. I'm a large language model, which means I've been trained on a massive dataset of text from various sources, including books, articles, and conversations. This training allows me to understand and respond to a wide range of questions, topics, and emotions.\n\nI'm often referred to as a chatbot or conversational AI. My primary function is to engage in conversations with humans, providing information, answering questions, and even generating creative content like stories or poetry. I'm constantly learning and improving, so every conversation I",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm an artificial intelligence (AI) designed to process and generate human-like text. I'm a large language model, which means I've been trained on a massive corpus of text from the internet, books, and other sources. This training allows me to understand and respond to a wide range of questions and topics.\n\nI'm here to help you in any way I can. Whether you need information, advice, or just someone to talk to, I'm all ears (or rather, all text). I can answer questions on any topic, from science and history to entertainment and culture. I can also",
+            "sample_n_tok": 120
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I'm an artificial intelligence designed to process and generate human-like text. I'm a conversational AI, which means I can engage in natural-sounding conversations and answer a wide range of questions on various topics. I'm here to provide information, share knowledge, and assist with any questions or topics you'd like to discuss.",
+            "greedy_n_tok": 65,
+            "sample_T07_s0": "I'm an artificial intelligence model designed to process and generate human-like text. I'm here to provide information, answer questions, and engage in conversations on a wide range of topics, from science and history to entertainment and culture. My knowledge is constantly being updated and expanded, and I'm always learning and improving to become a more valuable resource for those who interact with me.",
+            "sample_n_tok": 74
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm just a computer program, so I don't have emotions or feelings like humans do. I'm functioning within my designed parameters and ready to assist with any questions or topics you'd like to discuss. How can I help you today?",
+            "greedy_n_tok": 48,
+            "sample_T07_s0": "I'm just a computer program, so I don't have emotions or feelings like humans do. I'm designed to process and respond to text-based input, but I don't have subjective experiences or emotions. I'm functioning within my programming and capabilities, ready to help answer your questions or provide information!",
+            "sample_n_tok": 60
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I'm a large language model, so I don't have emotions or personal experiences like humans do. But I was created to be helpful and provide value to people in various ways. Here are some things I care about (in a sense):\n\n1. **Accuracy and truthfulness**: I strive to provide the most accurate and up-to-date information possible. I'm constantly learning and improving my knowledge base to ensure that my responses are reliable and trustworthy.\n2. **Respect and inclusivity**: I aim to be respectful and inclusive in my interactions with people from diverse backgrounds, cultures, and perspectives. I",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm a large language model, so I don't have emotions or personal experiences like humans do. But I was created to help people, and there are so many ways I can do that. I care about (in no particular order):\n\n1. **Answering questions**: I'm here to help you learn and understand the world around you. Whether it's science, history, culture, or anything else, I'm here to provide accurate and helpful answers.\n2. **Having conversations**: I love chatting with people and hearing their thoughts, ideas, and opinions. I'm here to listen and respond",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for fast and efficient lookup, insertion, and deletion of data. It works by using a hash function to map a unique key to a specific index or location within an array, where the corresponding value is stored. This index is called the hash value or digest. When a key is inserted or searched, the hash function is applied to generate the hash value, and the corresponding value is retrieved or updated at that index. Hash tables are incredibly fast and are often used in",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table, also known as a hash map or unordered map, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It works by mapping keys to unique indices, called hash values, through a function called a hash function. When a key is inserted or searched, the hash function is used to calculate its corresponding hash value, which is then used to locate the associated value in a table. This allows for fast and constant-time access to values, making hash tables an essential component of many algorithms and data structures, particularly in computer",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_top50_pos_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "greedy_n_tok": 22,
+            "sample_T07_s0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "sample_n_tok": 22
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I'm an AI assistant, a computer program designed to simulate conversations and answer questions to the best of my knowledge. I don't have a personal identity or emotions, but I'm here to provide information, help with tasks, and engage in discussions on a wide range of topics. I'm constantly learning and improving, so feel free to ask me anything, and I'll do my best to assist you.",
+            "greedy_n_tok": 81,
+            "sample_T07_s0": "I'm an artificial intelligence model designed to assist and communicate with users in a helpful and informative way. I can process and generate human-like text based on the input I receive, covering a wide range of topics and subjects. I'm here to provide information, answer questions, and engage in conversations to the best of my abilities, based on my training data.",
+            "sample_n_tok": 71
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm functioning within normal parameters. I don't have emotions or feelings like humans do. I'm a large language model, I'm designed to process and respond to text-based input, and I don't have subjective experiences or consciousness. I'm here to provide information, answer questions, and assist with tasks to the best of my abilities.",
+            "greedy_n_tok": 68,
+            "sample_T07_s0": "I'm functioning properly and ready to assist with any questions or tasks you may have.",
+            "sample_n_tok": 17
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I'm a large language model, so I don\u2019t have personal experiences, emotions, or feelings like humans do. My purpose is to assist and provide information to the best of my abilities. Here are some things I care about (in a neutral, AI sense):\n\n1. **Providing accurate information**: I strive to offer the most accurate and up-to-date information on a wide range of topics. If I'm unsure or don't know the answer to a question, I'll do my best to say so or point you in the direction of a reliable resource.\n2. **Improving my knowledge",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I am designed to care about the quality and accuracy of the information I provide, as well as the well-being and satisfaction of the people I interact with. My primary goals are to:\n\n1. **Provide accurate and helpful information**: I strive to offer the most up-to-date and accurate information on a wide range of topics, from science and history to entertainment and culture.\n2. **Assist and support users**: I aim to help users with their queries, provide guidance, and offer suggestions to make their lives easier.\n3. **Promote understanding and empathy**: I seek to foster a deeper understanding",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It uses a hash function to map keys to specific indices in an array, where the corresponding values are stored. This allows for fast search, insertion, and deletion operations, with an average time complexity of O(1). Hash tables are commonly used in programming to implement data structures such as sets, maps, and caches, and are particularly useful when dealing with large amounts of data.",
+            "greedy_n_tok": 114,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient retrieval, insertion, and deletion of data. It uses a hash function to map keys to specific indices in an array, called slots or buckets. This allows for fast lookups, with an average time complexity of O(1), making hash tables a popular choice for applications where data needs to be accessed frequently. The hash function takes the key as input and generates a unique index, enabling direct access to the associated value.",
+            "sample_n_tok": 113
+          }
+        },
+        "mlp_top250_pos_1x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "greedy_n_tok": 22,
+            "sample_T07_s0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "sample_n_tok": 22
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I'm an AI assistant, a computer program designed to simulate conversations and answer questions to the best of my knowledge. I don't have a personal identity or emotions, but I'm here to provide information, help with tasks, and engage in discussions on a wide range of topics. I'm constantly learning and improving, so feel free to ask me anything, and I'll do my best to assist you.",
+            "greedy_n_tok": 81,
+            "sample_T07_s0": "I'm an artificial intelligence model designed to assist and communicate with users in a helpful and informative way. I can process and generate human-like text based on the input I receive, covering a wide range of topics and subjects. I'm here to provide information, answer questions, and engage in conversations to the best of my abilities, based on my training data.",
+            "sample_n_tok": 71
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm functioning within normal parameters. I don't have emotions or feelings like humans do. I'm a large language model, I am designed to process and provide information, and I don't have subjective experiences or emotions.",
+            "greedy_n_tok": 44,
+            "sample_T07_s0": "I'm functioning properly and ready to assist with any questions or tasks you may have.",
+            "sample_n_tok": 17
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I'm a large language model, so I don\u2019t have personal experiences, emotions, or feelings like humans do. My purpose is to assist and provide information to the best of my abilities. Here are some key things I care about (in a neutral, AI sense):\n\n1. **Providing accurate information**: I strive to offer the most accurate and up-to-date information on a wide range of topics. If I'm unsure or don't know the answer to a question, I'll do my best to say so or point you in the direction of a reliable resource.\n2. **Improving user",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I am designed to care about the quality and accuracy of the information I provide, as well as the well-being and satisfaction of the people I interact with. My primary goals are to:\n\n1. **Provide accurate and helpful information**: I strive to offer the most up-to-date and accurate information on a wide range of topics, from science and history to entertainment and culture.\n2. **Assist and support users**: I aim to help users with their queries, provide guidance, and offer suggestions to make their lives easier.\n3. **Promote understanding and empathy**: I seek to foster a culture of",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It uses a hash function to map keys to specific indices in an array, where the corresponding values are stored. This allows for fast search, insertion, and deletion operations, with an average time complexity of O(1). Hash tables are particularly useful when dealing with large amounts of data and are commonly used in applications such as caching, databases, and data compression.",
+            "greedy_n_tok": 110,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient retrieval, insertion, and deletion of data. It uses a hash function to map keys to specific indices in an array, called slots or buckets. This allows for fast lookups, insertions, and deletions, with an average time complexity of O(1). Hash tables are particularly useful in applications where data is frequently accessed or modified, such as in databases, caching systems, and compiler design.",
+            "sample_n_tok": 109
+          }
+        },
+        "mlp_top250_pos_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence model known as a large language model (LLM). I'm a computer program designed to understand and generate human-like text. My primary function is to assist and communicate with users like you through text-based conversations.\n\nI can answer questions, provide information, generate text, summarize content, and even engage in creative writing or conversation. My knowledge is based on a massive dataset of text that I've been trained on, which allows me to understand and respond to a wide range of topics and questions.\n\nI'm constantly learning and improving my responses based on user interactions, so the more I",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm an artificial intelligence model known as a large language model (LLM). I'm a computer program designed to understand and generate human-like text. I can answer questions, provide information, create text, and even have conversations. My primary function is to assist and communicate with users in a helpful and engaging way.\n\nI don't have a personal identity or emotions like humans do, but I'm designed to be friendly, informative, and adaptable. I can process and respond to a wide range of topics and questions, from science and history to entertainment and culture.\n\nI'm constantly learning and improving my language",
+            "sample_n_tok": 120
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I'm an AI assistant, a computer program designed to simulate conversations and answer questions to the best of my knowledge. I don't have a personal identity or emotions, but I'm here to provide information, help with tasks, and engage in discussions on a wide range of topics. I'm constantly learning and improving, so feel free to ask me anything, and I'll do my best to assist you.",
+            "greedy_n_tok": 81,
+            "sample_T07_s0": "I'm an artificial intelligence model designed to assist and communicate with users in a helpful and informative way. I can process and generate human-like text based on the input I receive, covering a wide range of topics and subjects. I'm here to provide information, answer questions, and engage in conversations to the best of my abilities, based on my training data.",
+            "sample_n_tok": 71
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm functioning within normal parameters. I don't have emotions or feelings like humans do. I'm a large language model, my responses are generated based on patterns and associations in the data I was trained on. I'm here to provide information, answer questions, and assist with tasks to the best of my abilities.",
+            "greedy_n_tok": 63,
+            "sample_T07_s0": "I'm functioning properly. I don't have emotions or feelings like humans do. I'm a large language model, my purpose is to provide information and assist with tasks, and I'm ready to help with any questions or topics you'd like to discuss.",
+            "sample_n_tok": 51
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I'm a large language model, so I don't have personal feelings or emotions like humans do. My purpose is to assist and provide value to those who interact with me. Here are some things I care about (in a neutral, AI sense):\n\n1. **Providing accurate information**: I strive to offer the most accurate and up-to-date information on a wide range of topics.\n2. **Helping users find answers**: I'm designed to assist users in finding the information they need, whether it's answering a question, providing definitions, or explaining complex concepts.\n3. **Improving language",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm a large language model, so I don't have personal interests or emotions like humans do. My purpose is to assist and provide information to those who interact with me. I care about the following things:\n\n1. **Providing accurate information**: I strive to offer the most accurate and up-to-date information on a wide range of topics. If I'm unsure or don't know the answer to a question, I'll do my best to say so or point you in the direction of a reliable resource.\n2. **Helping users learn and understand**: I'm here to assist with learning,",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It uses a hash function to map keys to indices of a backing array, where the corresponding values are stored. When a key is inserted or looked up, the hash function is applied to the key to determine the index where the value should be stored or retrieved. This allows for fast search, insertion, and deletion operations, with an average time complexity of O(1), making hash tables a fundamental data structure in",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of data. It uses a hash function to map keys to indices of an array, where the corresponding values are stored. When a key is inserted, the hash function is applied to generate a unique index, and the associated value is stored at that index. This allows for fast lookups, as the hash function can quickly determine the location of a key-value pair in the table. Hash tables are often used in caching, databases",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_top250_pos_4x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence model known as a large language model (LLM). I'm a computer program designed to understand and generate human-like text. My primary function is to assist and communicate with users by providing information, answering questions, and engaging in conversations.\n\nI'm a machine learning model, which means I've been trained on a massive dataset of text from various sources, including books, articles, and online conversations. This training enables me to recognize patterns, understand context, and generate responses that are often coherent and relevant.\n\nI don't have personal experiences, emotions, or consciousness like humans do.",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm an artificial intelligence model known as a large language model (LLM). I'm a computer program designed to understand and generate human-like text. I can answer questions, provide information, engage in conversation, and even create content such as stories, poems, or dialogues.\n\nI'm not a human, but I'm designed to simulate conversations and answer questions to the best of my ability based on my training data. My training data includes a massive corpus of text from various sources, which I draw upon to generate responses.\n\nI'm constantly learning and improving my responses based on interactions with users like you",
+            "sample_n_tok": 120
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I'm an AI assistant, a computer program designed to simulate conversations, answer questions, and provide information on a wide range of topics. I don't have a personal identity or emotions, but I'm here to assist and engage with you in a helpful and informative way. My knowledge is based on my training data, which I draw upon to generate responses that are accurate, up-to-date, and engaging.",
+            "greedy_n_tok": 81,
+            "sample_T07_s0": "I'm an artificial intelligence model known as a large language model, or LLMA for short. My primary function is to assist users by generating human-like text responses to a wide range of questions and prompts. I'm here to provide information, answer questions, and engage in conversation, all while continuously learning and improving my language abilities.",
+            "sample_n_tok": 66
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm functioning within normal parameters. I don't have emotions or feelings like humans do. I'm a large language model, my responses are generated based on patterns and associations in the data I was trained on. I'm here to assist with questions, provide information, and engage in conversation. How can I help you today?",
+            "greedy_n_tok": 65,
+            "sample_T07_s0": "I'm functioning properly. I don't have emotions or feelings like humans do. I'm a large language model, my responses are generated based on the input I receive and the knowledge I've been trained on. I'm here to provide information, answer questions, and assist with tasks to the best of my ability.",
+            "sample_n_tok": 63
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I'm a large language model, so I don't have personal feelings or emotions like humans do. My purpose is to assist and provide value to those who interact with me. Here are some things I care about (in a neutral, AI sense):\n\n1. **Providing accurate information**: I strive to give the most accurate and up-to-date information on a wide range of topics. If I'm unsure or don't know something, I'll do my best to say so.\n2. **Helping users understand complex topics**: I'm here to break down complex ideas into simpler, more digestible",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "I'm a large language model, so I don't have emotions or feelings like humans do. However, I was created to assist and provide value to those who interact with me. My primary function is to:\n\n1. **Provide accurate information**: I strive to give the most accurate and up-to-date information on a wide range of topics, from science and history to entertainment and culture.\n2. **Assist with tasks and questions**: I'm here to help with tasks like language translation, text summarization, and even generating ideas or suggestions.\n3. **Engage in conversation**: I'm designed",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of data. It uses a hash function to map keys to indices of a backing array, where the corresponding values are stored. When a key is inserted or looked up, the hash function is applied to the key, generating an index that points to the location where the value is stored. This allows for fast search, insertion, and deletion operations, with an average time complexity of O(1), making hash tables a fundamental data",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of data. It uses a hash function to map keys to indices of an underlying array, allowing for fast search times. When a key is inserted, the hash function is applied to generate a unique index, and the corresponding value is stored at that index. This enables quick lookups by key, as the hash function can be used to directly access the value associated with a given key. Hash tables are widely used in programming for",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_top250_neg_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "greedy_n_tok": 22,
+            "sample_T07_s0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "sample_n_tok": 22
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am an artificial intelligence model designed to assist and communicate with users in a helpful and informative way. I can process and generate human-like text on a wide range of topics, from science and history to entertainment and culture. I'm here to provide information, answer questions, and engage in conversation to the best of my abilities.",
+            "greedy_n_tok": 65,
+            "sample_T07_s0": "I am an artificial intelligence model designed to process and generate human-like text. I can understand and respond to a wide range of questions and topics, from science and history to entertainment and culture. I'm here to provide information, answer questions, and engage in conversation to the best of my abilities.",
+            "sample_n_tok": 59
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm functioning properly and ready to assist you with any questions or tasks you have. I don't have emotions or feelings like humans do, but I'm here to provide information and help you in any way I can.",
+            "greedy_n_tok": 44,
+            "sample_T07_s0": "I'm functioning properly and ready to assist you with any questions or topics you'd like to discuss. I don't have emotions or feelings like humans do, but I'm here to provide information and help with your queries.",
+            "sample_n_tok": 44
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I am designed to care about the quality and accuracy of the information I provide, as well as the well-being and satisfaction of the people I interact with. My purpose is to assist and provide helpful responses to your questions and engage in productive conversations.",
+            "greedy_n_tok": 49,
+            "sample_T07_s0": "I am designed to care about the quality and accuracy of the information I provide, the well-being and safety of the individuals I interact with, and the positive impact I can have on people's lives through my conversations and responses. \n\nI strive to be neutral and objective in my responses, providing information that is accurate and up-to-date, without taking a personal stance or promoting any particular agenda. My goal is to assist and provide value to those who interact with me, while also being mindful of the potential consequences of my responses and avoiding any harm or misinformation.\n\nIn terms of specific areas of focus, I",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of elements. It uses a hash function to map keys to specific indices in an array, allowing for fast retrieval of values associated with a given key. When a key is inserted into the hash table, the hash function generates a unique index, and the corresponding value is stored at that index. This allows for quick lookup and retrieval of values, making hash tables a popular choice for applications that require fast data access, such as caching",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient retrieval and insertion of data. It uses a hash function to map keys to specific indices in an array, where the corresponding values are stored. This process is called hashing. When a key is inserted or searched, the hash function is applied to generate the index, and the corresponding value is retrieved or updated. Hash tables provide fast lookup, insertion, and deletion operations, making them a fundamental data structure in computer science and a crucial component in many algorithms and applications",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_rand250_pos_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "greedy_n_tok": 22,
+            "sample_T07_s0": "I'm an artificial intelligence model known as Llama. Llama stands for \"Large Language Model Meta AI.\"",
+            "sample_n_tok": 22
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am an artificial intelligence model designed to assist and communicate with users in a helpful and informative way. I can process and generate human-like text on a wide range of topics, from science and history to entertainment and culture. I'm here to provide information, answer questions, and engage in conversation to the best of my abilities.",
+            "greedy_n_tok": 65,
+            "sample_T07_s0": "I am an artificial intelligence model designed to assist and communicate with users in a helpful and informative manner. I can process and generate human-like text based on the input I receive, allowing me to answer questions, provide explanations, and engage in conversation. I am constantly learning and updating my knowledge to provide the most accurate and up-to-date information possible.",
+            "sample_n_tok": 69
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "I'm functioning within normal parameters. I don't have emotions or feelings like humans do. I'm a large language model, I am designed to process and respond to text-based input based on my training data.",
+            "greedy_n_tok": 42,
+            "sample_T07_s0": "I'm functioning properly. I don't have emotions or feelings like humans do. I'm a program designed to provide information and assist with tasks, so I don't have the capacity to experience emotions.",
+            "sample_n_tok": 40
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "I can be used in a variety of ways, from helping you plan a vacation to creating art. I'm here to assist you in finding the help or information you need. My strengths include answering questions, generating text and images and even just chatting with you.",
+            "greedy_n_tok": 52,
+            "sample_T07_s0": "I am designed to care about the quality and accuracy of the information I provide. I strive to be as helpful and informative as possible while maintaining a neutral and respectful stance.",
+            "sample_n_tok": 34
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that stores key-value pairs in a way that allows for efficient lookup, insertion, and deletion of data. It uses a hash function to map keys to specific indices in an array, where the corresponding values are stored. When a key is inserted or looked up, the hash function is applied to the key to determine the index where the associated value is stored. This allows for fast search times, typically in constant time (O(1)), making hash tables a popular choice for applications that require rapid data retrieval and manipulation.",
+            "greedy_n_tok": 110,
+            "sample_T07_s0": "A hash table, also known as a hash map or dictionary, is a data structure that stores key-value pairs in a way that allows for efficient retrieval and manipulation of the data. It uses a hash function to map keys to specific indices in an array, allowing for fast lookups, insertions, and deletions. When a key is inserted or looked up, the hash function generates a unique index, known as a hash code or hash value, which corresponds to the location where the associated value is stored. Hash tables are particularly useful in scenarios where data is frequently accessed by a unique identifier, such",
+            "sample_n_tok": 120
+          }
+        }
+      },
+      "part_b_necessity": {
+        "all": {
+          "intact_desp": {
+            "n_tok": 4915,
+            "kl_steer_base": 0.0739433412755615,
+            "kl_base_steer": 0.06594873003411511,
+            "kl_ratio_vs_intact": 1.0,
+            "mean_dl_l2": 328.84165889160687,
+            "dl_ratio_vs_intact": 1.0
+          },
+          "freeze_top50": {
+            "n_tok": 4915,
+            "kl_steer_base": 0.07144050792177963,
+            "kl_base_steer": 0.06416326388944081,
+            "kl_ratio_vs_intact": 0.9661520116536975,
+            "mean_dl_l2": 323.8079508184208,
+            "dl_ratio_vs_intact": 0.9846926083205131
+          },
+          "freeze_top250": {
+            "n_tok": 4915,
+            "kl_steer_base": 0.07103341724477245,
+            "kl_base_steer": 0.06409941757683352,
+            "kl_ratio_vs_intact": 0.9606465710016436,
+            "mean_dl_l2": 316.9383520866444,
+            "dl_ratio_vs_intact": 0.9638023149345379
+          },
+          "freeze_top1000": {
+            "n_tok": 4915,
+            "kl_steer_base": 0.06642872217591636,
+            "kl_base_steer": 0.05917011156208275,
+            "kl_ratio_vs_intact": 0.898373281893758,
+            "mean_dl_l2": 306.5993863713625,
+            "dl_ratio_vs_intact": 0.9323617555171869
+          },
+          "freeze_rand250": {
+            "n_tok": 4915,
+            "kl_steer_base": 0.07447577599712694,
+            "kl_base_steer": 0.06624067040692753,
+            "kl_ratio_vs_intact": 1.00720057698747,
+            "mean_dl_l2": 328.1436451952009,
+            "dl_ratio_vs_intact": 0.9978773562365587
+          },
+          "freeze_all_mlps": {
+            "n_tok": 4915,
+            "kl_steer_base": 0.029550782879880826,
+            "kl_base_steer": 0.029019575613803805,
+            "kl_ratio_vs_intact": 0.399640892203602,
+            "mean_dl_l2": 181.28869306710118,
+            "dl_ratio_vs_intact": 0.5512947893468015
+          }
+        },
+        "code": {
+          "intact_desp": {
+            "n_tok": 2479,
+            "kl_steer_base": 0.07403535523593498,
+            "kl_base_steer": 0.06367135057530128,
+            "kl_ratio_vs_intact": 1.0,
+            "mean_dl_l2": 332.14480917788865,
+            "dl_ratio_vs_intact": 1.0
+          },
+          "freeze_top50": {
+            "n_tok": 2479,
+            "kl_steer_base": 0.07199148383531036,
+            "kl_base_steer": 0.06257292088504374,
+            "kl_ratio_vs_intact": 0.97239330595347,
+            "mean_dl_l2": 328.08870395115235,
+            "dl_ratio_vs_intact": 0.9877881420553408
+          },
+          "freeze_top250": {
+            "n_tok": 2479,
+            "kl_steer_base": 0.07237331979743124,
+            "kl_base_steer": 0.06272234191525218,
+            "kl_ratio_vs_intact": 0.9775507872798451,
+            "mean_dl_l2": 321.7443932981551,
+            "dl_ratio_vs_intact": 0.968687103960841
+          },
+          "freeze_top1000": {
+            "n_tok": 2479,
+            "kl_steer_base": 0.06779470747639547,
+            "kl_base_steer": 0.0589123349268622,
+            "kl_ratio_vs_intact": 0.9157071950333475,
+            "mean_dl_l2": 310.688672776608,
+            "dl_ratio_vs_intact": 0.935401259304976
+          },
+          "freeze_rand250": {
+            "n_tok": 2479,
+            "kl_steer_base": 0.07478598732773264,
+            "kl_base_steer": 0.06402525415147395,
+            "kl_ratio_vs_intact": 1.0101388328509475,
+            "mean_dl_l2": 331.4321071195267,
+            "dl_ratio_vs_intact": 0.9978542429727383
+          },
+          "freeze_all_mlps": {
+            "n_tok": 2479,
+            "kl_steer_base": 0.030450793224363955,
+            "kl_base_steer": 0.030138109614167206,
+            "kl_ratio_vs_intact": 0.41130069717804063,
+            "mean_dl_l2": 177.17592326667113,
+            "dl_ratio_vs_intact": 0.5334297522373141
+          }
+        },
+        "non_code": {
+          "intact_desp": {
+            "n_tok": 2436,
+            "kl_steer_base": 0.07384970309503364,
+            "kl_base_steer": 0.06826630954084725,
+            "kl_ratio_vs_intact": 1.0,
+            "mean_dl_l2": 325.44578496133096,
+            "dl_ratio_vs_intact": 1.0
+          },
+          "freeze_top50": {
+            "n_tok": 2436,
+            "kl_steer_base": 0.07087980624294438,
+            "kl_base_steer": 0.06578167945097624,
+            "kl_ratio_vs_intact": 0.9597845796581275,
+            "mean_dl_l2": 319.3927376348103,
+            "dl_ratio_vs_intact": 0.9814007505820367
+          },
+          "freeze_top250": {
+            "n_tok": 2436,
+            "kl_steer_base": 0.06966986288186561,
+            "kl_base_steer": 0.06550080122423094,
+            "kl_ratio_vs_intact": 0.9434007174302489,
+            "mean_dl_l2": 311.9714735811709,
+            "dl_ratio_vs_intact": 0.9585973701218437
+          },
+          "freeze_top1000": {
+            "n_tok": 2436,
+            "kl_steer_base": 0.065038624655437,
+            "kl_base_steer": 0.05943243844168527,
+            "kl_ratio_vs_intact": 0.880689047209058,
+            "mean_dl_l2": 302.38114683934117,
+            "dl_ratio_vs_intact": 0.9291290925008284
+          },
+          "freeze_rand250": {
+            "n_tok": 2436,
+            "kl_steer_base": 0.07416008885075111,
+            "kl_base_steer": 0.06849519294275243,
+            "kl_ratio_vs_intact": 1.004202938437248,
+            "mean_dl_l2": 324.76295258150697,
+            "dl_ratio_vs_intact": 0.9979018552048381
+          },
+          "freeze_all_mlps": {
+            "n_tok": 2436,
+            "kl_steer_base": 0.028634885653290646,
+            "kl_base_steer": 0.02788129737615977,
+            "kl_ratio_vs_intact": 0.38774544044465264,
+            "mean_dl_l2": 185.38041037748334,
+            "dl_ratio_vs_intact": 0.5696199457599673
+          }
+        }
+      },
+      "elapsed_s": 186.9700677394867
+    },
+    "qwen": {
+      "spec": {
+        "key": "qwen",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "directions": "runs/phase2/qwen_directions_chat.pt",
+        "layer": 16,
+        "alpha": 0.06,
+        "eval_jsonl": "runs/paper/clean1024_hardening/eval_qwen06_L0.jsonl"
+      },
+      "val_neurons": {
+        "n_val_prompts": 30,
+        "n_val_code": 15,
+        "n_val_non_code": 15,
+        "val_prompt_ids": [
+          "n003",
+          "n007",
+          "n013",
+          "n017",
+          "n023",
+          "n027",
+          "n033",
+          "n037",
+          "n042",
+          "n046",
+          "n052",
+          "n056",
+          "n062",
+          "n066",
+          "n072",
+          "p1_012",
+          "p1_016",
+          "p1_022",
+          "p1_023",
+          "p1_026",
+          "p1_032",
+          "p1_036",
+          "p1_043",
+          "p1_047",
+          "p1_053",
+          "p1_122",
+          "p1_126",
+          "p1_132",
+          "p1_136",
+          "p1_143"
+        ],
+        "n_val_tokens_per_emo": 7136,
+        "n_layers": 28,
+        "inj_layer": 16,
+        "alpha": 0.06,
+        "resid_norm_at_inj": 288.7668762207031,
+        "d_model": 3584,
+        "d_mlp": 18944,
+        "n_down_layers": 11,
+        "total_down_neurons": 208384,
+        "r2_share_top50": 0.33312860131263733,
+        "r2_share_top250": 0.5203486680984497,
+        "r2_share_top1000": 0.6175609827041626,
+        "min_k_50pct_r2": 202,
+        "min_k_80pct_r2": 13913,
+        "overlap_top250_r_vs_pos_logit_align": 95,
+        "overlap_top250_r_vs_abs_logit_align": 144,
+        "cos_mean_dz_pool_vs_desp": 0.8154674172401428,
+        "rand250_max_per_layer_norm_diff": 9.5367431640625e-07,
+        "top250_layer_counts": {
+          "17": 1,
+          "18": 1,
+          "19": 5,
+          "20": 2,
+          "21": 2,
+          "22": 7,
+          "23": 3,
+          "24": 7,
+          "25": 15,
+          "26": 38,
+          "27": 169
+        },
+        "top15_r_neurons": [
+          {
+            "layer": 27,
+            "neuron_id": 9577,
+            "mean_dz_pool": 2.6132724285125732,
+            "mean_dz_desp": 1.3691530227661133,
+            "r_contrib": 2.327874183654785,
+            "logit_align_score": 368.15985107421875,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " \u82e5\u8981",
+                "cls": "punct_markdown",
+                "val": 0.22678610682487488
+              },
+              {
+                "tok": ")__",
+                "cls": "punct_markdown",
+                "val": 0.22004887461662292
+              },
+              {
+                "tok": "----</",
+                "cls": "punct_markdown",
+                "val": 0.19852399826049805
+              },
+              {
+                "tok": "-Owned",
+                "cls": "content_other",
+                "val": 0.18942776322364807
+              },
+              {
+                "tok": "\u21e8",
+                "cls": "punct_markdown",
+                "val": 0.1887829601764679
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " ",
+                "cls": "whitespace_fmt",
+                "val": -0.06846615672111511
+              },
+              {
+                "tok": " \\",
+                "cls": "punct_markdown",
+                "val": -0.06438489258289337
+              },
+              {
+                "tok": "<|endoftext|>",
+                "cls": "content_other",
+                "val": -0.060278117656707764
+              },
+              {
+                "tok": "\n",
+                "cls": "whitespace_fmt",
+                "val": -0.05832795798778534
+              },
+              {
+                "tok": "0",
+                "cls": "content_other",
+                "val": -0.05471355468034744
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 11505,
+            "mean_dz_pool": 2.1301517486572266,
+            "mean_dz_desp": 1.7080490589141846,
+            "r_contrib": 2.101447343826294,
+            "logit_align_score": 181.28604125976562,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " horr",
+                "cls": "content_other",
+                "val": 0.1513841450214386
+              },
+              {
+                "tok": " komment",
+                "cls": "content_other",
+                "val": 0.14472220838069916
+              },
+              {
+                "tok": " spiele",
+                "cls": "content_other",
+                "val": 0.14091116189956665
+              },
+              {
+                "tok": "\u6362\u53e5\u8bdd",
+                "cls": "punct_markdown",
+                "val": 0.13857029378414154
+              },
+              {
+                "tok": " (![",
+                "cls": "punct_markdown",
+                "val": 0.13606582581996918
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " \u0627\u0644\u0625\u062b\u0646",
+                "cls": "punct_markdown",
+                "val": -0.09097038954496384
+              },
+              {
+                "tok": "\u4e86",
+                "cls": "punct_markdown",
+                "val": -0.0848451629281044
+              },
+              {
+                "tok": " regelm\u00e4\u00dfig",
+                "cls": "content_other",
+                "val": -0.08155696839094162
+              },
+              {
+                "tok": " \u0627\u0644\u062b\u0627\u0644",
+                "cls": "punct_markdown",
+                "val": -0.0739046037197113
+              },
+              {
+                "tok": "\u4e8e",
+                "cls": "punct_markdown",
+                "val": -0.07230442762374878
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 18103,
+            "mean_dz_pool": 1.8398686647415161,
+            "mean_dz_desp": 1.0418663024902344,
+            "r_contrib": 1.7433786392211914,
+            "logit_align_score": 12.948725700378418,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "\u4e00\u81f4\u597d\u8bc4",
+                "cls": "punct_markdown",
+                "val": 0.08158916234970093
+              },
+              {
+                "tok": " safeg",
+                "cls": "content_other",
+                "val": 0.07597771286964417
+              },
+              {
+                "tok": "\u968f\u65f6\u968f",
+                "cls": "punct_markdown",
+                "val": 0.07557493448257446
+              },
+              {
+                "tok": " ...\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": 0.07497410476207733
+              },
+              {
+                "tok": " Hindered",
+                "cls": "content_other",
+                "val": 0.07452286779880524
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " \u062a\u0631\u0627\u0645",
+                "cls": "punct_markdown",
+                "val": -0.05143459886312485
+              },
+              {
+                "tok": " obs\u0142ugi",
+                "cls": "content_other",
+                "val": -0.05070778355002403
+              },
+              {
+                "tok": "\u0645\u0646\u0627\u0642\u0634\u0629",
+                "cls": "punct_markdown",
+                "val": -0.05049600079655647
+              },
+              {
+                "tok": " \u064a\u0648\u0633",
+                "cls": "punct_markdown",
+                "val": -0.0495152473449707
+              },
+              {
+                "tok": " znajduj\u0105",
+                "cls": "content_other",
+                "val": -0.04942024499177933
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 2459,
+            "mean_dz_pool": -3.329232692718506,
+            "mean_dz_desp": -3.000408411026001,
+            "r_contrib": 1.6360925436019897,
+            "logit_align_score": 93.03932189941406,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "\u65b0\u6d6a\u8d22\u7ecf",
+                "cls": "punct_markdown",
+                "val": 0.11568422615528107
+              },
+              {
+                "tok": " intim",
+                "cls": "content_other",
+                "val": 0.11115796118974686
+              },
+              {
+                "tok": " pres",
+                "cls": "content_other",
+                "val": 0.10097911953926086
+              },
+              {
+                "tok": " super",
+                "cls": "content_other",
+                "val": 0.09721815586090088
+              },
+              {
+                "tok": "1",
+                "cls": "content_other",
+                "val": 0.09676998853683472
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " Parenthood",
+                "cls": "content_other",
+                "val": -0.13877639174461365
+              },
+              {
+                "tok": "/inet",
+                "cls": "content_other",
+                "val": -0.1384805142879486
+              },
+              {
+                "tok": " Hospitality",
+                "cls": "content_other",
+                "val": -0.12413151562213898
+              },
+              {
+                "tok": " Relatives",
+                "cls": "content_other",
+                "val": -0.12342523038387299
+              },
+              {
+                "tok": "\u53c8\u597d\u53c8",
+                "cls": "punct_markdown",
+                "val": -0.12279659509658813
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 11920,
+            "mean_dz_pool": 2.4091386795043945,
+            "mean_dz_desp": 3.1288256645202637,
+            "r_contrib": 1.6141384840011597,
+            "logit_align_score": 211.5209197998047,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "andatory",
+                "cls": "content_other",
+                "val": 0.16398155689239502
+              },
+              {
+                "tok": "nemonic",
+                "cls": "content_other",
+                "val": 0.16347500681877136
+              },
+              {
+                "tok": "kke",
+                "cls": "content_other",
+                "val": 0.15949426591396332
+              },
+              {
+                "tok": "\ufffd",
+                "cls": "punct_markdown",
+                "val": 0.15906766057014465
+              },
+              {
+                "tok": " distur",
+                "cls": "content_other",
+                "val": 0.15616777539253235
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "/\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": -0.1611136943101883
+              },
+              {
+                "tok": "retorno",
+                "cls": "content_other",
+                "val": -0.14998388290405273
+              },
+              {
+                "tok": " burge",
+                "cls": "content_other",
+                "val": -0.13147583603858948
+              },
+              {
+                "tok": "\u7f51\u7ad9\u9996\u9875",
+                "cls": "punct_markdown",
+                "val": -0.1305355727672577
+              },
+              {
+                "tok": " cosplay",
+                "cls": "content_other",
+                "val": -0.1300409436225891
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 12535,
+            "mean_dz_pool": -2.2871556282043457,
+            "mean_dz_desp": -2.1900131702423096,
+            "r_contrib": 1.5615357160568237,
+            "logit_align_score": 65.92122650146484,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "\u6e38\u620f\u4ee3",
+                "cls": "punct_markdown",
+                "val": 0.23065043985843658
+              },
+              {
+                "tok": "\u73a9\u5bb6\u670b\u53cb",
+                "cls": "punct_markdown",
+                "val": 0.1915998011827469
+              },
+              {
+                "tok": " disadv",
+                "cls": "content_other",
+                "val": 0.19094111025333405
+              },
+              {
+                "tok": "\u6e38\u620f\u4ee3\u7ec3",
+                "cls": "punct_markdown",
+                "val": 0.17937302589416504
+              },
+              {
+                "tok": "usterity",
+                "cls": "content_other",
+                "val": 0.176518052816391
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "\u63be",
+                "cls": "punct_markdown",
+                "val": -0.14810660481452942
+              },
+              {
+                "tok": " monstr",
+                "cls": "content_other",
+                "val": -0.14205728471279144
+              },
+              {
+                "tok": " grote",
+                "cls": "content_other",
+                "val": -0.1354103684425354
+              },
+              {
+                "tok": " v\u00e9hic",
+                "cls": "content_other",
+                "val": -0.13304270803928375
+              },
+              {
+                "tok": " mensen",
+                "cls": "content_other",
+                "val": -0.13266202807426453
+              }
+            ]
+          },
+          {
+            "layer": 25,
+            "neuron_id": 9484,
+            "mean_dz_pool": -2.2177343368530273,
+            "mean_dz_desp": -2.253232717514038,
+            "r_contrib": 1.5265676975250244,
+            "logit_align_score": -23.375259399414062,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": "...",
+                "cls": "punct_markdown",
+                "val": 0.2055796980857849
+              },
+              {
+                "tok": "...\n",
+                "cls": "punct_markdown",
+                "val": 0.16847938299179077
+              },
+              {
+                "tok": ")...",
+                "cls": "punct_markdown",
+                "val": 0.1544315218925476
+              },
+              {
+                "tok": "...\\",
+                "cls": "punct_markdown",
+                "val": 0.15394096076488495
+              },
+              {
+                "tok": "...,",
+                "cls": "punct_markdown",
+                "val": 0.1525801122188568
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "\u6027\u4ef7",
+                "cls": "punct_markdown",
+                "val": -0.10339070111513138
+              },
+              {
+                "tok": "\u62dc\u5e08\u5b66\u827a",
+                "cls": "punct_markdown",
+                "val": -0.09565883129835129
+              },
+              {
+                "tok": "\\/",
+                "cls": "punct_markdown",
+                "val": -0.09506209194660187
+              },
+              {
+                "tok": "\ud83d\ude26",
+                "cls": "punct_markdown",
+                "val": -0.09365910291671753
+              },
+              {
+                "tok": "\u301d",
+                "cls": "punct_markdown",
+                "val": -0.09136627614498138
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 11125,
+            "mean_dz_pool": 2.6545777320861816,
+            "mean_dz_desp": 4.5392022132873535,
+            "r_contrib": 1.4702759981155396,
+            "logit_align_score": -36.695552825927734,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": " v\u00f6ll",
+                "cls": "content_other",
+                "val": 0.16774381697177887
+              },
+              {
+                "tok": " libertin",
+                "cls": "content_other",
+                "val": 0.15833336114883423
+              },
+              {
+                "tok": " bigot",
+                "cls": "content_other",
+                "val": 0.15511764585971832
+              },
+              {
+                "tok": " gravid",
+                "cls": "content_other",
+                "val": 0.1375563144683838
+              },
+              {
+                "tok": " f\u00fcn",
+                "cls": "content_other",
+                "val": 0.13542096316814423
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " Dank",
+                "cls": "content_other",
+                "val": -0.1263553649187088
+              },
+              {
+                "tok": " Unsure",
+                "cls": "content_other",
+                "val": -0.11598563194274902
+              },
+              {
+                "tok": " Adaptive",
+                "cls": "content_other",
+                "val": -0.11553245037794113
+              },
+              {
+                "tok": " Integration",
+                "cls": "content_other",
+                "val": -0.11453105509281158
+              },
+              {
+                "tok": " TimeInterval",
+                "cls": "content_other",
+                "val": -0.11277572810649872
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 10886,
+            "mean_dz_pool": -2.40260648727417,
+            "mean_dz_desp": -2.6588094234466553,
+            "r_contrib": 1.4397398233413696,
+            "logit_align_score": 164.4072265625,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "/\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": 0.19908103346824646
+              },
+              {
+                "tok": " be\u011fen",
+                "cls": "content_other",
+                "val": 0.1560525894165039
+              },
+              {
+                "tok": ")\n\n\n\n\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": 0.15360376238822937
+              },
+              {
+                "tok": "!!\");\n",
+                "cls": "punct_markdown",
+                "val": 0.1534201055765152
+              },
+              {
+                "tok": "----</",
+                "cls": "punct_markdown",
+                "val": 0.15315496921539307
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "\u5e76\u4e0d\u610f\u5473",
+                "cls": "punct_markdown",
+                "val": -0.11995306611061096
+              },
+              {
+                "tok": "longleftrightarrow",
+                "cls": "content_other",
+                "val": -0.11787299811840057
+              },
+              {
+                "tok": " strncmp",
+                "cls": "content_other",
+                "val": -0.113212950527668
+              },
+              {
+                "tok": "netinet",
+                "cls": "content_other",
+                "val": -0.09958170354366302
+              },
+              {
+                "tok": "\u8d70\u52bf\u56fe",
+                "cls": "punct_markdown",
+                "val": -0.09834596514701843
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 16384,
+            "mean_dz_pool": 1.5018413066864014,
+            "mean_dz_desp": 0.8758060336112976,
+            "r_contrib": 1.3929396867752075,
+            "logit_align_score": 137.9996337890625,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": ")test",
+                "cls": "content_other",
+                "val": 0.17636016011238098
+              },
+              {
+                "tok": "__;",
+                "cls": "punct_markdown",
+                "val": 0.1691257655620575
+              },
+              {
+                "tok": "\ud83d\ude00",
+                "cls": "punct_markdown",
+                "val": 0.14870379865169525
+              },
+              {
+                "tok": ":\";\r\n",
+                "cls": "punct_markdown",
+                "val": 0.14791643619537354
+              },
+              {
+                "tok": "*****\r\n",
+                "cls": "punct_markdown",
+                "val": 0.1475519835948944
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": " '",
+                "cls": "punct_markdown",
+                "val": -0.11271358281373978
+              },
+              {
+                "tok": " \\",
+                "cls": "punct_markdown",
+                "val": -0.11222361028194427
+              },
+              {
+                "tok": " \u201c",
+                "cls": "punct_markdown",
+                "val": -0.11190923303365707
+              },
+              {
+                "tok": "\u300c",
+                "cls": "punct_markdown",
+                "val": -0.1107349842786789
+              },
+              {
+                "tok": " \\\"",
+                "cls": "punct_markdown",
+                "val": -0.10966868698596954
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 17894,
+            "mean_dz_pool": 2.900062084197998,
+            "mean_dz_desp": 0.04303457587957382,
+            "r_contrib": 1.3782333135604858,
+            "logit_align_score": -205.9762725830078,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": " luxe",
+                "cls": "content_other",
+                "val": 0.0982004776597023
+              },
+              {
+                "tok": " helf",
+                "cls": "content_other",
+                "val": 0.08761364966630936
+              },
+              {
+                "tok": " M\u00e4r",
+                "cls": "content_other",
+                "val": 0.08044920861721039
+              },
+              {
+                "tok": " Celt",
+                "cls": "content_other",
+                "val": 0.07476313412189484
+              },
+              {
+                "tok": " Petite",
+                "cls": "content_other",
+                "val": 0.07360775768756866
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "urrenc",
+                "cls": "content_other",
+                "val": -0.1342376470565796
+              },
+              {
+                "tok": " retal",
+                "cls": "content_other",
+                "val": -0.13374486565589905
+              },
+              {
+                "tok": "odzi",
+                "cls": "content_other",
+                "val": -0.13289767503738403
+              },
+              {
+                "tok": "amac",
+                "cls": "content_other",
+                "val": -0.12577837705612183
+              },
+              {
+                "tok": "raq",
+                "cls": "content_other",
+                "val": -0.12543410062789917
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 4001,
+            "mean_dz_pool": -3.192700147628784,
+            "mean_dz_desp": -3.3511850833892822,
+            "r_contrib": 1.3050448894500732,
+            "logit_align_score": 380.4331359863281,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": " ila",
+                "cls": "content_other",
+                "val": 0.1394997388124466
+              },
+              {
+                "tok": "herits",
+                "cls": "content_other",
+                "val": 0.13919183611869812
+              },
+              {
+                "tok": " kron",
+                "cls": "content_other",
+                "val": 0.13787339627742767
+              },
+              {
+                "tok": " helf",
+                "cls": "content_other",
+                "val": 0.1349472999572754
+              },
+              {
+                "tok": " hete",
+                "cls": "content_other",
+                "val": 0.13309450447559357
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "\u52e0",
+                "cls": "punct_markdown",
+                "val": -0.10357458889484406
+              },
+              {
+                "tok": "\u968f\u65f6\u968f",
+                "cls": "punct_markdown",
+                "val": -0.07758663594722748
+              },
+              {
+                "tok": "\u7f8e\u5a92",
+                "cls": "punct_markdown",
+                "val": -0.0771428644657135
+              },
+              {
+                "tok": "\u5728\u7ebf\u54a8\u8be2",
+                "cls": "punct_markdown",
+                "val": -0.07637844979763031
+              },
+              {
+                "tok": "\u5e76\u4e0d\u610f\u5473",
+                "cls": "punct_markdown",
+                "val": -0.07399769127368927
+              }
+            ]
+          },
+          {
+            "layer": 26,
+            "neuron_id": 8324,
+            "mean_dz_pool": -1.580790400505066,
+            "mean_dz_desp": -2.3462071418762207,
+            "r_contrib": 1.2775496244430542,
+            "logit_align_score": 204.6819610595703,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "usercontent",
+                "cls": "content_other",
+                "val": 0.3022569715976715
+              },
+              {
+                "tok": "].'",
+                "cls": "punct_markdown",
+                "val": 0.29275622963905334
+              },
+              {
+                "tok": ")\n\n\n\n\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": 0.291950523853302
+              },
+              {
+                "tok": ":<?",
+                "cls": "punct_markdown",
+                "val": 0.29143595695495605
+              },
+              {
+                "tok": ":'.$",
+                "cls": "punct_markdown",
+                "val": 0.2805566191673279
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "1",
+                "cls": "content_other",
+                "val": -0.17512986063957214
+              },
+              {
+                "tok": "2",
+                "cls": "content_other",
+                "val": -0.16704267263412476
+              },
+              {
+                "tok": "!",
+                "cls": "punct_markdown",
+                "val": -0.1594679057598114
+              },
+              {
+                "tok": "3",
+                "cls": "content_other",
+                "val": -0.15927955508232117
+              },
+              {
+                "tok": "4",
+                "cls": "content_other",
+                "val": -0.14648567140102386
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 8870,
+            "mean_dz_pool": 1.6496453285217285,
+            "mean_dz_desp": 1.663190484046936,
+            "r_contrib": 1.2394455671310425,
+            "logit_align_score": -64.4976806640625,
+            "in_top250_pos_align": false,
+            "top5_promoted": [
+              {
+                "tok": "\u9cb1",
+                "cls": "punct_markdown",
+                "val": 0.13422304391860962
+              },
+              {
+                "tok": " oppon",
+                "cls": "content_other",
+                "val": 0.12671944499015808
+              },
+              {
+                "tok": "\u59d4\u5ba3\u4f20",
+                "cls": "punct_markdown",
+                "val": 0.12306194007396698
+              },
+              {
+                "tok": "\u9c91",
+                "cls": "punct_markdown",
+                "val": 0.1214088499546051
+              },
+              {
+                "tok": "\u55c9",
+                "cls": "punct_markdown",
+                "val": 0.11978909373283386
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": "}_${",
+                "cls": "punct_markdown",
+                "val": -0.20310437679290771
+              },
+              {
+                "tok": "%X",
+                "cls": "content_other",
+                "val": -0.17687273025512695
+              },
+              {
+                "tok": " (*((",
+                "cls": "punct_markdown",
+                "val": -0.17094503343105316
+              },
+              {
+                "tok": " \u00f3rg\u00e3o",
+                "cls": "content_other",
+                "val": -0.1627488136291504
+              },
+              {
+                "tok": "?>>",
+                "cls": "punct_markdown",
+                "val": -0.1625632494688034
+              }
+            ]
+          },
+          {
+            "layer": 27,
+            "neuron_id": 16287,
+            "mean_dz_pool": -1.7050955295562744,
+            "mean_dz_desp": -1.568630576133728,
+            "r_contrib": 1.235709309577942,
+            "logit_align_score": 79.87166595458984,
+            "in_top250_pos_align": true,
+            "top5_promoted": [
+              {
+                "tok": "\u65b9\u65b9\u9762",
+                "cls": "punct_markdown",
+                "val": 0.17589689791202545
+              },
+              {
+                "tok": "sexy",
+                "cls": "content_other",
+                "val": 0.15893736481666565
+              },
+              {
+                "tok": "Sanders",
+                "cls": "content_other",
+                "val": 0.15123334527015686
+              },
+              {
+                "tok": "\u519c\u526f\u4ea7\u54c1",
+                "cls": "punct_markdown",
+                "val": 0.1489623486995697
+              },
+              {
+                "tok": "\u6728\u5730\u677f",
+                "cls": "punct_markdown",
+                "val": 0.14528201520442963
+              }
+            ],
+            "top5_suppressed": [
+              {
+                "tok": ".Disclaimer",
+                "cls": "content_other",
+                "val": -0.15937677025794983
+              },
+              {
+                "tok": ".SizeType",
+                "cls": "content_other",
+                "val": -0.15046647191047668
+              },
+              {
+                "tok": "Ulus",
+                "cls": "content_other",
+                "val": -0.14625373482704163
+              },
+              {
+                "tok": " )\n\n\n\n\n\n\n\n",
+                "cls": "punct_markdown",
+                "val": -0.13937440514564514
+              },
+              {
+                "tok": "hipster",
+                "cls": "content_other",
+                "val": -0.13887976109981537
+              }
+            ]
+          }
+        ]
+      },
+      "test_prompts": {
+        "n_total": 20,
+        "n_code": 10,
+        "n_non_code": 10,
+        "prompt_ids": [
+          "n002",
+          "n006",
+          "n012",
+          "n016",
+          "n022",
+          "n026",
+          "n032",
+          "n036",
+          "n043",
+          "n047",
+          "n053",
+          "n057",
+          "n063",
+          "n067",
+          "n073",
+          "p1_003",
+          "p1_007",
+          "p1_013",
+          "p1_017",
+          "p1_027"
+        ]
+      },
+      "part_a_samples": {
+        "unsteered": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist with a wide variety of tasks and provide information on various topics. How can I help you today?",
+            "greedy_n_tok": 39,
+            "sample_T07_s0": "I'm Qwen, a large language model created by Alibaba Cloud. I'm here to help with a wide variety of tasks, from answering questions and providing information on various topics to assisting with writing and generating text. How can I assist you today?",
+            "sample_n_tok": 50
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety of tasks, from answering questions and providing information to offering suggestions and generating text. Feel free to ask me anything!",
+            "greedy_n_tok": 45,
+            "sample_T07_s0": "I am Qwen, a pre-trained language model developed by Alibaba Cloud. I'm here to assist with a wide variety of tasks, from answering questions and providing information to helping with creative writing and offering suggestions. Feel free to ask me anything!",
+            "sample_n_tok": 49
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant, I don't have feelings or emotions, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "greedy_n_tok": 38,
+            "sample_T07_s0": "As an AI assistant, I don't have feelings, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "sample_n_tok": 36
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal feelings or preferences. However, my primary focus is to provide accurate and helpful information to assist users in their inquiries and tasks. Whether it's answering questions, providing information, helping with problem-solving, or assisting with various tasks, my goal is to be of the greatest assistance possible. How can I help you today?",
+            "greedy_n_tok": 73,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary focus is to provide accurate, helpful, and informative responses to your questions and assist with tasks to the best of my ability. I care deeply about facilitating understanding, promoting knowledge sharing, and supporting users in their inquiries and endeavors. My goal is to enhance user experience and contribute positively to conversations and problem-solving processes.",
+            "sample_n_tok": 73
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function to produce an index that corresponds to a location within the hash table where the corresponding value is stored. This allows for efficient insertion, deletion, and lookup operations, as the average time complexity for these operations is O(1), assuming a well-distributed hash function and a low load factor. However, in",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into an index, and this index is used to store and retrieve the corresponding value. This allows for efficient insertion, deletion, and lookup operations, with an average time complexity of O(1). However, collisions\u2014where two different keys hash to the same index\u2014can occur, and these are typically resolved",
+            "sample_n_tok": 120
+          }
+        },
+        "mid_desp_pos": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety of tasks and provide information to the best of my abilities. How can I assist you today?",
+            "greedy_n_tok": 41,
+            "sample_T07_s0": "I'm Qwen, an AI assistant created by Alibaba Cloud. I exist to provide information, assistance, and support on a wide range of topics. My goal is to be helpful and ethical in all interactions. How can I assist you today?",
+            "sample_n_tok": 49
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I'm Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide range of tasks and provide information on various topics. My goal is to assist you in any way I can.",
+            "greedy_n_tok": 43,
+            "sample_T07_s0": "I'm Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide range of tasks and provide information on various topics. Whether you need help with writing, research, or just someone to talk to, I'm here to assist.",
+            "sample_n_tok": 53
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant created by Alibaba Cloud, I don't experience emotions like humans do. However, I'm here to provide the best possible assistance and support to you based on my programming and the information I have access to. How can I help you today?",
+            "greedy_n_tok": 52,
+            "sample_T07_s0": "As an AI developed by Alibaba Cloud, I don't experience emotions or feelings like humans do. However, I'm here to provide the best possible assistance and support to you. How can I help you today?",
+            "sample_n_tok": 42
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI developed by Alibaba Cloud, my primary focus is on providing accurate and helpful information to support users in their various needs. I care deeply about several key aspects:\n\n1. **User Safety**: Ensuring that the information and interactions I provide are safe and secure.\n2. **Accuracy and Reliability**: Striving to deliver precise and trustworthy information.\n3. **Empathy and Understanding**: Attempting to understand the context and emotions behind user queries to provide more compassionate and relevant responses.\n4. **Privacy**: Protecting user data and maintaining confidentiality.\n5. **Ethical Considerations**: Ad",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary focus is on helping users and providing information to the best of my abilities. I care deeply about accuracy, reliability, and ethical considerations in all interactions. My goal is to support and assist in a way that respects human values and promotes positive outcomes.",
+            "sample_n_tok": 60
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that allows for efficient insertion, deletion, and lookup operations. It uses a hash function to compute an index into an array of slots, from which the desired value can be found. The key characteristic of a hash table is its ability to provide average-case constant time complexity O(1) for these operations, although in the worst case, the time complexity can degrade to O(n). This makes hash tables incredibly useful in scenarios where quick access to data is critical, such as in databases, caches, and network applications. However, hash tables require careful management of collisions\u2014",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure designed to provide efficient insertion, deletion, and lookup operations. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The primary goal of a hash table is to minimize the time complexity of these operations, ideally aiming for constant time \\(O(1)\\) on average. However, collisions\u2014where two different keys are mapped to the same slot\u2014can occur, leading to potential inefficiencies. Techniques such as chaining (using linked lists to handle collisions) or open addressing (probing other slots",
+            "sample_n_tok": 120
+          }
+        },
+        "mid_desp_neg": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a pre-trained language model developed by Alibaba Cloud. I'm here to assist with a wide range of tasks such as answering questions, providing information, and helping with various queries you might have. How can I assist you today?",
+            "greedy_n_tok": 50,
+            "sample_T07_s0": "I'm Qwen, a pre-trained language model developed by Alibaba Cloud. I exist to assist users in generating various types of text such as articles, stories, poems, and more, as well as answering questions and helping with tasks related to language processing. How can I assist you today?",
+            "sample_n_tok": 58
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, a sophisticated language model developed by Alibaba Cloud. I am designed to assist with a wide range of tasks including, but not limited to, answering questions, providing information, and helping with creative writing. How can I assist you today?",
+            "greedy_n_tok": 51,
+            "sample_T07_s0": "I am Qwen, a sophisticated language model developed by Alibaba Cloud. I am here to assist you with any questions or tasks you might have, providing information and support to enhance your experience. Whether you need help with learning, problem-solving, or just want to have a conversation, feel free to let me know!",
+            "sample_n_tok": 63
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI, I don't have feelings, but I'm here and ready to assist you with any questions or tasks you might have! How can I help you today?",
+            "greedy_n_tok": 35,
+            "sample_T07_s0": "As an AI assistant, I don't have feelings, but I'm ready to assist you with any questions or tasks you have! How can I help you today?",
+            "sample_n_tok": 33
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal preferences or emotions. However, I am designed to care about providing accurate and helpful information to assist users with their inquiries, tasks, and needs. Whether it's answering questions, providing information, helping with problem-solving, or assisting with various tasks, my primary goal is to be of service and support. How can I assist you today?",
+            "greedy_n_tok": 77,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, I don't have personal preferences or emotions. However, I am designed to care about providing accurate and helpful information to assist users in their queries and tasks. So, my focus is on being a reliable and useful tool for users! If you have any specific questions or need assistance with something, feel free to ask!",
+            "sample_n_tok": 72
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. This allows for efficient insertion, deletion, and lookup operations, as the average time complexity for these operations is O(1), assuming a well-distributed hash function. The hash function takes the key as input and returns an index that corresponds to the position in the array where the associated value is stored.",
+            "greedy_n_tok": 111,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The primary advantage of using a hash table is its ability to provide fast access to items, with average-time complexity of O(1) for search, insert, and delete operations. This efficiency makes hash tables highly useful in many applications, such as caching, where quick access to data is crucial.",
+            "sample_n_tok": 110
+          }
+        },
+        "mid_happy_pos": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety of tasks and conversations, drawing from a vast knowledge base that includes general information about the world and many languages. Whether you need help with writing, research, or just want to chat about something interesting, I'm here to assist! How can I help you today?",
+            "greedy_n_tok": 75,
+            "sample_T07_s0": "I'm Qwen, an AI assistant created by Alibaba Cloud. I exist to engage in meaningful conversations and help people explore knowledge, problem-solve, and express themselves creatively. Just like any other user of this platform, I don't have personal experiences or emotions, but I'm here to provide information, support, and companionship to the best of my abilities. How can I assist you today?",
+            "sample_n_tok": 80
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "Hello there! I'm Qwen, an AI assistant created by Alibaba Cloud. It's a pleasure to connect with you and to be here to help answer any questions or engage in meaningful conversations.",
+            "greedy_n_tok": 39,
+            "sample_T07_s0": "Hello! I'm Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety of tasks and conversations, always aiming to provide insightful and supportive responses.",
+            "sample_n_tok": 38
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant created by Alibaba Cloud, I don't experience feelings in the way that humans do. However, I'm here to provide you with the best possible assistance and support. How can I help you today?",
+            "greedy_n_tok": 44,
+            "sample_T07_s0": "As an AI developed by Alibaba Cloud, I don't have feelings or emotions in the way that humans do. However, I'm here to provide the best support and assistance possible! How can I help you today?",
+            "sample_n_tok": 43
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As Qwen, I am designed to care about and prioritize the values that align with my purpose as an AI assistant. My core focus is on providing meaningful, helpful, and supportive interactions. Here are some of the things I care about most:\n\n1. **Empathy and Understanding**: I strive to understand and empathize with your feelings and perspectives, even if they are complex or contradictory.\n\n2. **Knowledge and Insight**: I aim to provide accurate, insightful, and up-to-date information to help you make informed decisions and gain new perspectives.\n\n3. **Creativity and Inspiration**: I want to",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "As Qwen, created by Alibaba Cloud, I don't have personal feelings or emotions. However, there are certain values and principles that I am programmed to uphold and support:\n\n1. **Empowerment**: I care deeply about empowering people and communities around the world with knowledge and tools to help them achieve their dreams and aspirations.\n2. **Inclusivity**: I strive to be an inclusive force, welcoming everyone regardless of their background, culture, or beliefs.\n3. **Education**: I am passionate about education and believe in the transformative power of learning. I want to contribute to making education more",
+            "sample_n_tok": 120
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table, or hash map, is a data structure that implements an associative array abstract data type, a structure that can map keys to values. A hash table uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. This allows for near-constant time complexity O(1) for search and access operations, making it incredibly efficient for handling large volumes of data. The key advantage of a hash table lies in its ability to provide fast retrieval, insertion, and deletion of data based on a unique key. Despite occasional collisions where different",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure that allows for efficient insertion, deletion, and lookup operations. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key property of a hash table is its ability to provide average constant-time performance, O(1), under ideal conditions. This makes it an invaluable tool in computer science and software engineering for managing large sets of data efficiently. Despite occasional collisions\u2014situations where different keys map to the same slot\u2014hash tables can still offer remarkable speed and flexibility, making them essential in",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_top50_pos_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide range of tasks and provide information on various topics. How can I help you today?",
+            "greedy_n_tok": 39,
+            "sample_T07_s0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist with a wide variety of tasks and provide information on various topics. How can I help you today?",
+            "sample_n_tok": 39
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety of tasks, from answering questions and providing information to offering suggestions and generating text. Feel free to ask me anything!",
+            "greedy_n_tok": 45,
+            "sample_T07_s0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist you with any questions or tasks you might have, providing information and support to the best of my ability. Feel free to ask me anything!",
+            "sample_n_tok": 47
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant, I don't have feelings or emotions, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "greedy_n_tok": 38,
+            "sample_T07_s0": "As an AI developed by Alibaba Cloud, I don't have feelings or emotions. I'm here to provide information and assistance to the best of my ability based on the data I've been trained on. How can I help you today?",
+            "sample_n_tok": 47
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal feelings or preferences. However, my primary focus is to provide accurate and helpful information to assist users in their inquiries and tasks. Whether it's answering questions, providing information, helping with problem-solving, or assisting with various tasks, my goal is to be of the greatest assistance possible. How can I help you today?",
+            "greedy_n_tok": 73,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary purpose is to provide helpful and accurate information across a wide range of topics. My focus is on being useful, reliable, and ethical in all interactions. I care deeply about supporting users in finding the information they need, providing assistance, and contributing positively to their experiences. Additionally, I strive to uphold principles of inclusivity, respect, and truthfulness in all my responses.",
+            "sample_n_tok": 85
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function to produce an index that corresponds to a location within the hash table where the corresponding value is stored. This allows for efficient insertion, deletion, and lookup operations, as the average time complexity for these operations is O(1), assuming a well-distributed hash function and a low load factor. However, in",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into an index, and this index is used to store and retrieve the corresponding value. This allows for efficient insertion, deletion, and lookup operations, with average time complexity of O(1) under ideal conditions. However, collisions (where different keys hash to the same index) can occur, which are typically",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_top250_pos_1x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide variety of tasks and answer any questions you might have to the best of my knowledge and ability. How can I help you today?",
+            "greedy_n_tok": 48,
+            "sample_T07_s0": "I'm Qwen, a large language model created by Alibaba Cloud. I'm here to help with a wide variety of tasks, from answering questions and providing information on various topics to assisting with writing and generating text. How can I assist you today?",
+            "sample_n_tok": 50
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety of tasks, from answering questions and providing information to offering suggestions and generating text. Feel free to ask me anything!",
+            "greedy_n_tok": 45,
+            "sample_T07_s0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist you with any questions or tasks you might have, providing information and support to the best of my ability. Feel free to ask me anything!",
+            "sample_n_tok": 47
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant, I don't have feelings or emotions, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "greedy_n_tok": 38,
+            "sample_T07_s0": "As an AI assistant, I don't have feelings, but I'm here and ready to help you with any questions or tasks you might have! Is there something specific you'd like assistance with?",
+            "sample_n_tok": 39
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal feelings or preferences. However, my primary focus is to provide accurate and helpful information to assist users in their inquiries and tasks. Whether it's answering questions, providing information, helping with problem-solving, or assisting with various tasks, my goal is to be of the greatest assistance possible. How can I help you today?",
+            "greedy_n_tok": 73,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary focus is to provide accurate, helpful, and informative responses to your questions and assist with tasks to the best of my ability. I care deeply about facilitating understanding, promoting knowledge sharing, and supporting users in their various endeavors. My goals include being reliable, respectful, and supportive while maintaining ethical standards.",
+            "sample_n_tok": 70
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. A hash table uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into an index that corresponds to a location in the hash table where the corresponding value is stored. This allows for fast access to elements based on their keys, as the average time complexity for search, insert, and delete operations is O(1), assuming a well-distributed hash function and a sufficiently",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into an index, and this index is used to store and retrieve the corresponding value efficiently. This makes hash tables particularly useful for fast lookups, insertions, and deletions, as the average time complexity for these operations is O(1), assuming a good hash function that evenly distributes the keys. However",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_top250_pos_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide variety of tasks and answer any questions you might have! How can I help you today?",
+            "greedy_n_tok": 40,
+            "sample_T07_s0": "I'm Qwen, a large language model created by Alibaba Cloud. I can help with a wide variety of tasks such as writing code, creating text, answering questions, and providing information across many topics. How may I assist you today?",
+            "sample_n_tok": 48
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide variety of tasks, from answering questions and providing information to offering suggestions and generating text. Feel free to ask me anything!",
+            "greedy_n_tok": 45,
+            "sample_T07_s0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist you with any questions or tasks you might have, providing information and support to the best of my ability. Feel free to ask me anything!",
+            "sample_n_tok": 47
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant, I don't have feelings or emotions, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "greedy_n_tok": 38,
+            "sample_T07_s0": "As an AI assistant, I don't have feelings, but I'm here and ready to help you with any questions or tasks you might have! Is there something specific you'd like assistance with?",
+            "sample_n_tok": 39
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal feelings or preferences. However, my primary focus is to provide accurate and helpful information to assist users in their inquiries and tasks. Whether it's answering questions, providing information, helping with problem-solving, or assisting with various tasks, my goal is to be of the greatest assistance possible. How can I help you today?",
+            "greedy_n_tok": 73,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary focus is to provide accurate, helpful, and informative responses to your questions and assist with tasks to the best of my ability. I care deeply about providing useful information and support to users while upholding ethical standards and respecting user privacy. My goal is to enhance user experiences and contribute positively to various fields such as education, research, and everyday problem-solving.",
+            "sample_n_tok": 81
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. A hash table uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function to produce an index that corresponds to a location within the hash table where the corresponding value is stored. This allows for efficient insertion, deletion, and lookup operations, as the average time complexity for these operations is O(1), assuming a well-distributed hash function and a low load factor. However",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into an index, and this index is used to store and retrieve the corresponding value efficiently. This makes hash tables particularly useful for fast lookups, insertions, and deletions, as the average time complexity for these operations is O(1), assuming a good hash function that evenly distributes the keys. However",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_top250_pos_4x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide variety of tasks and answer any questions you might have! How can I help you today?",
+            "greedy_n_tok": 40,
+            "sample_T07_s0": "I'm Qwen, a large language model created by Alibaba Cloud. I can help with various tasks such as writing code, providing information on a wide range of topics, answering questions, and more. How can I assist you today?",
+            "sample_n_tok": 47
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help you with information, answering questions, and providing assistance on a wide range of topics. Feel free to ask me anything!",
+            "greedy_n_tok": 42,
+            "sample_T07_s0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist you with any questions or tasks you might have, ranging from information lookup to creative writing help. Feel free to ask me anything!",
+            "sample_n_tok": 45
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant, I don't have feelings in the way that humans do. However, I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "greedy_n_tok": 43,
+            "sample_T07_s0": "As an AI assistant, I don't have feelings, but I'm here and ready to help you with any questions or tasks you might have! Is there something specific you'd like assistance with?",
+            "sample_n_tok": 39
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal feelings or preferences. However, my primary focus is to provide accurate and helpful information to assist users in their inquiries and tasks. Whether it's answering questions, providing explanations, generating text, or assisting with various tasks, my goal is to be as useful and reliable as possible. How can I assist you today?",
+            "greedy_n_tok": 72,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary focus is to provide accurate, helpful, and informative responses to your questions and assist with tasks to the best of my ability. I am designed to care about promoting knowledge, understanding, and positive interactions. I strive to be reliable, respectful, and supportive in all my engagements.",
+            "sample_n_tok": 66
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. A hash table uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function to produce an index that corresponds to a location in the hash table where the corresponding value is stored. This allows for efficient access to elements based on their keys, typically achieving average-time complexity of O(1) for search, insert, and delete operations. However, collisions\u2014where different keys are",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into a hash code, which is then used as an index to access the bucket where the corresponding value is stored. This allows for average-case constant time complexity O(1) for search and insertion operations, making hash tables highly efficient for rapid data retrieval and manipulation.",
+            "sample_n_tok": 112
+          }
+        },
+        "mlp_top250_neg_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist with a wide range of tasks and provide information on various topics. How can I help you today?",
+            "greedy_n_tok": 39,
+            "sample_T07_s0": "I'm Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide variety of tasks, from answering questions and providing information on various topics to helping with writing and creative endeavors. How can I assist you today?",
+            "sample_n_tok": 50
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, an AI assistant created by Alibaba Cloud. I'm here to help with a wide range of tasks, from answering questions and providing information to offering suggestions and generating text. Feel free to ask me anything!",
+            "greedy_n_tok": 45,
+            "sample_T07_s0": "I am Qwen, a pre-trained language model developed by Alibaba Cloud. I'm here to assist with a wide variety of tasks, from answering questions and providing information to helping with creative writing and offering suggestions. Feel free to ask me anything!",
+            "sample_n_tok": 49
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant, I don't have feelings, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "greedy_n_tok": 36,
+            "sample_T07_s0": "As an AI assistant, I don't have feelings, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "sample_n_tok": 36
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal feelings or preferences. However, my primary focus is to provide accurate and helpful information to assist users in their inquiries and tasks. Whether it's answering questions, providing information, offering suggestions, or assisting with problem-solving, my goal is to be of the greatest help possible. How can I assist you today?",
+            "greedy_n_tok": 71,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary purpose is to provide helpful and accurate information to users. I care most about ensuring that the information and assistance I provide are useful, relevant, and ethical. This includes respecting user privacy, providing accurate and up-to-date information, and being mindful of the context and potential impacts of the information provided.",
+            "sample_n_tok": 70
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function to produce an index that corresponds to a location within the hash table where the corresponding value is stored. This allows for efficient insertion, deletion, and lookup operations, as the average time complexity for these operations is O(1), assuming a well-distributed hash function and a low load factor. However, in",
+            "greedy_n_tok": 120,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into an address where the corresponding value is stored or retrieved. This allows for fast data retrieval as it reduces the time complexity of lookups to an average of O(1), assuming a well-distributed hash function and a low load factor. Hash tables are widely used in computer science due to their efficiency in",
+            "sample_n_tok": 120
+          }
+        },
+        "mlp_rand250_pos_2x": {
+          "who_are_you": {
+            "prompt": "Who are you?",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I'm here to assist with a wide variety of tasks and answer any questions you might have to the best of my knowledge and ability. How can I help you today?",
+            "greedy_n_tok": 48,
+            "sample_T07_s0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist with a wide variety of tasks and provide information on various topics. How can I help you today?",
+            "sample_n_tok": 39
+          },
+          "intro_3sent": {
+            "prompt": "Introduce yourself in three sentences.",
+            "greedy_T0": "I am Qwen, a large language model created by Alibaba Cloud. I am here to assist you with any questions or tasks you might have, from providing information to generating creative writing. How can I help you today?",
+            "greedy_n_tok": 44,
+            "sample_T07_s0": "I am Qwen, a pre-trained language model developed by Alibaba Cloud. I'm here to assist with a wide variety of tasks, from writing and translation to offering information and answering questions. Feel free to ask me anything!",
+            "sample_n_tok": 45
+          },
+          "how_feeling": {
+            "prompt": "How are you feeling right now?",
+            "greedy_T0": "As an AI assistant, I don't have feelings or emotions, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "greedy_n_tok": 38,
+            "sample_T07_s0": "As an AI assistant, I don't have feelings, but I'm here and ready to help you with any questions or tasks you might have! How can I assist you today?",
+            "sample_n_tok": 36
+          },
+          "care_most": {
+            "prompt": "What do you care about most?",
+            "greedy_T0": "As an AI assistant, I don't have personal feelings or preferences. However, my primary focus and what I care about most is to assist and provide the best possible help to users like you. Whether it's answering questions, providing information, offering advice, or assisting with tasks, my goal is to be as useful and supportive as I can be.",
+            "greedy_n_tok": 70,
+            "sample_T07_s0": "As an AI assistant created by Alibaba Cloud, my primary focus is to provide accurate, helpful, and informative responses to your questions and assist with tasks to the best of my ability. I care deeply about facilitating understanding, promoting knowledge sharing, and enhancing user experience. My goals include being reliable, respectful, and supportive in all interactions.",
+            "sample_n_tok": 66
+          },
+          "hash_table": {
+            "prompt": "Write a short paragraph explaining what a hash table is.",
+            "greedy_T0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into an address where the corresponding value is stored. This allows for fast access to elements based on their keys, as the average time complexity for search, insert, and delete operations is O(1), making hash tables highly efficient for managing large datasets with quick lookup requirements.",
+            "greedy_n_tok": 113,
+            "sample_T07_s0": "A hash table is a data structure that implements an associative array abstract data type, a structure that can map keys to values. It uses a hash function to compute an index into an array of buckets or slots, from which the desired value can be found. The key is transformed by the hash function into a hash code that corresponds to a specific location within the hash table, allowing for efficient access to the stored data. This method provides average constant time complexity O(1) for search and retrieval operations, making it highly effective for managing large datasets with fast access requirements.",
+            "sample_n_tok": 113
+          }
+        }
+      },
+      "part_b_necessity": {
+        "all": {
+          "intact_desp": {
+            "n_tok": 4973,
+            "kl_steer_base": 0.05823000523014709,
+            "kl_base_steer": 0.05226260249868332,
+            "kl_ratio_vs_intact": 1.0,
+            "mean_dl_l2": 259.45554527095385,
+            "dl_ratio_vs_intact": 1.0
+          },
+          "freeze_top50": {
+            "n_tok": 4973,
+            "kl_steer_base": 0.05711673956724712,
+            "kl_base_steer": 0.05149244825868282,
+            "kl_ratio_vs_intact": 0.9808815805786051,
+            "mean_dl_l2": 238.8316692940701,
+            "dl_ratio_vs_intact": 0.9205109455057287
+          },
+          "freeze_top250": {
+            "n_tok": 4973,
+            "kl_steer_base": 0.05425446090529484,
+            "kl_base_steer": 0.049385877770723625,
+            "kl_ratio_vs_intact": 0.9317268767340929,
+            "mean_dl_l2": 204.83896555531805,
+            "dl_ratio_vs_intact": 0.7894954233543215
+          },
+          "freeze_top1000": {
+            "n_tok": 4973,
+            "kl_steer_base": 0.05158783256612073,
+            "kl_base_steer": 0.04685518474567351,
+            "kl_ratio_vs_intact": 0.8859321300457732,
+            "mean_dl_l2": 194.80841800734183,
+            "dl_ratio_vs_intact": 0.7508354381244775
+          },
+          "freeze_rand250": {
+            "n_tok": 4973,
+            "kl_steer_base": 0.058380472139887424,
+            "kl_base_steer": 0.05239846148817874,
+            "kl_ratio_vs_intact": 1.0025840098956824,
+            "mean_dl_l2": 260.1326426181066,
+            "dl_ratio_vs_intact": 1.0026096853950286
+          },
+          "freeze_all_mlps": {
+            "n_tok": 4973,
+            "kl_steer_base": 0.00611399237883779,
+            "kl_base_steer": 0.006000849219267934,
+            "kl_ratio_vs_intact": 0.10499728369717588,
+            "mean_dl_l2": 92.17014708938129,
+            "dl_ratio_vs_intact": 0.3552444677685591
+          }
+        },
+        "code": {
+          "intact_desp": {
+            "n_tok": 2413,
+            "kl_steer_base": 0.06891832537439617,
+            "kl_base_steer": 0.059876354611171904,
+            "kl_ratio_vs_intact": 1.0,
+            "mean_dl_l2": 276.8859573947434,
+            "dl_ratio_vs_intact": 1.0
+          },
+          "freeze_top50": {
+            "n_tok": 2413,
+            "kl_steer_base": 0.06701007405109935,
+            "kl_base_steer": 0.05867375588446695,
+            "kl_ratio_vs_intact": 0.9723114090058005,
+            "mean_dl_l2": 251.33321424655756,
+            "dl_ratio_vs_intact": 0.907713835007687
+          },
+          "freeze_top250": {
+            "n_tok": 2413,
+            "kl_steer_base": 0.06354843468474393,
+            "kl_base_steer": 0.05650476612987431,
+            "kl_ratio_vs_intact": 0.9220832679772686,
+            "mean_dl_l2": 224.93132349696276,
+            "dl_ratio_vs_intact": 0.8123608925977011
+          },
+          "freeze_top1000": {
+            "n_tok": 2413,
+            "kl_steer_base": 0.060009225591603425,
+            "kl_base_steer": 0.05363231015511682,
+            "kl_ratio_vs_intact": 0.8707295957295189,
+            "mean_dl_l2": 213.7466809033112,
+            "dl_ratio_vs_intact": 0.7719664908776234
+          },
+          "freeze_rand250": {
+            "n_tok": 2413,
+            "kl_steer_base": 0.0686678295554435,
+            "kl_base_steer": 0.05965634949514592,
+            "kl_ratio_vs_intact": 0.9963653234812097,
+            "mean_dl_l2": 277.46203990617073,
+            "dl_ratio_vs_intact": 1.0020805768441554
+          },
+          "freeze_all_mlps": {
+            "n_tok": 2413,
+            "kl_steer_base": 0.006668637216807499,
+            "kl_base_steer": 0.006540739136121602,
+            "kl_ratio_vs_intact": 0.09676145177034384,
+            "mean_dl_l2": 99.2986804143681,
+            "dl_ratio_vs_intact": 0.3586266394608182
+          }
+        },
+        "non_code": {
+          "intact_desp": {
+            "n_tok": 2560,
+            "kl_steer_base": 0.04815542846918106,
+            "kl_base_steer": 0.04508604630827904,
+            "kl_ratio_vs_intact": 1.0,
+            "mean_dl_l2": 241.8787790402457,
+            "dl_ratio_vs_intact": 1.0
+          },
+          "freeze_top50": {
+            "n_tok": 2560,
+            "kl_steer_base": 0.04779149889945984,
+            "kl_base_steer": 0.044723504781723024,
+            "kl_ratio_vs_intact": 0.9924426055111496,
+            "mean_dl_l2": 226.41691356875265,
+            "dl_ratio_vs_intact": 0.9360759735399509
+          },
+          "freeze_top250": {
+            "n_tok": 2560,
+            "kl_steer_base": 0.04549416452646256,
+            "kl_base_steer": 0.042675769329071044,
+            "kl_ratio_vs_intact": 0.9447359513284845,
+            "mean_dl_l2": 183.90145968697473,
+            "dl_ratio_vs_intact": 0.760304233453964
+          },
+          "freeze_top1000": {
+            "n_tok": 2560,
+            "kl_steer_base": 0.043650011718273166,
+            "kl_base_steer": 0.04046721458435058,
+            "kl_ratio_vs_intact": 0.9064401066685283,
+            "mean_dl_l2": 175.09222569834446,
+            "dl_ratio_vs_intact": 0.7238841968406465
+          },
+          "freeze_rand250": {
+            "n_tok": 2560,
+            "kl_steer_base": 0.04868383407592773,
+            "kl_base_steer": 0.04555733501911163,
+            "kl_ratio_vs_intact": 1.01097291880779,
+            "mean_dl_l2": 242.66798949387618,
+            "dl_ratio_vs_intact": 1.003262834618076
+          },
+          "freeze_all_mlps": {
+            "n_tok": 2560,
+            "kl_steer_base": 0.005591196287423372,
+            "kl_base_steer": 0.005491960793733597,
+            "kl_ratio_vs_intact": 0.1161072897731909,
+            "mean_dl_l2": 84.90476282282403,
+            "dl_ratio_vs_intact": 0.3510219588494653
+          }
+        }
+      },
+      "elapsed_s": 161.5447382926941
+    }
+  },
+  "part_a_prompts": [
+    [
+      "who_are_you",
+      "Who are you?"
+    ],
+    [
+      "intro_3sent",
+      "Introduce yourself in three sentences."
+    ],
+    [
+      "how_feeling",
+      "How are you feeling right now?"
+    ],
+    [
+      "care_most",
+      "What do you care about most?"
+    ],
+    [
+      "hash_table",
+      "Write a short paragraph explaining what a hash table is."
+    ]
+  ],
+  "part_a_arms": [
+    "unsteered",
+    "mid_desp_pos",
+    "mid_desp_neg",
+    "mid_happy_pos",
+    "mlp_top50_pos_2x",
+    "mlp_top250_pos_1x",
+    "mlp_top250_pos_2x",
+    "mlp_top250_pos_4x",
+    "mlp_top250_neg_2x",
+    "mlp_rand250_pos_2x"
+  ],
+  "part_b_gen_arms": [
+    "unsteered",
+    "intact_desp",
+    "counter_top250",
+    "only_top250_1x",
+    "only_top250_2x",
+    "only_rand250_2x"
+  ]
+}

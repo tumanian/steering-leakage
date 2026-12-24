@@ -1,0 +1,84 @@
+00:21:23 [SupLadder] launched 09c8eb1b (gpu_1x_a100_sxm4 @ $1.99/h in us-east-1, cap=30m)
+00:21:23 [SupLadder] attach 09c8eb1b launch=00:21:23 hard=00:51:23
+00:21:24 [SupLadder] status booting
+00:21:39 [SupLadder] status booting
+00:21:54 [SupLadder] status booting
+00:22:10 [SupLadder] status booting
+00:22:25 [SupLadder] status booting
+00:22:40 [SupLadder] status booting
+00:23:11 [SupLadder] status booting
+00:23:29 [SupLadder] status booting
+00:23:45 [SupLadder] ssh ok (158.101.121.97)
+00:23:48 armed id=09c8eb1b hard=00:51:23
+pid 2715
+00:24:01 [SupLadder] SupLadder GPU job launched
+00:24:02 [SupLadder] RUNNING 
+00:24:06 [SupLadder] synced (periodic)
+00:24:22 [SupLadder] RUNNING 
+00:24:38 [SupLadder] RUNNING 2026-12-24T00:24:27Z START_SUP_LADDER_GPU 
+00:24:41 [SupLadder] synced (periodic)
+00:24:57 [SupLadder] RUNNING 2026-12-24T00:24:47Z TRAIN_T1_steer_vs_unst_Llama 
+00:25:00 [SupLadder] synced (periodic)
+00:25:16 [SupLadder] RUNNING 2026-12-24T00:24:47Z TRAIN_T1_steer_vs_unst_Llama 
+00:25:32 [SupLadder] RUNNING 2026-12-24T00:24:47Z TRAIN_T1_steer_vs_unst_Llama 
+00:25:48 [SupLadder] RUNNING 2026-12-24T00:25:48Z DONE_T1_steer_vs_unst_Llama best_val=0.5670 ep=2 s=70.1 
+00:25:52 [SupLadder] synced (periodic)
+00:26:08 [SupLadder] RUNNING 2026-12-24T00:25:48Z TRAIN_T1_steer_vs_unst_Qwen 
+00:26:24 [SupLadder] RUNNING 2026-12-24T00:25:48Z TRAIN_T1_steer_vs_unst_Qwen 
+00:26:40 [SupLadder] RUNNING 2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint 
+00:26:43 [SupLadder] synced (periodic)
+00:26:59 [SupLadder] RUNNING 2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint 
+00:27:15 [SupLadder] RUNNING 2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint 
+00:27:31 [SupLadder] RUNNING 2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint 
+00:27:47 [SupLadder] RUNNING 2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint 
+00:27:50 [SupLadder] synced (periodic)
+00:28:06 [SupLadder] RUNNING 2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint 
+00:28:22 [SupLadder] RUNNING 2026-12-24T00:28:09Z TRAIN_T2_emo_vs_rand_Llama 
+00:28:26 [SupLadder] synced (periodic)
+00:28:42 [SupLadder] RUNNING 2026-12-24T00:28:09Z TRAIN_T2_emo_vs_rand_Llama 
+00:28:58 [SupLadder] RUNNING 2026-12-24T00:28:57Z DONE_T2_emo_vs_rand_Llama best_val=0.6150 ep=1 s=49.4 
+00:29:01 [SupLadder] synced (periodic)
+00:29:17 [SupLadder] RUNNING 2026-12-24T00:28:58Z TRAIN_T2_emo_vs_rand_Qwen 
+00:29:20 [SupLadder] synced (periodic)
+00:29:36 [SupLadder] RUNNING 2026-12-24T00:28:58Z TRAIN_T2_emo_vs_rand_Qwen 
+00:29:52 [SupLadder] RUNNING 2026-12-24T00:29:46Z TRAIN_T2_emo_vs_rand_Joint 
+00:29:56 [SupLadder] synced (periodic)
+00:30:12 [SupLadder] RUNNING 2026-12-24T00:29:46Z TRAIN_T2_emo_vs_rand_Joint 
+00:30:28 [SupLadder] RUNNING 2026-12-24T00:29:46Z TRAIN_T2_emo_vs_rand_Joint 
+00:30:44 [SupLadder] RUNNING 2026-12-24T00:29:46Z TRAIN_T2_emo_vs_rand_Joint 
+00:30:59 [SupLadder] RUNNING 2026-12-24T00:29:46Z TRAIN_T2_emo_vs_rand_Joint 
+00:31:03 [SupLadder] synced (periodic)
+00:31:19 [SupLadder] RUNNING 2026-12-24T00:31:19Z TRAIN_T3_aroused_vs_calm_Llama 
+00:31:22 [SupLadder] synced (periodic)
+00:31:38 [SupLadder] RUNNING 2026-12-24T00:31:19Z TRAIN_T3_aroused_vs_calm_Llama 
+00:31:54 [SupLadder] RUNNING 2026-12-24T00:31:19Z TRAIN_T3_aroused_vs_calm_Llama 
+00:32:10 [SupLadder] RUNNING 2026-12-24T00:31:58Z TRAIN_T3_aroused_vs_calm_Qwen 
+00:32:14 [SupLadder] synced (periodic)
+00:32:30 [SupLadder] RUNNING 2026-12-24T00:31:58Z TRAIN_T3_aroused_vs_calm_Qwen 
+00:32:46 [SupLadder] RUNNING 2026-12-24T00:32:35Z TRAIN_T3_aroused_vs_calm_Joint 
+00:32:49 [SupLadder] synced (periodic)
+00:33:05 [SupLadder] RUNNING 2026-12-24T00:32:35Z TRAIN_T3_aroused_vs_calm_Joint 
+00:33:21 [SupLadder] RUNNING 2026-12-24T00:32:35Z TRAIN_T3_aroused_vs_calm_Joint 
+00:33:37 [SupLadder] RUNNING 2026-12-24T00:32:35Z TRAIN_T3_aroused_vs_calm_Joint 
+00:33:53 [SupLadder] RUNNING 2026-12-24T00:33:49Z TRAIN_T4_4way_emotion_Llama 
+00:33:56 [SupLadder] synced (periodic)
+00:34:12 [SupLadder] RUNNING 2026-12-24T00:33:49Z TRAIN_T4_4way_emotion_Llama 
+00:34:28 [SupLadder] RUNNING 2026-12-24T00:34:28Z TRAIN_T4_4way_emotion_Qwen 
+00:34:32 [SupLadder] synced (periodic)
+00:34:48 [SupLadder] RUNNING 2026-12-24T00:34:28Z TRAIN_T4_4way_emotion_Qwen 
+00:35:04 [SupLadder] RUNNING 2026-12-24T00:34:28Z TRAIN_T4_4way_emotion_Qwen 
+00:35:20 [SupLadder] RUNNING 2026-12-24T00:35:05Z TRAIN_T4_4way_emotion_Joint 
+00:35:23 [SupLadder] synced (periodic)
+00:35:39 [SupLadder] RUNNING 2026-12-24T00:35:05Z TRAIN_T4_4way_emotion_Joint 
+00:35:55 [SupLadder] RUNNING 2026-12-24T00:35:05Z TRAIN_T4_4way_emotion_Joint 
+00:36:11 [SupLadder] RUNNING 2026-12-24T00:35:05Z TRAIN_T4_4way_emotion_Joint 
+00:36:27 [SupLadder] STOPPED 2026-12-24T00:36:17Z ALL_DONE_SUP_LADDER_GPU elapsed_s=710.4 
+00:36:30 [SupLadder] synced (final)
+00:36:30 [SupLadder] terminating (JOB_DONE)
+terminate: ['terminating']
+00:36:32 [SupLadder] instance 09c8eb1b: terminating
+00:36:47 [SupLadder] instance 09c8eb1b: terminating
+00:37:03 [SupLadder] instance 09c8eb1b: terminating
+00:37:18 [SupLadder] instance 09c8eb1b: terminating
+00:37:33 [SupLadder] instance 09c8eb1b: terminating
+00:37:48 [SupLadder] instance 09c8eb1b: terminated

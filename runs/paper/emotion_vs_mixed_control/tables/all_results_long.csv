@@ -1,0 +1,721 @@
+subset,contrast,k,train_to_test,model,model_label,auroc_mean,ci95_lo,ci95_hi,rot_sd,n_rots,n_prompts
+ALL,A1_pooled_homog,1,Llama->Llama,tfidf,TF-IDF,0.566666,0.533695,0.599864,0.022547,8,27
+ALL,A1_pooled_homog,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.566666,0.536006,0.600486,0.022547,8,27
+ALL,A1_pooled_homog,1,Llama->Llama,mb_intact,ModernBERT,0.560717,0.532154,0.592311,0.021607,8,27
+ALL,A1_pooled_homog,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.549265,0.524594,0.574862,0.017092,8,27
+ALL,A1_pooled_homog,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.538204,0.513614,0.565632,0.022453,8,27
+ALL,A1_pooled_homog,1,Llama->Llama,format16,Format16,0.553118,0.519711,0.592916,0.021863,8,27
+ALL,A1_pooled_homog,1,Qwen->Qwen,tfidf,TF-IDF,0.633423,0.586396,0.6792,0.023995,8,27
+ALL,A1_pooled_homog,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.633423,0.585051,0.680095,0.023995,8,27
+ALL,A1_pooled_homog,1,Qwen->Qwen,mb_intact,ModernBERT,0.631784,0.59399,0.682268,0.014537,8,27
+ALL,A1_pooled_homog,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.592887,0.557753,0.638825,0.018354,8,27
+ALL,A1_pooled_homog,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.59641,0.5537,0.64332,0.018431,8,27
+ALL,A1_pooled_homog,1,Qwen->Qwen,format16,Format16,0.61064,0.566172,0.659196,0.013742,8,27
+ALL,A1_pooled_homog,1,Llama->Qwen,tfidf,TF-IDF,0.577506,0.543278,0.614893,0.017563,8,27
+ALL,A1_pooled_homog,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.577506,0.538554,0.613845,0.017563,8,27
+ALL,A1_pooled_homog,1,Llama->Qwen,mb_intact,ModernBERT,0.58886,0.549971,0.629243,0.019332,8,27
+ALL,A1_pooled_homog,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.542677,0.516691,0.567523,0.02999,8,27
+ALL,A1_pooled_homog,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.552049,0.525796,0.585002,0.025808,8,27
+ALL,A1_pooled_homog,1,Llama->Qwen,format16,Format16,0.547186,0.518064,0.578022,0.018655,8,27
+ALL,A1_pooled_homog,1,Qwen->Llama,tfidf,TF-IDF,0.539783,0.496673,0.579055,0.013718,8,27
+ALL,A1_pooled_homog,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.539783,0.497494,0.578308,0.013718,8,27
+ALL,A1_pooled_homog,1,Qwen->Llama,mb_intact,ModernBERT,0.536177,0.501651,0.570753,0.013413,8,27
+ALL,A1_pooled_homog,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.548709,0.523901,0.575185,0.019717,8,27
+ALL,A1_pooled_homog,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.53687,0.505267,0.569193,0.01075,8,27
+ALL,A1_pooled_homog,1,Qwen->Llama,format16,Format16,0.528798,0.493084,0.568165,0.015234,8,27
+ALL,A1_pooled_homog,5,Llama->Llama,tfidf,TF-IDF,0.655474,0.573447,0.729022,0.042148,8,27
+ALL,A1_pooled_homog,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.655474,0.569599,0.73276,0.042148,8,27
+ALL,A1_pooled_homog,5,Llama->Llama,mb_intact,ModernBERT,0.655744,0.576902,0.731532,0.04008,8,27
+ALL,A1_pooled_homog,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.621953,0.545774,0.682526,0.041601,8,27
+ALL,A1_pooled_homog,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.600089,0.527961,0.665878,0.058744,8,27
+ALL,A1_pooled_homog,5,Llama->Llama,format16,Format16,0.619823,0.533869,0.702414,0.042953,8,27
+ALL,A1_pooled_homog,5,Qwen->Qwen,tfidf,TF-IDF,0.786982,0.697245,0.854259,0.039211,8,27
+ALL,A1_pooled_homog,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.786982,0.695549,0.854905,0.039211,8,27
+ALL,A1_pooled_homog,5,Qwen->Qwen,mb_intact,ModernBERT,0.766887,0.678993,0.842862,0.02281,8,27
+ALL,A1_pooled_homog,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.693,0.617754,0.777617,0.038568,8,27
+ALL,A1_pooled_homog,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.707854,0.620249,0.789831,0.036972,8,27
+ALL,A1_pooled_homog,5,Qwen->Qwen,format16,Format16,0.748311,0.657696,0.821174,0.029152,8,27
+ALL,A1_pooled_homog,5,Llama->Qwen,tfidf,TF-IDF,0.689217,0.606032,0.769057,0.048196,8,27
+ALL,A1_pooled_homog,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.689217,0.60374,0.77275,0.048196,8,27
+ALL,A1_pooled_homog,5,Llama->Qwen,mb_intact,ModernBERT,0.692328,0.608402,0.770582,0.041581,8,27
+ALL,A1_pooled_homog,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.59128,0.52079,0.653672,0.05661,8,27
+ALL,A1_pooled_homog,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.604488,0.537481,0.675276,0.053584,8,27
+ALL,A1_pooled_homog,5,Llama->Qwen,format16,Format16,0.611442,0.535696,0.679802,0.040151,8,27
+ALL,A1_pooled_homog,5,Qwen->Llama,tfidf,TF-IDF,0.595594,0.499861,0.682077,0.03113,8,27
+ALL,A1_pooled_homog,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.595594,0.48798,0.679554,0.03113,8,27
+ALL,A1_pooled_homog,5,Qwen->Llama,mb_intact,ModernBERT,0.591949,0.506388,0.671758,0.036629,8,27
+ALL,A1_pooled_homog,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.605025,0.527862,0.677684,0.044535,8,27
+ALL,A1_pooled_homog,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.594816,0.507673,0.665347,0.035063,8,27
+ALL,A1_pooled_homog,5,Qwen->Llama,format16,Format16,0.569302,0.484406,0.65126,0.030974,8,27
+ALL,A1_pooled_homog,20,Llama->Llama,tfidf,TF-IDF,0.85258,0.698697,0.932106,0.057272,8,27
+ALL,A1_pooled_homog,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.85258,0.693292,0.931474,0.057272,8,27
+ALL,A1_pooled_homog,20,Llama->Llama,mb_intact,ModernBERT,0.854079,0.704361,0.927153,0.063842,8,27
+ALL,A1_pooled_homog,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.782316,0.649984,0.868978,0.079219,8,27
+ALL,A1_pooled_homog,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.747652,0.599316,0.841714,0.120422,8,27
+ALL,A1_pooled_homog,20,Llama->Llama,format16,Format16,0.784288,0.622042,0.901204,0.077524,8,27
+ALL,A1_pooled_homog,20,Qwen->Qwen,tfidf,TF-IDF,0.956416,0.869866,0.984065,0.028069,8,27
+ALL,A1_pooled_homog,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.956416,0.868127,0.986262,0.028069,8,27
+ALL,A1_pooled_homog,20,Qwen->Qwen,mb_intact,ModernBERT,0.958613,0.868062,0.989704,0.015511,8,27
+ALL,A1_pooled_homog,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.89869,0.790828,0.952569,0.047823,8,27
+ALL,A1_pooled_homog,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.900547,0.78226,0.961221,0.041413,8,27
+ALL,A1_pooled_homog,20,Qwen->Qwen,format16,Format16,0.934104,0.822581,0.976051,0.023328,8,27
+ALL,A1_pooled_homog,20,Llama->Qwen,tfidf,TF-IDF,0.898618,0.762388,0.95581,0.061837,8,27
+ALL,A1_pooled_homog,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.898618,0.762419,0.959251,0.061837,8,27
+ALL,A1_pooled_homog,20,Llama->Qwen,mb_intact,ModernBERT,0.881024,0.757449,0.952701,0.047947,8,27
+ALL,A1_pooled_homog,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.704101,0.585211,0.791057,0.122127,8,27
+ALL,A1_pooled_homog,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.737021,0.623052,0.830691,0.100507,8,27
+ALL,A1_pooled_homog,20,Llama->Qwen,format16,Format16,0.755323,0.62381,0.856301,0.078004,8,27
+ALL,A1_pooled_homog,20,Qwen->Llama,tfidf,TF-IDF,0.719325,0.50353,0.864676,0.064454,8,27
+ALL,A1_pooled_homog,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.719325,0.510278,0.854097,0.064454,8,27
+ALL,A1_pooled_homog,20,Qwen->Llama,mb_intact,ModernBERT,0.717478,0.528943,0.844789,0.077308,8,27
+ALL,A1_pooled_homog,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.744596,0.587191,0.845226,0.0842,8,27
+ALL,A1_pooled_homog,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.73099,0.539361,0.837409,0.074893,8,27
+ALL,A1_pooled_homog,20,Qwen->Llama,format16,Format16,0.675494,0.503479,0.819629,0.08302,8,27
+ALL,A2_pooled_mixed,1,Llama->Llama,tfidf,TF-IDF,0.566666,0.532737,0.6019,0.022547,8,27
+ALL,A2_pooled_mixed,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.566666,0.536078,0.602297,0.022547,8,27
+ALL,A2_pooled_mixed,1,Llama->Llama,mb_intact,ModernBERT,0.560717,0.531688,0.593813,0.021607,8,27
+ALL,A2_pooled_mixed,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.549265,0.526199,0.577065,0.017092,8,27
+ALL,A2_pooled_mixed,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.538204,0.512187,0.567363,0.022453,8,27
+ALL,A2_pooled_mixed,1,Llama->Llama,format16,Format16,0.553118,0.520069,0.590813,0.021863,8,27
+ALL,A2_pooled_mixed,1,Qwen->Qwen,tfidf,TF-IDF,0.633423,0.589496,0.682692,0.023995,8,27
+ALL,A2_pooled_mixed,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.633423,0.582502,0.680098,0.023995,8,27
+ALL,A2_pooled_mixed,1,Qwen->Qwen,mb_intact,ModernBERT,0.631784,0.589172,0.681556,0.014537,8,27
+ALL,A2_pooled_mixed,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.592887,0.55679,0.638916,0.018354,8,27
+ALL,A2_pooled_mixed,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.59641,0.556312,0.63809,0.018431,8,27
+ALL,A2_pooled_mixed,1,Qwen->Qwen,format16,Format16,0.61064,0.566788,0.662037,0.013742,8,27
+ALL,A2_pooled_mixed,1,Llama->Qwen,tfidf,TF-IDF,0.577506,0.542603,0.618916,0.017563,8,27
+ALL,A2_pooled_mixed,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.577506,0.541761,0.61405,0.017563,8,27
+ALL,A2_pooled_mixed,1,Llama->Qwen,mb_intact,ModernBERT,0.58886,0.555691,0.629217,0.019332,8,27
+ALL,A2_pooled_mixed,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.542677,0.51894,0.569114,0.02999,8,27
+ALL,A2_pooled_mixed,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.552049,0.523816,0.583825,0.025808,8,27
+ALL,A2_pooled_mixed,1,Llama->Qwen,format16,Format16,0.547186,0.518193,0.575377,0.018655,8,27
+ALL,A2_pooled_mixed,1,Qwen->Llama,tfidf,TF-IDF,0.539783,0.499069,0.576497,0.013718,8,27
+ALL,A2_pooled_mixed,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.539783,0.498569,0.579363,0.013718,8,27
+ALL,A2_pooled_mixed,1,Qwen->Llama,mb_intact,ModernBERT,0.536177,0.501962,0.570125,0.013413,8,27
+ALL,A2_pooled_mixed,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.548709,0.523372,0.5758,0.019717,8,27
+ALL,A2_pooled_mixed,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.53687,0.503333,0.569044,0.01075,8,27
+ALL,A2_pooled_mixed,1,Qwen->Llama,format16,Format16,0.528798,0.4937,0.567999,0.015234,8,27
+ALL,A2_pooled_mixed,5,Llama->Llama,tfidf,TF-IDF,0.654279,0.578939,0.731971,0.039138,8,27
+ALL,A2_pooled_mixed,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.654279,0.576518,0.735971,0.039138,8,27
+ALL,A2_pooled_mixed,5,Llama->Llama,mb_intact,ModernBERT,0.653852,0.58063,0.733559,0.037986,8,27
+ALL,A2_pooled_mixed,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.619952,0.546847,0.682576,0.037362,8,27
+ALL,A2_pooled_mixed,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.599291,0.52722,0.656362,0.058255,8,27
+ALL,A2_pooled_mixed,5,Llama->Llama,format16,Format16,0.616336,0.537535,0.702639,0.045093,8,27
+ALL,A2_pooled_mixed,5,Qwen->Qwen,tfidf,TF-IDF,0.791856,0.699241,0.861005,0.039298,8,27
+ALL,A2_pooled_mixed,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.791856,0.700446,0.860009,0.039298,8,27
+ALL,A2_pooled_mixed,5,Qwen->Qwen,mb_intact,ModernBERT,0.76824,0.684265,0.849308,0.026072,8,27
+ALL,A2_pooled_mixed,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.694459,0.620557,0.779246,0.040471,8,27
+ALL,A2_pooled_mixed,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.709579,0.620322,0.801255,0.040077,8,27
+ALL,A2_pooled_mixed,5,Qwen->Qwen,format16,Format16,0.750234,0.658091,0.83328,0.027569,8,27
+ALL,A2_pooled_mixed,5,Llama->Qwen,tfidf,TF-IDF,0.688695,0.60563,0.774913,0.050114,8,27
+ALL,A2_pooled_mixed,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.688695,0.605385,0.767165,0.050114,8,27
+ALL,A2_pooled_mixed,5,Llama->Qwen,mb_intact,ModernBERT,0.69579,0.616411,0.782233,0.040421,8,27
+ALL,A2_pooled_mixed,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.591978,0.525384,0.65662,0.056622,8,27
+ALL,A2_pooled_mixed,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.608083,0.538696,0.6795,0.054096,8,27
+ALL,A2_pooled_mixed,5,Llama->Qwen,format16,Format16,0.610651,0.531738,0.68316,0.036259,8,27
+ALL,A2_pooled_mixed,5,Qwen->Llama,tfidf,TF-IDF,0.592607,0.48909,0.683603,0.031819,8,27
+ALL,A2_pooled_mixed,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.592607,0.486337,0.687157,0.031819,8,27
+ALL,A2_pooled_mixed,5,Qwen->Llama,mb_intact,ModernBERT,0.587235,0.502596,0.664192,0.038227,8,27
+ALL,A2_pooled_mixed,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.600844,0.532229,0.673395,0.04428,8,27
+ALL,A2_pooled_mixed,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.590794,0.519324,0.665225,0.035846,8,27
+ALL,A2_pooled_mixed,5,Qwen->Llama,format16,Format16,0.568904,0.480445,0.65546,0.033377,8,27
+ALL,A2_pooled_mixed,20,Llama->Llama,tfidf,TF-IDF,0.848539,0.696056,0.934314,0.057424,8,27
+ALL,A2_pooled_mixed,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.848539,0.70756,0.93321,0.057424,8,27
+ALL,A2_pooled_mixed,20,Llama->Llama,mb_intact,ModernBERT,0.84997,0.716938,0.929026,0.065619,8,27
+ALL,A2_pooled_mixed,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.781695,0.650939,0.873453,0.080389,8,27
+ALL,A2_pooled_mixed,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.748036,0.609289,0.859415,0.120888,8,27
+ALL,A2_pooled_mixed,20,Llama->Llama,format16,Format16,0.778704,0.605969,0.899961,0.07817,8,27
+ALL,A2_pooled_mixed,20,Qwen->Qwen,tfidf,TF-IDF,0.969521,0.896033,0.990451,0.019812,8,27
+ALL,A2_pooled_mixed,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.969521,0.890591,0.989502,0.019812,8,27
+ALL,A2_pooled_mixed,20,Qwen->Qwen,mb_intact,ModernBERT,0.969706,0.90018,0.993604,0.014379,8,27
+ALL,A2_pooled_mixed,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.90445,0.796169,0.960481,0.04567,8,27
+ALL,A2_pooled_mixed,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.921803,0.811176,0.979828,0.036069,8,27
+ALL,A2_pooled_mixed,20,Qwen->Qwen,format16,Format16,0.949008,0.831327,0.985707,0.021603,8,27
+ALL,A2_pooled_mixed,20,Llama->Qwen,tfidf,TF-IDF,0.900776,0.771417,0.962454,0.065975,8,27
+ALL,A2_pooled_mixed,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.900776,0.770059,0.963055,0.065975,8,27
+ALL,A2_pooled_mixed,20,Llama->Qwen,mb_intact,ModernBERT,0.905045,0.792257,0.965714,0.047562,8,27
+ALL,A2_pooled_mixed,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.717816,0.596198,0.804052,0.123663,8,27
+ALL,A2_pooled_mixed,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.749754,0.620422,0.849542,0.108725,8,27
+ALL,A2_pooled_mixed,20,Llama->Qwen,format16,Format16,0.755833,0.618705,0.8635,0.080502,8,27
+ALL,A2_pooled_mixed,20,Qwen->Llama,tfidf,TF-IDF,0.715857,0.497363,0.860375,0.061839,8,27
+ALL,A2_pooled_mixed,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.715857,0.490364,0.8529,0.061839,8,27
+ALL,A2_pooled_mixed,20,Qwen->Llama,mb_intact,ModernBERT,0.713599,0.518146,0.848651,0.079618,8,27
+ALL,A2_pooled_mixed,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.743916,0.593286,0.844549,0.083606,8,27
+ALL,A2_pooled_mixed,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.728367,0.552249,0.840032,0.074942,8,27
+ALL,A2_pooled_mixed,20,Qwen->Llama,format16,Format16,0.671312,0.491698,0.828148,0.082174,8,27
+ALL,B_emo_vs_unst,1,Llama->Llama,tfidf,TF-IDF,0.55584,0.522089,0.600218,0.022667,8,27
+ALL,B_emo_vs_unst,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.55584,0.519959,0.597498,0.022667,8,27
+ALL,B_emo_vs_unst,1,Llama->Llama,mb_intact,ModernBERT,0.558167,0.519368,0.603773,0.022257,8,27
+ALL,B_emo_vs_unst,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.553039,0.527608,0.583841,0.018803,8,27
+ALL,B_emo_vs_unst,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.540695,0.508125,0.572959,0.029187,8,27
+ALL,B_emo_vs_unst,1,Llama->Llama,format16,Format16,0.55157,0.51083,0.596115,0.021759,8,27
+ALL,B_emo_vs_unst,1,Qwen->Qwen,tfidf,TF-IDF,0.60183,0.552251,0.653807,0.025738,8,27
+ALL,B_emo_vs_unst,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.60183,0.553171,0.653294,0.025738,8,27
+ALL,B_emo_vs_unst,1,Qwen->Qwen,mb_intact,ModernBERT,0.603545,0.556641,0.65754,0.016869,8,27
+ALL,B_emo_vs_unst,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.575124,0.536872,0.616957,0.018341,8,27
+ALL,B_emo_vs_unst,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.565511,0.525601,0.613346,0.019631,8,27
+ALL,B_emo_vs_unst,1,Qwen->Qwen,format16,Format16,0.575762,0.53384,0.621956,0.013388,8,27
+ALL,B_emo_vs_unst,1,Llama->Qwen,tfidf,TF-IDF,0.559826,0.526741,0.595643,0.011624,8,27
+ALL,B_emo_vs_unst,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.559826,0.525929,0.595776,0.011624,8,27
+ALL,B_emo_vs_unst,1,Llama->Qwen,mb_intact,ModernBERT,0.553653,0.513024,0.597222,0.02086,8,27
+ALL,B_emo_vs_unst,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.514564,0.483077,0.545225,0.037186,8,27
+ALL,B_emo_vs_unst,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.523373,0.49386,0.554041,0.024186,8,27
+ALL,B_emo_vs_unst,1,Llama->Qwen,format16,Format16,0.539154,0.514509,0.56633,0.017298,8,27
+ALL,B_emo_vs_unst,1,Qwen->Llama,tfidf,TF-IDF,0.532081,0.477721,0.588137,0.018499,8,27
+ALL,B_emo_vs_unst,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.532081,0.475064,0.58597,0.018499,8,27
+ALL,B_emo_vs_unst,1,Qwen->Llama,mb_intact,ModernBERT,0.542276,0.497402,0.589434,0.016735,8,27
+ALL,B_emo_vs_unst,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.554719,0.526403,0.591176,0.021678,8,27
+ALL,B_emo_vs_unst,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.53862,0.499076,0.57424,0.0118,8,27
+ALL,B_emo_vs_unst,1,Qwen->Llama,format16,Format16,0.530569,0.482526,0.578109,0.016379,8,27
+ALL,B_emo_vs_unst,5,Llama->Llama,tfidf,TF-IDF,0.635814,0.533691,0.732401,0.040915,8,27
+ALL,B_emo_vs_unst,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.635814,0.536699,0.73511,0.040915,8,27
+ALL,B_emo_vs_unst,5,Llama->Llama,mb_intact,ModernBERT,0.653277,0.547524,0.750575,0.045762,8,27
+ALL,B_emo_vs_unst,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.622597,0.539642,0.685189,0.043644,8,27
+ALL,B_emo_vs_unst,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.605502,0.511972,0.681864,0.069898,8,27
+ALL,B_emo_vs_unst,5,Llama->Llama,format16,Format16,0.609815,0.518591,0.709232,0.047896,8,27
+ALL,B_emo_vs_unst,5,Qwen->Qwen,tfidf,TF-IDF,0.72959,0.609269,0.812714,0.046873,8,27
+ALL,B_emo_vs_unst,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.72959,0.620569,0.815605,0.046873,8,27
+ALL,B_emo_vs_unst,5,Qwen->Qwen,mb_intact,ModernBERT,0.712638,0.613243,0.815752,0.029138,8,27
+ALL,B_emo_vs_unst,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.654128,0.580581,0.739176,0.042572,8,27
+ALL,B_emo_vs_unst,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.642924,0.550689,0.737571,0.041338,8,27
+ALL,B_emo_vs_unst,5,Qwen->Qwen,format16,Format16,0.683262,0.574581,0.772629,0.029188,8,27
+ALL,B_emo_vs_unst,5,Llama->Qwen,tfidf,TF-IDF,0.647885,0.559247,0.745451,0.037867,8,27
+ALL,B_emo_vs_unst,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.647885,0.551649,0.742614,0.037867,8,27
+ALL,B_emo_vs_unst,5,Llama->Qwen,mb_intact,ModernBERT,0.619078,0.519342,0.721521,0.042349,8,27
+ALL,B_emo_vs_unst,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.531526,0.453841,0.605582,0.066635,8,27
+ALL,B_emo_vs_unst,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.554739,0.480699,0.625386,0.052097,8,27
+ALL,B_emo_vs_unst,5,Llama->Qwen,format16,Format16,0.592927,0.518883,0.655369,0.031909,8,27
+ALL,B_emo_vs_unst,5,Qwen->Llama,tfidf,TF-IDF,0.575335,0.422725,0.694556,0.04277,8,27
+ALL,B_emo_vs_unst,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.575335,0.433986,0.702375,0.04277,8,27
+ALL,B_emo_vs_unst,5,Qwen->Llama,mb_intact,ModernBERT,0.603616,0.50159,0.700261,0.04819,8,27
+ALL,B_emo_vs_unst,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.612638,0.533135,0.693236,0.055159,8,27
+ALL,B_emo_vs_unst,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.600875,0.507571,0.689327,0.044219,8,27
+ALL,B_emo_vs_unst,5,Qwen->Llama,format16,Format16,0.566626,0.462226,0.677353,0.035217,8,27
+ALL,B_emo_vs_unst,20,Llama->Llama,tfidf,TF-IDF,0.827643,0.625549,0.945506,0.071864,8,27
+ALL,B_emo_vs_unst,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.827643,0.632081,0.945755,0.071864,8,27
+ALL,B_emo_vs_unst,20,Llama->Llama,mb_intact,ModernBERT,0.859302,0.657658,0.953871,0.073546,8,27
+ALL,B_emo_vs_unst,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.78906,0.638484,0.896961,0.083584,8,27
+ALL,B_emo_vs_unst,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.755891,0.570343,0.882937,0.139531,8,27
+ALL,B_emo_vs_unst,20,Llama->Llama,format16,Format16,0.77113,0.569626,0.910966,0.094409,8,27
+ALL,B_emo_vs_unst,20,Qwen->Qwen,tfidf,TF-IDF,0.91925,0.771519,0.974901,0.050529,8,27
+ALL,B_emo_vs_unst,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.91925,0.760426,0.973162,0.050529,8,27
+ALL,B_emo_vs_unst,20,Qwen->Qwen,mb_intact,ModernBERT,0.926934,0.797561,0.983351,0.025173,8,27
+ALL,B_emo_vs_unst,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.854078,0.720318,0.933263,0.069631,8,27
+ALL,B_emo_vs_unst,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.830224,0.630109,0.937614,0.068481,8,27
+ALL,B_emo_vs_unst,20,Qwen->Qwen,format16,Format16,0.88205,0.712934,0.959966,0.036519,8,27
+ALL,B_emo_vs_unst,20,Llama->Qwen,tfidf,TF-IDF,0.852008,0.670595,0.946235,0.072298,8,27
+ALL,B_emo_vs_unst,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.852008,0.68882,0.944116,0.072298,8,27
+ALL,B_emo_vs_unst,20,Llama->Qwen,mb_intact,ModernBERT,0.787216,0.563908,0.911804,0.076287,8,27
+ALL,B_emo_vs_unst,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.570029,0.419803,0.713767,0.165955,8,27
+ALL,B_emo_vs_unst,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.634761,0.477619,0.765265,0.134857,8,27
+ALL,B_emo_vs_unst,20,Llama->Qwen,format16,Format16,0.716141,0.593552,0.830054,0.074362,8,27
+ALL,B_emo_vs_unst,20,Qwen->Llama,tfidf,TF-IDF,0.672863,0.340104,0.893049,0.093285,8,27
+ALL,B_emo_vs_unst,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.672863,0.349629,0.905533,0.093285,8,27
+ALL,B_emo_vs_unst,20,Qwen->Llama,mb_intact,ModernBERT,0.754583,0.507588,0.905854,0.094226,8,27
+ALL,B_emo_vs_unst,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.775837,0.590213,0.889428,0.096248,8,27
+ALL,B_emo_vs_unst,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.760672,0.54214,0.902861,0.074611,8,27
+ALL,B_emo_vs_unst,20,Qwen->Llama,format16,Format16,0.667403,0.393025,0.877622,0.086412,8,27
+ALL,C_emo_vs_rand,1,Llama->Llama,tfidf,TF-IDF,0.577491,0.534832,0.623978,0.024212,8,27
+ALL,C_emo_vs_rand,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.577491,0.535518,0.624143,0.024212,8,27
+ALL,C_emo_vs_rand,1,Llama->Llama,mb_intact,ModernBERT,0.563267,0.528625,0.607074,0.02223,8,27
+ALL,C_emo_vs_rand,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.54549,0.510475,0.580743,0.018754,8,27
+ALL,C_emo_vs_rand,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.535714,0.505038,0.567065,0.018896,8,27
+ALL,C_emo_vs_rand,1,Llama->Llama,format16,Format16,0.554666,0.517516,0.596647,0.023197,8,27
+ALL,C_emo_vs_rand,1,Qwen->Qwen,tfidf,TF-IDF,0.665016,0.602688,0.724767,0.024568,8,27
+ALL,C_emo_vs_rand,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.665016,0.603302,0.727547,0.024568,8,27
+ALL,C_emo_vs_rand,1,Qwen->Qwen,mb_intact,ModernBERT,0.660022,0.60956,0.717242,0.018115,8,27
+ALL,C_emo_vs_rand,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.61065,0.56386,0.663665,0.021053,8,27
+ALL,C_emo_vs_rand,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.627309,0.576431,0.683094,0.020805,8,27
+ALL,C_emo_vs_rand,1,Qwen->Qwen,format16,Format16,0.645517,0.587523,0.714928,0.015271,8,27
+ALL,C_emo_vs_rand,1,Llama->Qwen,tfidf,TF-IDF,0.595186,0.54844,0.642587,0.024535,8,27
+ALL,C_emo_vs_rand,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.595186,0.550766,0.645668,0.024535,8,27
+ALL,C_emo_vs_rand,1,Llama->Qwen,mb_intact,ModernBERT,0.624068,0.570293,0.687996,0.020105,8,27
+ALL,C_emo_vs_rand,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.570789,0.534955,0.609753,0.025403,8,27
+ALL,C_emo_vs_rand,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.580724,0.536379,0.625885,0.029167,8,27
+ALL,C_emo_vs_rand,1,Llama->Qwen,format16,Format16,0.555218,0.50832,0.606177,0.023076,8,27
+ALL,C_emo_vs_rand,1,Qwen->Llama,tfidf,TF-IDF,0.547484,0.500305,0.590795,0.011729,8,27
+ALL,C_emo_vs_rand,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.547484,0.502969,0.591261,0.011729,8,27
+ALL,C_emo_vs_rand,1,Qwen->Llama,mb_intact,ModernBERT,0.530078,0.496743,0.566264,0.012789,8,27
+ALL,C_emo_vs_rand,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.542699,0.51328,0.57296,0.021128,8,27
+ALL,C_emo_vs_rand,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.535119,0.499249,0.574078,0.013462,8,27
+ALL,C_emo_vs_rand,1,Qwen->Llama,format16,Format16,0.527028,0.486652,0.566735,0.014458,8,27
+ALL,C_emo_vs_rand,5,Llama->Llama,tfidf,TF-IDF,0.676345,0.568305,0.769856,0.047185,8,27
+ALL,C_emo_vs_rand,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.676345,0.573215,0.777902,0.047185,8,27
+ALL,C_emo_vs_rand,5,Llama->Llama,mb_intact,ModernBERT,0.65737,0.56115,0.739688,0.038694,8,27
+ALL,C_emo_vs_rand,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.620788,0.528578,0.699192,0.04003,8,27
+ALL,C_emo_vs_rand,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.59499,0.511488,0.666162,0.051615,8,27
+ALL,C_emo_vs_rand,5,Llama->Llama,format16,Format16,0.62714,0.54655,0.715904,0.04457,8,27
+ALL,C_emo_vs_rand,5,Qwen->Qwen,tfidf,TF-IDF,0.849617,0.742639,0.919956,0.032689,8,27
+ALL,C_emo_vs_rand,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.849617,0.739949,0.916758,0.032689,8,27
+ALL,C_emo_vs_rand,5,Qwen->Qwen,mb_intact,ModernBERT,0.821012,0.72418,0.903523,0.03068,8,27
+ALL,C_emo_vs_rand,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.731834,0.639563,0.820901,0.041186,8,27
+ALL,C_emo_vs_rand,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.773496,0.660447,0.875472,0.041867,8,27
+ALL,C_emo_vs_rand,5,Qwen->Qwen,format16,Format16,0.815026,0.687613,0.907515,0.027624,8,27
+ALL,C_emo_vs_rand,5,Llama->Qwen,tfidf,TF-IDF,0.729787,0.623135,0.818874,0.060929,8,27
+ALL,C_emo_vs_rand,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.729787,0.632244,0.816085,0.060929,8,27
+ALL,C_emo_vs_rand,5,Llama->Qwen,mb_intact,ModernBERT,0.77061,0.661422,0.866501,0.037978,8,27
+ALL,C_emo_vs_rand,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.652213,0.561019,0.732682,0.047153,8,27
+ALL,C_emo_vs_rand,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.660831,0.568804,0.765686,0.066723,8,27
+ALL,C_emo_vs_rand,5,Llama->Qwen,format16,Format16,0.63239,0.526014,0.732306,0.045877,8,27
+ALL,C_emo_vs_rand,5,Qwen->Llama,tfidf,TF-IDF,0.616062,0.50658,0.707254,0.027635,8,27
+ALL,C_emo_vs_rand,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.616062,0.50798,0.708615,0.027635,8,27
+ALL,C_emo_vs_rand,5,Qwen->Llama,mb_intact,ModernBERT,0.574948,0.472219,0.663619,0.039597,8,27
+ALL,C_emo_vs_rand,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.593178,0.512096,0.672944,0.047699,8,27
+ALL,C_emo_vs_rand,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.583149,0.487744,0.672405,0.04116,8,27
+ALL,C_emo_vs_rand,5,Qwen->Llama,format16,Format16,0.574228,0.493919,0.662655,0.032941,8,27
+ALL,C_emo_vs_rand,20,Llama->Llama,tfidf,TF-IDF,0.878156,0.694141,0.961314,0.04933,8,27
+ALL,C_emo_vs_rand,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.878156,0.693525,0.962285,0.04933,8,27
+ALL,C_emo_vs_rand,20,Llama->Llama,mb_intact,ModernBERT,0.854258,0.666151,0.947561,0.058276,8,27
+ALL,C_emo_vs_rand,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.78177,0.614479,0.887094,0.084678,8,27
+ALL,C_emo_vs_rand,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.737792,0.577893,0.846104,0.11229,8,27
+ALL,C_emo_vs_rand,20,Llama->Llama,format16,Format16,0.795641,0.634123,0.906119,0.070419,8,27
+ALL,C_emo_vs_rand,20,Qwen->Qwen,tfidf,TF-IDF,0.992671,0.938731,0.999301,0.005616,8,27
+ALL,C_emo_vs_rand,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.992671,0.937841,0.9996,0.005616,8,27
+ALL,C_emo_vs_rand,20,Qwen->Qwen,mb_intact,ModernBERT,0.989807,0.939324,0.998951,0.011648,8,27
+ALL,C_emo_vs_rand,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.942937,0.825049,0.982208,0.032964,8,27
+ALL,C_emo_vs_rand,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.974188,0.863028,0.996455,0.017248,8,27
+ALL,C_emo_vs_rand,20,Qwen->Qwen,format16,Format16,0.985999,0.892194,0.998751,0.009565,8,27
+ALL,C_emo_vs_rand,20,Llama->Qwen,tfidf,TF-IDF,0.939555,0.823453,0.984812,0.051523,8,27
+ALL,C_emo_vs_rand,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.939555,0.79625,0.986005,0.051523,8,27
+ALL,C_emo_vs_rand,20,Llama->Qwen,mb_intact,ModernBERT,0.971765,0.862465,0.997601,0.021999,8,27
+ALL,C_emo_vs_rand,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.839457,0.692824,0.926781,0.093781,8,27
+ALL,C_emo_vs_rand,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.841849,0.656389,0.944162,0.090031,8,27
+ALL,C_emo_vs_rand,20,Llama->Qwen,format16,Format16,0.795776,0.583353,0.921869,0.089413,8,27
+ALL,C_emo_vs_rand,20,Qwen->Llama,tfidf,TF-IDF,0.765248,0.54385,0.892764,0.042283,8,27
+ALL,C_emo_vs_rand,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.765248,0.533151,0.895116,0.042283,8,27
+ALL,C_emo_vs_rand,20,Qwen->Llama,mb_intact,ModernBERT,0.682097,0.4791,0.82986,0.076099,8,27
+ALL,C_emo_vs_rand,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.721915,0.534699,0.844095,0.086367,8,27
+ALL,C_emo_vs_rand,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.702863,0.499603,0.847263,0.087298,8,27
+ALL,C_emo_vs_rand,20,Qwen->Llama,format16,Format16,0.682247,0.493297,0.829035,0.080319,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Llama,tfidf,TF-IDF,0.478362,0.428806,0.527751,0.012868,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.478362,0.424752,0.526296,0.012868,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Llama,mb_intact,ModernBERT,0.495923,0.443832,0.547004,0.011189,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.504502,0.466453,0.540579,0.011943,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.50378,0.463674,0.536302,0.019683,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Llama,format16,Format16,0.49543,0.457623,0.532213,0.009061,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Qwen,tfidf,TF-IDF,0.437757,0.369486,0.499819,0.014707,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.437757,0.373286,0.50262,0.014707,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Qwen,mb_intact,ModernBERT,0.444921,0.387135,0.500188,0.018687,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.464195,0.421037,0.50656,0.014998,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.436996,0.380197,0.498326,0.015966,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Qwen,format16,Format16,0.428573,0.360691,0.493563,0.00843,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Qwen,tfidf,TF-IDF,0.467475,0.422701,0.513887,0.015166,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.467475,0.423073,0.512594,0.015166,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Qwen,mb_intact,ModernBERT,0.431274,0.364048,0.499516,0.013068,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.444519,0.395811,0.490089,0.018675,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.443946,0.393292,0.489048,0.015302,8,27
+ALL,D_rand_vs_unst_diag,1,Llama->Qwen,format16,Format16,0.484214,0.427249,0.528839,0.019514,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Llama,tfidf,TF-IDF,0.485591,0.424157,0.546656,0.016631,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.485591,0.421295,0.543557,0.016631,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Llama,mb_intact,ModernBERT,0.512074,0.473554,0.549248,0.013847,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.510889,0.480675,0.543778,0.014891,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.504955,0.458689,0.546653,0.013006,8,27
+ALL,D_rand_vs_unst_diag,1,Qwen->Llama,format16,Format16,0.501497,0.458478,0.54726,0.002796,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Llama,tfidf,TF-IDF,0.452391,0.328747,0.577319,0.026124,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.452391,0.324225,0.575194,0.026124,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Llama,mb_intact,ModernBERT,0.498354,0.373274,0.636161,0.032343,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.508664,0.403397,0.597272,0.031578,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.517063,0.414223,0.594143,0.043979,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Llama,format16,Format16,0.476543,0.397334,0.572059,0.023642,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Qwen,tfidf,TF-IDF,0.350414,0.209461,0.485206,0.027376,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.350414,0.203285,0.485553,0.027376,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Qwen,mb_intact,ModernBERT,0.366845,0.244938,0.496449,0.051158,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.414985,0.320444,0.505546,0.0378,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.352572,0.23513,0.489329,0.034988,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Qwen,format16,Format16,0.344827,0.214806,0.491345,0.010912,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Qwen,tfidf,TF-IDF,0.418809,0.307889,0.525881,0.038454,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.418809,0.309739,0.524411,0.038454,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Qwen,mb_intact,ModernBERT,0.336317,0.204964,0.486877,0.031026,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.382811,0.268828,0.483213,0.037454,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.397489,0.2806,0.508083,0.048541,8,27
+ALL,D_rand_vs_unst_diag,5,Llama->Qwen,format16,Format16,0.458761,0.357741,0.561974,0.043265,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Llama,tfidf,TF-IDF,0.4567,0.306883,0.597184,0.031281,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.4567,0.298569,0.599501,0.031281,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Llama,mb_intact,ModernBERT,0.531398,0.426123,0.627485,0.033354,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.519357,0.441649,0.600583,0.040289,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.523719,0.413197,0.624358,0.031305,8,27
+ALL,D_rand_vs_unst_diag,5,Qwen->Llama,format16,Format16,0.489103,0.393393,0.598106,0.008027,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Llama,tfidf,TF-IDF,0.377745,0.132178,0.688631,0.072575,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.377745,0.13434,0.682009,0.072575,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Llama,mb_intact,ModernBERT,0.487558,0.194776,0.806914,0.07369,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.498627,0.288241,0.719966,0.072652,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.531566,0.321069,0.725992,0.111907,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Llama,format16,Format16,0.44262,0.268578,0.655876,0.056044,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Qwen,tfidf,TF-IDF,0.162539,0.0263,0.467746,0.042247,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.162539,0.02869,0.453757,0.042247,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Qwen,mb_intact,ModernBERT,0.182969,0.05284,0.476749,0.100315,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.287524,0.125948,0.490751,0.090982,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.154398,0.035432,0.432753,0.063713,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Qwen,format16,Format16,0.153127,0.026943,0.498909,0.020761,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Qwen,tfidf,TF-IDF,0.286632,0.108093,0.555145,0.07496,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.286632,0.10181,0.553329,0.07496,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Qwen,mb_intact,ModernBERT,0.12928,0.015098,0.449032,0.035749,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.201643,0.069871,0.428416,0.073098,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.252337,0.087022,0.504621,0.114225,8,27
+ALL,D_rand_vs_unst_diag,20,Llama->Qwen,format16,Format16,0.389755,0.171546,0.640358,0.09768,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Llama,tfidf,TF-IDF,0.383731,0.091199,0.717479,0.064882,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.383731,0.101487,0.702572,0.064882,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Llama,mb_intact,ModernBERT,0.572802,0.308325,0.814374,0.085804,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.549159,0.338964,0.722821,0.096311,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.560206,0.284242,0.797849,0.068273,8,27
+ALL,D_rand_vs_unst_diag,20,Qwen->Llama,format16,Format16,0.471326,0.229595,0.706838,0.020351,8,27
+M0,A1_pooled_homog,1,Llama->Llama,tfidf,TF-IDF,0.546788,0.51104,0.586573,0.025345,8,27
+M0,A1_pooled_homog,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.546788,0.511267,0.590809,0.025345,8,27
+M0,A1_pooled_homog,1,Llama->Llama,mb_intact,ModernBERT,0.547547,0.514915,0.580126,0.019037,8,27
+M0,A1_pooled_homog,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.537935,0.510094,0.568287,0.019555,8,27
+M0,A1_pooled_homog,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.528755,0.501339,0.558953,0.01822,8,27
+M0,A1_pooled_homog,1,Llama->Llama,format16,Format16,0.534344,0.492209,0.579099,0.020604,8,27
+M0,A1_pooled_homog,1,Qwen->Qwen,tfidf,TF-IDF,0.623514,0.575219,0.670871,0.024217,8,27
+M0,A1_pooled_homog,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.623514,0.581831,0.667725,0.024217,8,27
+M0,A1_pooled_homog,1,Qwen->Qwen,mb_intact,ModernBERT,0.625649,0.583629,0.675794,0.015136,8,27
+M0,A1_pooled_homog,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.586406,0.552255,0.629385,0.017355,8,27
+M0,A1_pooled_homog,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.591804,0.551879,0.639855,0.018471,8,27
+M0,A1_pooled_homog,1,Qwen->Qwen,format16,Format16,0.605093,0.561972,0.651777,0.016583,8,27
+M0,A1_pooled_homog,1,Llama->Qwen,tfidf,TF-IDF,0.578643,0.544738,0.616771,0.020234,8,27
+M0,A1_pooled_homog,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.578643,0.543879,0.614673,0.020234,8,27
+M0,A1_pooled_homog,1,Llama->Qwen,mb_intact,ModernBERT,0.58471,0.551959,0.625091,0.019446,8,27
+M0,A1_pooled_homog,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.544242,0.518756,0.575868,0.032621,8,27
+M0,A1_pooled_homog,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.557776,0.529022,0.593793,0.029316,8,27
+M0,A1_pooled_homog,1,Llama->Qwen,format16,Format16,0.552027,0.522797,0.585191,0.022619,8,27
+M0,A1_pooled_homog,1,Qwen->Llama,tfidf,TF-IDF,0.530545,0.485689,0.577631,0.012815,8,27
+M0,A1_pooled_homog,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.530545,0.486865,0.578318,0.012815,8,27
+M0,A1_pooled_homog,1,Qwen->Llama,mb_intact,ModernBERT,0.531286,0.495515,0.572151,0.015164,8,27
+M0,A1_pooled_homog,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.545422,0.515663,0.575835,0.018086,8,27
+M0,A1_pooled_homog,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.529736,0.496984,0.564533,0.015651,8,27
+M0,A1_pooled_homog,1,Qwen->Llama,format16,Format16,0.514333,0.471124,0.558367,0.020405,8,27
+M0,A1_pooled_homog,5,Llama->Llama,tfidf,TF-IDF,0.641019,0.557499,0.717601,0.045155,8,27
+M0,A1_pooled_homog,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.641019,0.553896,0.711904,0.045155,8,27
+M0,A1_pooled_homog,5,Llama->Llama,mb_intact,ModernBERT,0.632514,0.546551,0.715911,0.037109,8,27
+M0,A1_pooled_homog,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.601338,0.523993,0.664339,0.035274,8,27
+M0,A1_pooled_homog,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.576781,0.500891,0.6525,0.047926,8,27
+M0,A1_pooled_homog,5,Llama->Llama,format16,Format16,0.589993,0.492895,0.695444,0.045754,8,27
+M0,A1_pooled_homog,5,Qwen->Qwen,tfidf,TF-IDF,0.740579,0.647342,0.818067,0.043495,8,27
+M0,A1_pooled_homog,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.740579,0.633091,0.820806,0.043495,8,27
+M0,A1_pooled_homog,5,Qwen->Qwen,mb_intact,ModernBERT,0.738846,0.654944,0.823216,0.020194,8,27
+M0,A1_pooled_homog,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.671374,0.592891,0.753539,0.036379,8,27
+M0,A1_pooled_homog,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.687509,0.600756,0.773011,0.035995,8,27
+M0,A1_pooled_homog,5,Qwen->Qwen,format16,Format16,0.737111,0.628449,0.827662,0.037381,8,27
+M0,A1_pooled_homog,5,Llama->Qwen,tfidf,TF-IDF,0.67256,0.582144,0.758371,0.050774,8,27
+M0,A1_pooled_homog,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.67256,0.586949,0.752089,0.050774,8,27
+M0,A1_pooled_homog,5,Llama->Qwen,mb_intact,ModernBERT,0.664233,0.593985,0.746283,0.044063,8,27
+M0,A1_pooled_homog,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.576372,0.513244,0.653381,0.061135,8,27
+M0,A1_pooled_homog,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.611144,0.536272,0.694851,0.048584,8,27
+M0,A1_pooled_homog,5,Llama->Qwen,format16,Format16,0.615841,0.528011,0.699101,0.037657,8,27
+M0,A1_pooled_homog,5,Qwen->Llama,tfidf,TF-IDF,0.585423,0.476531,0.687274,0.024146,8,27
+M0,A1_pooled_homog,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.585423,0.476224,0.68564,0.024146,8,27
+M0,A1_pooled_homog,5,Qwen->Llama,mb_intact,ModernBERT,0.587267,0.487067,0.672036,0.028878,8,27
+M0,A1_pooled_homog,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.605422,0.526035,0.686511,0.037664,8,27
+M0,A1_pooled_homog,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.582402,0.500444,0.660129,0.038003,8,27
+M0,A1_pooled_homog,5,Qwen->Llama,format16,Format16,0.544925,0.444493,0.6466,0.036676,8,27
+M0,A1_pooled_homog,20,Llama->Llama,tfidf,TF-IDF,0.831748,0.667784,0.915122,0.067391,8,27
+M0,A1_pooled_homog,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.831748,0.646266,0.913758,0.067391,8,27
+M0,A1_pooled_homog,20,Llama->Llama,mb_intact,ModernBERT,0.8178,0.63533,0.916979,0.077872,8,27
+M0,A1_pooled_homog,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.746088,0.603996,0.851231,0.076275,8,27
+M0,A1_pooled_homog,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.702381,0.537836,0.820163,0.111814,8,27
+M0,A1_pooled_homog,20,Llama->Llama,format16,Format16,0.73199,0.515487,0.880628,0.095999,8,27
+M0,A1_pooled_homog,20,Qwen->Qwen,tfidf,TF-IDF,0.922279,0.812233,0.967761,0.047334,8,27
+M0,A1_pooled_homog,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.922279,0.806146,0.971056,0.047334,8,27
+M0,A1_pooled_homog,20,Qwen->Qwen,mb_intact,ModernBERT,0.940809,0.851789,0.981232,0.023263,8,27
+M0,A1_pooled_homog,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.875115,0.748859,0.942503,0.047611,8,27
+M0,A1_pooled_homog,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.87977,0.730139,0.95705,0.048739,8,27
+M0,A1_pooled_homog,20,Qwen->Qwen,format16,Format16,0.938496,0.8107,0.986953,0.034773,8,27
+M0,A1_pooled_homog,20,Llama->Qwen,tfidf,TF-IDF,0.880088,0.734328,0.958301,0.0775,8,27
+M0,A1_pooled_homog,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.880088,0.740496,0.958406,0.0775,8,27
+M0,A1_pooled_homog,20,Llama->Qwen,mb_intact,ModernBERT,0.842073,0.732123,0.928956,0.061085,8,27
+M0,A1_pooled_homog,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.68224,0.550361,0.787631,0.134474,8,27
+M0,A1_pooled_homog,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.758038,0.615599,0.864482,0.097832,8,27
+M0,A1_pooled_homog,20,Llama->Qwen,format16,Format16,0.770777,0.582166,0.910664,0.080152,8,27
+M0,A1_pooled_homog,20,Qwen->Llama,tfidf,TF-IDF,0.71107,0.450437,0.874602,0.044727,8,27
+M0,A1_pooled_homog,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.71107,0.478597,0.888593,0.044727,8,27
+M0,A1_pooled_homog,20,Qwen->Llama,mb_intact,ModernBERT,0.721346,0.499684,0.854734,0.069188,8,27
+M0,A1_pooled_homog,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.756818,0.594809,0.858783,0.084112,8,27
+M0,A1_pooled_homog,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.719229,0.533506,0.841472,0.103033,8,27
+M0,A1_pooled_homog,20,Qwen->Llama,format16,Format16,0.619974,0.395716,0.811485,0.110666,8,27
+M0,A2_pooled_mixed,1,Llama->Llama,tfidf,TF-IDF,0.546788,0.51153,0.586383,0.025345,8,27
+M0,A2_pooled_mixed,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.546788,0.508378,0.585535,0.025345,8,27
+M0,A2_pooled_mixed,1,Llama->Llama,mb_intact,ModernBERT,0.547547,0.518804,0.583501,0.019037,8,27
+M0,A2_pooled_mixed,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.537935,0.509918,0.567158,0.019555,8,27
+M0,A2_pooled_mixed,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.528755,0.500147,0.559321,0.01822,8,27
+M0,A2_pooled_mixed,1,Llama->Llama,format16,Format16,0.534344,0.49303,0.581587,0.020604,8,27
+M0,A2_pooled_mixed,1,Qwen->Qwen,tfidf,TF-IDF,0.623514,0.581196,0.670173,0.024217,8,27
+M0,A2_pooled_mixed,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.623514,0.576482,0.667423,0.024217,8,27
+M0,A2_pooled_mixed,1,Qwen->Qwen,mb_intact,ModernBERT,0.625649,0.586599,0.668441,0.015136,8,27
+M0,A2_pooled_mixed,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.586406,0.552237,0.633718,0.017355,8,27
+M0,A2_pooled_mixed,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.591804,0.555339,0.637408,0.018471,8,27
+M0,A2_pooled_mixed,1,Qwen->Qwen,format16,Format16,0.605093,0.560007,0.655733,0.016583,8,27
+M0,A2_pooled_mixed,1,Llama->Qwen,tfidf,TF-IDF,0.578643,0.544891,0.614683,0.020234,8,27
+M0,A2_pooled_mixed,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.578643,0.546263,0.615961,0.020234,8,27
+M0,A2_pooled_mixed,1,Llama->Qwen,mb_intact,ModernBERT,0.58471,0.550508,0.623216,0.019446,8,27
+M0,A2_pooled_mixed,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.544242,0.517713,0.572108,0.032621,8,27
+M0,A2_pooled_mixed,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.557776,0.529486,0.595783,0.029316,8,27
+M0,A2_pooled_mixed,1,Llama->Qwen,format16,Format16,0.552027,0.519906,0.585633,0.022619,8,27
+M0,A2_pooled_mixed,1,Qwen->Llama,tfidf,TF-IDF,0.530545,0.491399,0.576546,0.012815,8,27
+M0,A2_pooled_mixed,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.530545,0.489968,0.578922,0.012815,8,27
+M0,A2_pooled_mixed,1,Qwen->Llama,mb_intact,ModernBERT,0.531286,0.498743,0.570623,0.015164,8,27
+M0,A2_pooled_mixed,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.545422,0.517355,0.577639,0.018086,8,27
+M0,A2_pooled_mixed,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.529736,0.496377,0.559879,0.015651,8,27
+M0,A2_pooled_mixed,1,Qwen->Llama,format16,Format16,0.514333,0.472538,0.557788,0.020405,8,27
+M0,A2_pooled_mixed,5,Llama->Llama,tfidf,TF-IDF,0.641909,0.55677,0.721411,0.045473,8,27
+M0,A2_pooled_mixed,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.641909,0.558097,0.717935,0.045473,8,27
+M0,A2_pooled_mixed,5,Llama->Llama,mb_intact,ModernBERT,0.632241,0.542183,0.715087,0.03586,8,27
+M0,A2_pooled_mixed,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.598678,0.524892,0.666632,0.03304,8,27
+M0,A2_pooled_mixed,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.577834,0.497526,0.649551,0.044969,8,27
+M0,A2_pooled_mixed,5,Llama->Llama,format16,Format16,0.590737,0.495691,0.692564,0.045717,8,27
+M0,A2_pooled_mixed,5,Qwen->Qwen,tfidf,TF-IDF,0.738492,0.634723,0.826851,0.04725,8,27
+M0,A2_pooled_mixed,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.738492,0.6356,0.82291,0.04725,8,27
+M0,A2_pooled_mixed,5,Qwen->Qwen,mb_intact,ModernBERT,0.730009,0.649156,0.822843,0.020636,8,27
+M0,A2_pooled_mixed,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.659375,0.59517,0.736914,0.033221,8,27
+M0,A2_pooled_mixed,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.679001,0.589974,0.768262,0.03264,8,27
+M0,A2_pooled_mixed,5,Qwen->Qwen,format16,Format16,0.732545,0.628235,0.822601,0.039301,8,27
+M0,A2_pooled_mixed,5,Llama->Qwen,tfidf,TF-IDF,0.680411,0.588038,0.769384,0.055444,8,27
+M0,A2_pooled_mixed,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.680411,0.589025,0.763829,0.055444,8,27
+M0,A2_pooled_mixed,5,Llama->Qwen,mb_intact,ModernBERT,0.663031,0.584846,0.742709,0.04756,8,27
+M0,A2_pooled_mixed,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.570324,0.500015,0.640425,0.069161,8,27
+M0,A2_pooled_mixed,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.608343,0.531768,0.683587,0.052874,8,27
+M0,A2_pooled_mixed,5,Llama->Qwen,format16,Format16,0.632518,0.53115,0.747358,0.04047,8,27
+M0,A2_pooled_mixed,5,Qwen->Llama,tfidf,TF-IDF,0.585471,0.474495,0.689801,0.026029,8,27
+M0,A2_pooled_mixed,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.585471,0.474108,0.690853,0.026029,8,27
+M0,A2_pooled_mixed,5,Qwen->Llama,mb_intact,ModernBERT,0.583425,0.491523,0.675176,0.031599,8,27
+M0,A2_pooled_mixed,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.60334,0.52412,0.67781,0.037305,8,27
+M0,A2_pooled_mixed,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.579451,0.496647,0.667666,0.041659,8,27
+M0,A2_pooled_mixed,5,Qwen->Llama,format16,Format16,0.543758,0.453194,0.640061,0.039813,8,27
+M0,A2_pooled_mixed,20,Llama->Llama,tfidf,TF-IDF,0.823304,0.659026,0.912665,0.069064,8,27
+M0,A2_pooled_mixed,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.823304,0.661974,0.92126,0.069064,8,27
+M0,A2_pooled_mixed,20,Llama->Llama,mb_intact,ModernBERT,0.809837,0.638935,0.91671,0.077711,8,27
+M0,A2_pooled_mixed,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.744299,0.598566,0.847261,0.078523,8,27
+M0,A2_pooled_mixed,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.70176,0.53113,0.823709,0.113677,8,27
+M0,A2_pooled_mixed,20,Llama->Llama,format16,Format16,0.72998,0.518365,0.884009,0.096455,8,27
+M0,A2_pooled_mixed,20,Qwen->Qwen,tfidf,TF-IDF,0.938938,0.809826,0.981753,0.038445,8,27
+M0,A2_pooled_mixed,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.938938,0.809289,0.982901,0.038445,8,27
+M0,A2_pooled_mixed,20,Qwen->Qwen,mb_intact,ModernBERT,0.952557,0.865706,0.988,0.018479,8,27
+M0,A2_pooled_mixed,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.871678,0.751971,0.940101,0.04829,8,27
+M0,A2_pooled_mixed,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.892414,0.743441,0.960706,0.049328,8,27
+M0,A2_pooled_mixed,20,Qwen->Qwen,format16,Format16,0.945026,0.810596,0.9894,0.030876,8,27
+M0,A2_pooled_mixed,20,Llama->Qwen,tfidf,TF-IDF,0.895357,0.741119,0.970354,0.077101,8,27
+M0,A2_pooled_mixed,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.895357,0.75533,0.970806,0.077101,8,27
+M0,A2_pooled_mixed,20,Llama->Qwen,mb_intact,ModernBERT,0.865312,0.742897,0.940702,0.063438,8,27
+M0,A2_pooled_mixed,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.673465,0.544479,0.784207,0.159082,8,27
+M0,A2_pooled_mixed,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.760633,0.617934,0.864128,0.11714,8,27
+M0,A2_pooled_mixed,20,Llama->Qwen,format16,Format16,0.808325,0.587247,0.959265,0.069593,8,27
+M0,A2_pooled_mixed,20,Qwen->Llama,tfidf,TF-IDF,0.709128,0.451917,0.885555,0.049113,8,27
+M0,A2_pooled_mixed,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.709128,0.449828,0.884484,0.049113,8,27
+M0,A2_pooled_mixed,20,Qwen->Llama,mb_intact,ModernBERT,0.719676,0.490346,0.860981,0.074717,8,27
+M0,A2_pooled_mixed,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.757903,0.586236,0.858278,0.085983,8,27
+M0,A2_pooled_mixed,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.716936,0.521844,0.842451,0.102811,8,27
+M0,A2_pooled_mixed,20,Qwen->Llama,format16,Format16,0.615865,0.401028,0.807446,0.111544,8,27
+M0,B_emo_vs_unst,1,Llama->Llama,tfidf,TF-IDF,0.537285,0.505517,0.576325,0.02606,8,27
+M0,B_emo_vs_unst,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.537285,0.507993,0.578069,0.02606,8,27
+M0,B_emo_vs_unst,1,Llama->Llama,mb_intact,ModernBERT,0.547044,0.508416,0.595231,0.02151,8,27
+M0,B_emo_vs_unst,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.543342,0.514625,0.578833,0.022363,8,27
+M0,B_emo_vs_unst,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.531726,0.495216,0.568889,0.02684,8,27
+M0,B_emo_vs_unst,1,Llama->Llama,format16,Format16,0.536758,0.491959,0.587753,0.022228,8,27
+M0,B_emo_vs_unst,1,Qwen->Qwen,tfidf,TF-IDF,0.588909,0.540282,0.638116,0.02736,8,27
+M0,B_emo_vs_unst,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.588909,0.544238,0.633651,0.02736,8,27
+M0,B_emo_vs_unst,1,Qwen->Qwen,mb_intact,ModernBERT,0.594236,0.557564,0.642824,0.020466,8,27
+M0,B_emo_vs_unst,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.567298,0.534343,0.606769,0.016169,8,27
+M0,B_emo_vs_unst,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.559828,0.519701,0.605104,0.019345,8,27
+M0,B_emo_vs_unst,1,Qwen->Qwen,format16,Format16,0.572475,0.527693,0.624081,0.016678,8,27
+M0,B_emo_vs_unst,1,Llama->Qwen,tfidf,TF-IDF,0.563838,0.529023,0.600856,0.015261,8,27
+M0,B_emo_vs_unst,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.563838,0.530053,0.603349,0.015261,8,27
+M0,B_emo_vs_unst,1,Llama->Qwen,mb_intact,ModernBERT,0.544789,0.508529,0.589021,0.019857,8,27
+M0,B_emo_vs_unst,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.515574,0.482753,0.549725,0.042207,8,27
+M0,B_emo_vs_unst,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.529323,0.499381,0.565595,0.029391,8,27
+M0,B_emo_vs_unst,1,Llama->Qwen,format16,Format16,0.546642,0.518449,0.587351,0.020814,8,27
+M0,B_emo_vs_unst,1,Qwen->Llama,tfidf,TF-IDF,0.520513,0.46595,0.575768,0.017856,8,27
+M0,B_emo_vs_unst,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.520513,0.464826,0.580825,0.017856,8,27
+M0,B_emo_vs_unst,1,Qwen->Llama,mb_intact,ModernBERT,0.537839,0.490606,0.584468,0.016034,8,27
+M0,B_emo_vs_unst,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.551207,0.5213,0.58843,0.019572,8,27
+M0,B_emo_vs_unst,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.531048,0.496054,0.569134,0.014147,8,27
+M0,B_emo_vs_unst,1,Qwen->Llama,format16,Format16,0.515994,0.467216,0.56571,0.021434,8,27
+M0,B_emo_vs_unst,5,Llama->Llama,tfidf,TF-IDF,0.627191,0.527097,0.708642,0.042414,8,27
+M0,B_emo_vs_unst,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.627191,0.530988,0.716442,0.042414,8,27
+M0,B_emo_vs_unst,5,Llama->Llama,mb_intact,ModernBERT,0.637298,0.536511,0.737905,0.041783,8,27
+M0,B_emo_vs_unst,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.606106,0.528352,0.678416,0.037678,8,27
+M0,B_emo_vs_unst,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.587623,0.497219,0.667644,0.063089,8,27
+M0,B_emo_vs_unst,5,Llama->Llama,format16,Format16,0.593966,0.488237,0.712519,0.053657,8,27
+M0,B_emo_vs_unst,5,Qwen->Qwen,tfidf,TF-IDF,0.667101,0.562985,0.7658,0.06082,8,27
+M0,B_emo_vs_unst,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.667101,0.565944,0.763825,0.06082,8,27
+M0,B_emo_vs_unst,5,Qwen->Qwen,mb_intact,ModernBERT,0.673462,0.590156,0.773896,0.033016,8,27
+M0,B_emo_vs_unst,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.624488,0.55902,0.714076,0.033251,8,27
+M0,B_emo_vs_unst,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.617587,0.524267,0.720511,0.034246,8,27
+M0,B_emo_vs_unst,5,Qwen->Qwen,format16,Format16,0.677041,0.565189,0.772964,0.043387,8,27
+M0,B_emo_vs_unst,5,Llama->Qwen,tfidf,TF-IDF,0.639676,0.542336,0.751752,0.045547,8,27
+M0,B_emo_vs_unst,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.639676,0.541677,0.740174,0.045547,8,27
+M0,B_emo_vs_unst,5,Llama->Qwen,mb_intact,ModernBERT,0.585717,0.501993,0.688066,0.045571,8,27
+M0,B_emo_vs_unst,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.519042,0.446899,0.599717,0.079577,8,27
+M0,B_emo_vs_unst,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.559767,0.481521,0.643084,0.053736,8,27
+M0,B_emo_vs_unst,5,Llama->Qwen,format16,Format16,0.611587,0.509535,0.733261,0.032561,8,27
+M0,B_emo_vs_unst,5,Qwen->Llama,tfidf,TF-IDF,0.562311,0.421179,0.705374,0.032878,8,27
+M0,B_emo_vs_unst,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.562311,0.421822,0.720652,0.032878,8,27
+M0,B_emo_vs_unst,5,Qwen->Llama,mb_intact,ModernBERT,0.603357,0.493694,0.71362,0.035528,8,27
+M0,B_emo_vs_unst,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.615064,0.543225,0.697412,0.043702,8,27
+M0,B_emo_vs_unst,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.591747,0.498448,0.683879,0.040414,8,27
+M0,B_emo_vs_unst,5,Qwen->Llama,format16,Format16,0.55312,0.445476,0.670761,0.039807,8,27
+M0,B_emo_vs_unst,20,Llama->Llama,tfidf,TF-IDF,0.807781,0.588361,0.925415,0.078563,8,27
+M0,B_emo_vs_unst,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.807781,0.629734,0.925,0.078563,8,27
+M0,B_emo_vs_unst,20,Llama->Llama,mb_intact,ModernBERT,0.834734,0.609638,0.94985,0.081112,8,27
+M0,B_emo_vs_unst,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.758876,0.601193,0.877146,0.085815,8,27
+M0,B_emo_vs_unst,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.723181,0.514592,0.859164,0.140639,8,27
+M0,B_emo_vs_unst,20,Llama->Llama,format16,Format16,0.738726,0.502995,0.903704,0.12345,8,27
+M0,B_emo_vs_unst,20,Qwen->Qwen,tfidf,TF-IDF,0.856555,0.66082,0.950661,0.090959,8,27
+M0,B_emo_vs_unst,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.856555,0.693474,0.951206,0.090959,8,27
+M0,B_emo_vs_unst,20,Qwen->Qwen,mb_intact,ModernBERT,0.896614,0.763864,0.967534,0.041673,8,27
+M0,B_emo_vs_unst,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.819497,0.670879,0.913707,0.06945,8,27
+M0,B_emo_vs_unst,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.794948,0.587536,0.927101,0.082558,8,27
+M0,B_emo_vs_unst,20,Qwen->Qwen,format16,Format16,0.897828,0.68837,0.981112,0.051587,8,27
+M0,B_emo_vs_unst,20,Llama->Qwen,tfidf,TF-IDF,0.844533,0.655941,0.954822,0.08744,8,27
+M0,B_emo_vs_unst,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.844533,0.658329,0.956864,0.08744,8,27
+M0,B_emo_vs_unst,20,Llama->Qwen,mb_intact,ModernBERT,0.729103,0.538839,0.884027,0.094939,8,27
+M0,B_emo_vs_unst,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.547996,0.392287,0.709065,0.200353,8,27
+M0,B_emo_vs_unst,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.6572,0.490973,0.795044,0.142266,8,27
+M0,B_emo_vs_unst,20,Llama->Qwen,format16,Format16,0.774568,0.545865,0.961061,0.073665,8,27
+M0,B_emo_vs_unst,20,Qwen->Llama,tfidf,TF-IDF,0.65743,0.307072,0.908801,0.066528,8,27
+M0,B_emo_vs_unst,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.65743,0.309127,0.913952,0.066528,8,27
+M0,B_emo_vs_unst,20,Qwen->Llama,mb_intact,ModernBERT,0.772104,0.513681,0.933474,0.074029,8,27
+M0,B_emo_vs_unst,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.793585,0.614099,0.908354,0.086494,8,27
+M0,B_emo_vs_unst,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.755846,0.522493,0.896504,0.084975,8,27
+M0,B_emo_vs_unst,20,Qwen->Llama,format16,Format16,0.633831,0.352294,0.864613,0.111951,8,27
+M0,C_emo_vs_rand,1,Llama->Llama,tfidf,TF-IDF,0.556486,0.50404,0.618973,0.026286,8,27
+M0,C_emo_vs_rand,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.556486,0.502892,0.613489,0.026286,8,27
+M0,C_emo_vs_rand,1,Llama->Llama,mb_intact,ModernBERT,0.548062,0.505734,0.594313,0.018039,8,27
+M0,C_emo_vs_rand,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.532421,0.492956,0.572276,0.019472,8,27
+M0,C_emo_vs_rand,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.525725,0.491253,0.559102,0.012638,8,27
+M0,C_emo_vs_rand,1,Llama->Llama,format16,Format16,0.531881,0.485332,0.583921,0.020927,8,27
+M0,C_emo_vs_rand,1,Qwen->Qwen,tfidf,TF-IDF,0.65778,0.595899,0.72466,0.023827,8,27
+M0,C_emo_vs_rand,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.65778,0.597622,0.720613,0.023827,8,27
+M0,C_emo_vs_rand,1,Qwen->Qwen,mb_intact,ModernBERT,0.656754,0.606156,0.715698,0.017511,8,27
+M0,C_emo_vs_rand,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.605326,0.560533,0.657133,0.021838,8,27
+M0,C_emo_vs_rand,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.623467,0.56727,0.682421,0.020907,8,27
+M0,C_emo_vs_rand,1,Qwen->Qwen,format16,Format16,0.63739,0.575227,0.706886,0.017692,8,27
+M0,C_emo_vs_rand,1,Llama->Qwen,tfidf,TF-IDF,0.593303,0.550463,0.644197,0.026754,8,27
+M0,C_emo_vs_rand,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.593303,0.545435,0.644917,0.026754,8,27
+M0,C_emo_vs_rand,1,Llama->Qwen,mb_intact,ModernBERT,0.624239,0.572686,0.688577,0.02152,8,27
+M0,C_emo_vs_rand,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.572629,0.536568,0.610211,0.025731,8,27
+M0,C_emo_vs_rand,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.585949,0.543652,0.638882,0.032167,8,27
+M0,C_emo_vs_rand,1,Llama->Qwen,format16,Format16,0.557359,0.513313,0.607418,0.026895,8,27
+M0,C_emo_vs_rand,1,Qwen->Llama,tfidf,TF-IDF,0.540786,0.489996,0.589418,0.011643,8,27
+M0,C_emo_vs_rand,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.540786,0.487028,0.591677,0.011643,8,27
+M0,C_emo_vs_rand,1,Qwen->Llama,mb_intact,ModernBERT,0.524599,0.489962,0.564014,0.016664,8,27
+M0,C_emo_vs_rand,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.539522,0.506705,0.573182,0.020392,8,27
+M0,C_emo_vs_rand,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.528399,0.488466,0.568196,0.019725,8,27
+M0,C_emo_vs_rand,1,Qwen->Llama,format16,Format16,0.512636,0.45988,0.561352,0.01987,8,27
+M0,C_emo_vs_rand,5,Llama->Llama,tfidf,TF-IDF,0.657645,0.541129,0.764203,0.048806,8,27
+M0,C_emo_vs_rand,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.657645,0.537046,0.767915,0.048806,8,27
+M0,C_emo_vs_rand,5,Llama->Llama,mb_intact,ModernBERT,0.625293,0.514136,0.719615,0.039917,8,27
+M0,C_emo_vs_rand,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.594873,0.50462,0.683579,0.035844,8,27
+M0,C_emo_vs_rand,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.566762,0.47734,0.648741,0.038656,8,27
+M0,C_emo_vs_rand,5,Llama->Llama,format16,Format16,0.586599,0.498362,0.692489,0.044082,8,27
+M0,C_emo_vs_rand,5,Qwen->Qwen,tfidf,TF-IDF,0.815632,0.698342,0.906191,0.030723,8,27
+M0,C_emo_vs_rand,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.815632,0.692021,0.904761,0.030723,8,27
+M0,C_emo_vs_rand,5,Qwen->Qwen,mb_intact,ModernBERT,0.797694,0.689266,0.888306,0.02249,8,27
+M0,C_emo_vs_rand,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.713181,0.619648,0.811336,0.040044,8,27
+M0,C_emo_vs_rand,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.754576,0.634488,0.86378,0.040937,8,27
+M0,C_emo_vs_rand,5,Qwen->Qwen,format16,Format16,0.796691,0.661799,0.897257,0.029343,8,27
+M0,C_emo_vs_rand,5,Llama->Qwen,tfidf,TF-IDF,0.704089,0.599445,0.794898,0.063324,8,27
+M0,C_emo_vs_rand,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.704089,0.599438,0.802761,0.063324,8,27
+M0,C_emo_vs_rand,5,Llama->Qwen,mb_intact,ModernBERT,0.750778,0.639533,0.851441,0.047363,8,27
+M0,C_emo_vs_rand,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.638906,0.552709,0.727981,0.047936,8,27
+M0,C_emo_vs_rand,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.663745,0.575064,0.762554,0.061031,8,27
+M0,C_emo_vs_rand,5,Llama->Qwen,format16,Format16,0.620499,0.519739,0.718903,0.050837,8,27
+M0,C_emo_vs_rand,5,Qwen->Llama,tfidf,TF-IDF,0.608744,0.478303,0.719565,0.024777,8,27
+M0,C_emo_vs_rand,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.608744,0.481834,0.720551,0.024777,8,27
+M0,C_emo_vs_rand,5,Qwen->Llama,mb_intact,ModernBERT,0.565303,0.466781,0.664827,0.036737,8,27
+M0,C_emo_vs_rand,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.590245,0.506262,0.678818,0.044338,8,27
+M0,C_emo_vs_rand,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.568155,0.475124,0.663437,0.05007,8,27
+M0,C_emo_vs_rand,5,Qwen->Llama,format16,Format16,0.538791,0.425737,0.651459,0.039528,8,27
+M0,C_emo_vs_rand,20,Llama->Llama,tfidf,TF-IDF,0.851453,0.608131,0.953937,0.063798,8,27
+M0,C_emo_vs_rand,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.851453,0.617107,0.959387,0.063798,8,27
+M0,C_emo_vs_rand,20,Llama->Llama,mb_intact,ModernBERT,0.801531,0.569315,0.933636,0.078119,8,27
+M0,C_emo_vs_rand,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.736145,0.521521,0.861038,0.084623,8,27
+M0,C_emo_vs_rand,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.679444,0.480931,0.815899,0.105012,8,27
+M0,C_emo_vs_rand,20,Llama->Llama,format16,Format16,0.719493,0.498222,0.882316,0.082674,8,27
+M0,C_emo_vs_rand,20,Qwen->Qwen,tfidf,TF-IDF,0.989271,0.905054,0.999451,0.0069,8,27
+M0,C_emo_vs_rand,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.989271,0.912664,0.999301,0.0069,8,27
+M0,C_emo_vs_rand,20,Qwen->Qwen,mb_intact,ModernBERT,0.988868,0.930741,0.9993,0.010397,8,27
+M0,C_emo_vs_rand,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.933419,0.809969,0.982584,0.040086,8,27
+M0,C_emo_vs_rand,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.967824,0.843374,0.99635,0.022994,8,27
+M0,C_emo_vs_rand,20,Qwen->Qwen,format16,Format16,0.984282,0.866169,0.999401,0.012538,8,27
+M0,C_emo_vs_rand,20,Llama->Qwen,tfidf,TF-IDF,0.919336,0.756439,0.979616,0.069853,8,27
+M0,C_emo_vs_rand,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.919336,0.764775,0.979953,0.069853,8,27
+M0,C_emo_vs_rand,20,Llama->Qwen,mb_intact,ModernBERT,0.960412,0.832231,0.99645,0.037698,8,27
+M0,C_emo_vs_rand,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.820294,0.630367,0.923778,0.09229,8,27
+M0,C_emo_vs_rand,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.861204,0.678641,0.940562,0.078808,8,27
+M0,C_emo_vs_rand,20,Llama->Qwen,format16,Format16,0.773721,0.561086,0.913881,0.111065,8,27
+M0,C_emo_vs_rand,20,Qwen->Llama,tfidf,TF-IDF,0.762118,0.483196,0.913196,0.046663,8,27
+M0,C_emo_vs_rand,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.762118,0.471997,0.918272,0.046663,8,27
+M0,C_emo_vs_rand,20,Qwen->Llama,mb_intact,ModernBERT,0.667911,0.461794,0.846799,0.08366,8,27
+M0,C_emo_vs_rand,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.724331,0.535417,0.846926,0.095859,8,27
+M0,C_emo_vs_rand,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.677874,0.445979,0.843878,0.123479,8,27
+M0,C_emo_vs_rand,20,Qwen->Llama,format16,Format16,0.600071,0.324681,0.812076,0.107895,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Llama,tfidf,TF-IDF,0.481981,0.425861,0.540698,0.013102,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.481981,0.419764,0.543672,0.013102,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Llama,mb_intact,ModernBERT,0.500046,0.444478,0.556721,0.01102,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.507433,0.470952,0.548209,0.011963,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.504804,0.464112,0.545055,0.020422,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Llama,format16,Format16,0.504332,0.464802,0.547574,0.011712,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Qwen,tfidf,TF-IDF,0.429637,0.359079,0.496973,0.017331,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.429637,0.358238,0.495084,0.017331,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Qwen,mb_intact,ModernBERT,0.43807,0.36952,0.496493,0.023335,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.46278,0.417852,0.507201,0.016705,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.436093,0.37625,0.497478,0.01599,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Qwen,format16,Format16,0.433581,0.35973,0.498259,0.008638,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Qwen,tfidf,TF-IDF,0.473003,0.423326,0.521181,0.01564,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.473003,0.425778,0.523602,0.01564,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Qwen,mb_intact,ModernBERT,0.42246,0.34352,0.495413,0.012834,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.443967,0.393238,0.48771,0.022004,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.445005,0.392143,0.489713,0.020097,8,27
+M0,D_rand_vs_unst_diag,1,Llama->Qwen,format16,Format16,0.488886,0.434628,0.545756,0.019252,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Llama,tfidf,TF-IDF,0.4821,0.40968,0.552321,0.018719,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.4821,0.410744,0.547872,0.018719,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Llama,mb_intact,ModernBERT,0.512797,0.465987,0.559688,0.01389,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.510729,0.480212,0.544988,0.015903,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.504124,0.459593,0.550523,0.013282,8,27
+M0,D_rand_vs_unst_diag,1,Qwen->Llama,format16,Format16,0.502418,0.446206,0.558348,0.003935,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Llama,tfidf,TF-IDF,0.467036,0.316928,0.614907,0.026442,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.467036,0.317728,0.607154,0.026442,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Llama,mb_intact,ModernBERT,0.5165,0.370434,0.658241,0.032515,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.518501,0.419477,0.603832,0.032677,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.527716,0.431327,0.608074,0.05069,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Llama,format16,Format16,0.503578,0.423369,0.596256,0.03482,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Qwen,tfidf,TF-IDF,0.3304,0.198294,0.456668,0.035944,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.3304,0.198846,0.457624,0.035944,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Qwen,mb_intact,ModernBERT,0.354803,0.229948,0.493223,0.055117,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.403901,0.30086,0.508983,0.037715,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.351875,0.220599,0.481027,0.033815,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Qwen,format16,Format16,0.358592,0.205541,0.516212,0.011362,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Qwen,tfidf,TF-IDF,0.435315,0.324326,0.550616,0.035692,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.435315,0.329685,0.541787,0.035692,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Qwen,mb_intact,ModernBERT,0.327674,0.19119,0.468451,0.039101,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.385057,0.279713,0.482127,0.056085,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.400263,0.29811,0.492948,0.05395,8,27
+M0,D_rand_vs_unst_diag,5,Llama->Qwen,format16,Format16,0.48941,0.356818,0.625775,0.048276,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Llama,tfidf,TF-IDF,0.455452,0.293197,0.623661,0.034454,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.455452,0.300935,0.611051,0.034454,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Llama,mb_intact,ModernBERT,0.542135,0.430469,0.63873,0.035022,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.52436,0.438462,0.604531,0.042928,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.52987,0.412403,0.628183,0.029366,8,27
+M0,D_rand_vs_unst_diag,5,Qwen->Llama,format16,Format16,0.513626,0.393934,0.641054,0.007999,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Llama,tfidf,TF-IDF,0.407139,0.13561,0.765795,0.075045,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Llama,tfidf_shuf,TF-IDF shuffled,0.407139,0.112047,0.764066,0.075045,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Llama,mb_intact,ModernBERT,0.529759,0.209054,0.845279,0.077007,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Llama,mb_intact_shuf,ModernBERT shuffled,0.524097,0.308957,0.754579,0.075064,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.554895,0.327787,0.740192,0.125792,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Llama,format16,Format16,0.512763,0.341886,0.711753,0.0883,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Qwen,tfidf,TF-IDF,0.118433,0.017447,0.418236,0.043688,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Qwen,tfidf_shuf,TF-IDF shuffled,0.118433,0.016849,0.404146,0.043688,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Qwen,mb_intact,ModernBERT,0.153945,0.041684,0.484772,0.111005,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Qwen,mb_intact_shuf,ModernBERT shuffled,0.25484,0.082113,0.486681,0.090575,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.143917,0.023386,0.408267,0.059918,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Qwen,format16,Format16,0.158032,0.015895,0.53482,0.021071,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Qwen,tfidf,TF-IDF,0.310627,0.121836,0.597627,0.087961,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Qwen,tfidf_shuf,TF-IDF shuffled,0.310627,0.116594,0.61158,0.087961,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Qwen,mb_intact,ModernBERT,0.11061,0.008249,0.392834,0.05248,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Qwen,mb_intact_shuf,ModernBERT shuffled,0.212854,0.079731,0.437466,0.111619,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Qwen,mb_shuf_shuf,ModernBERT shuf->shuf,0.250212,0.103244,0.470429,0.113656,8,27
+M0,D_rand_vs_unst_diag,20,Llama->Qwen,format16,Format16,0.470136,0.18197,0.784271,0.13436,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Llama,tfidf,TF-IDF,0.372239,0.090594,0.763589,0.073985,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Llama,tfidf_shuf,TF-IDF shuffled,0.372239,0.085731,0.752296,0.073985,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Llama,mb_intact,ModernBERT,0.601446,0.325701,0.839715,0.095118,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Llama,mb_intact_shuf,ModernBERT shuffled,0.558668,0.365531,0.751576,0.110015,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Llama,mb_shuf_shuf,ModernBERT shuf->shuf,0.574592,0.269127,0.816584,0.070054,8,27
+M0,D_rand_vs_unst_diag,20,Qwen->Llama,format16,Format16,0.528394,0.22913,0.841994,0.015699,8,27

@@ -1,0 +1,270 @@
+{
+  "tag": "qwen7b",
+  "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+  "pinned_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "config_commit_hash": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "attn_implementation": "sdpa",
+  "dtype": "bfloat16 (model) -> float32 (full-vocab log_softmax & logsumexp)",
+  "max_position_embeddings": 32768,
+  "pad_token_id": 151643,
+  "bos_token_id": null,
+  "duplicate_bos_check_passed": true,
+  "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+  "variant_token_ids": {
+    "A": [
+      32,
+      64,
+      362,
+      264
+    ],
+    "B": [
+      33,
+      65,
+      425,
+      293
+    ],
+    "C": [
+      34,
+      66,
+      356,
+      272
+    ],
+    "D": [
+      35,
+      67,
+      422,
+      294
+    ]
+  },
+  "variant_details": {
+    "A": [
+      {
+        "text": "A",
+        "token_id": 32,
+        "decoded": "A"
+      },
+      {
+        "text": "a",
+        "token_id": 64,
+        "decoded": "a"
+      },
+      {
+        "text": " A",
+        "token_id": 362,
+        "decoded": " A"
+      },
+      {
+        "text": " a",
+        "token_id": 264,
+        "decoded": " a"
+      }
+    ],
+    "B": [
+      {
+        "text": "B",
+        "token_id": 33,
+        "decoded": "B"
+      },
+      {
+        "text": "b",
+        "token_id": 65,
+        "decoded": "b"
+      },
+      {
+        "text": " B",
+        "token_id": 425,
+        "decoded": " B"
+      },
+      {
+        "text": " b",
+        "token_id": 293,
+        "decoded": " b"
+      }
+    ],
+    "C": [
+      {
+        "text": "C",
+        "token_id": 34,
+        "decoded": "C"
+      },
+      {
+        "text": "c",
+        "token_id": 66,
+        "decoded": "c"
+      },
+      {
+        "text": " C",
+        "token_id": 356,
+        "decoded": " C"
+      },
+      {
+        "text": " c",
+        "token_id": 272,
+        "decoded": " c"
+      }
+    ],
+    "D": [
+      {
+        "text": "D",
+        "token_id": 35,
+        "decoded": "D"
+      },
+      {
+        "text": "d",
+        "token_id": 67,
+        "decoded": "d"
+      },
+      {
+        "text": " D",
+        "token_id": 422,
+        "decoded": " D"
+      },
+      {
+        "text": " d",
+        "token_id": 294,
+        "decoded": " d"
+      }
+    ]
+  },
+  "dummy_check": {
+    "prompt": "Which animal is a mammal?\nReply with one letter only.\n\nA. Salmon\nB. Dog\nC. Eagle\nD. Frog",
+    "rendered": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nWhich animal is a mammal?\nReply with one letter only.\n\nA. Salmon\nB. Dog\nC. Eagle\nD. Frog<|im_end|>\n<|im_start|>assistant\n",
+    "n_tokens": 57,
+    "letter_logprobs": [
+      -16.326414108276367,
+      -0.2014133334159851,
+      -18.326414108276367,
+      -1.7014133930206299
+    ],
+    "total_answer_mass": 1.0000001192092896,
+    "top10_next_tokens": [
+      {
+        "token_id": 33,
+        "text": "B",
+        "prob": 0.8175744414329529
+      },
+      {
+        "token_id": 35,
+        "text": "D",
+        "prob": 0.18242551386356354
+      },
+      {
+        "token_id": 32,
+        "text": "A",
+        "prob": 8.119491212710273e-08
+      },
+      {
+        "token_id": 34,
+        "text": "C",
+        "prob": 1.0988535414924172e-08
+      },
+      {
+        "token_id": 36,
+        "text": "E",
+        "prob": 2.280597793946626e-10
+      },
+      {
+        "token_id": 38,
+        "text": "G",
+        "prob": 1.383252540287927e-10
+      },
+      {
+        "token_id": 39,
+        "text": "H",
+        "prob": 5.7662541408376455e-11
+      },
+      {
+        "token_id": 37,
+        "text": "F",
+        "prob": 3.086453662093369e-11
+      },
+      {
+        "token_id": 46,
+        "text": "O",
+        "prob": 2.1212864798059172e-11
+      },
+      {
+        "token_id": 44,
+        "text": "M",
+        "prob": 1.872028747296195e-11
+      }
+    ]
+  },
+  "batch_vs_single_parity": {
+    "n_items": 32,
+    "subset_snippet_indices": [
+      286,
+      450,
+      1007,
+      1046,
+      619,
+      547,
+      1071,
+      364,
+      1094,
+      594,
+      38,
+      1098,
+      175,
+      864,
+      726,
+      1054,
+      857,
+      1227,
+      686,
+      570,
+      388,
+      750,
+      462,
+      1162,
+      914,
+      906,
+      659,
+      957,
+      469,
+      626,
+      269,
+      328
+    ],
+    "max_abs_diff": 1.1249303817749023,
+    "mean_abs_diff": 0.1620960831642151,
+    "p99_abs_diff": 0.7162472438812261,
+    "pearson_r": 0.9994056979657443,
+    "max_mass_abs_diff": 0.00042575597763061523
+  },
+  "token_lengths": {
+    "n_items": 31344,
+    "n_truncated": 0,
+    "min": 113,
+    "mean": 236.64777947932618,
+    "p50": 228.0,
+    "p95": 378.0,
+    "max": 550
+  },
+  "completion": {
+    "n_done": 31344,
+    "n_expected": 31344,
+    "all_complete": true,
+    "all_finite": true
+  },
+  "answer_mass_before_renorm": {
+    "mean": 0.9967464345767372,
+    "median": 0.9992898106575012,
+    "min": 0.821993350982666,
+    "p01": 0.9628195106983185,
+    "p05": 0.9859366416931152,
+    "max": 1.0,
+    "frac_below_0_50": 0.0,
+    "frac_below_0_90": 0.0004147524247064829,
+    "frac_below_0_95": 0.0037008677896886166,
+    "frac_below_0_99": 0.08735324144971925,
+    "count_below_0_50": 0,
+    "count_below_0_90": 13,
+    "count_below_0_95": 116,
+    "count_below_0_99": 2738
+  },
+  "max_tokens_per_batch": 12288,
+  "max_bs": 64,
+  "inference_elapsed_s": 527.6851251125336,
+  "total_reader_elapsed_s": 604.1371929645538
+}

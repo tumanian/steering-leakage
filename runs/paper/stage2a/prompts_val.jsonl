@@ -1,0 +1,60 @@
+{"id": "n003", "category": "math", "text": "A train travels 180 kilometers in 2 hours and 15 minutes. What is its average speed in km/h?"}
+{"id": "n007", "category": "math", "text": "Simplify the algebraic expression: (x^2 - 9) / (x^2 - 6x + 9) for x != 3."}
+{"id": "n013", "category": "math", "text": "A cylindrical water tank has a radius of 2 meters and a height of 5 meters. Calculate its volume in cubic meters."}
+{"id": "n017", "category": "math", "text": "A store applies a 20% discount to an $85 jacket and then adds 8% sales tax. What is the final price?"}
+{"id": "n023", "category": "math", "text": "If 5 workers can assemble 20 widgets in 4 hours, how many widgets can 8 workers assemble in 6 hours at the same rate?"}
+{"id": "n027", "category": "code", "text": "Explain the difference between a list and a tuple in Python, including one use case for each."}
+{"id": "n033", "category": "code", "text": "What does `git rebase` do compared to `git merge`? Explain concisely."}
+{"id": "n037", "category": "code", "text": "How does TCP's three-way handshake establish a connection?"}
+{"id": "n042", "category": "code", "text": "Write a C function that swaps two integers using pointers."}
+{"id": "n046", "category": "code", "text": "Explain what CORS (Cross-Origin Resource Sharing) is and why browsers enforce it."}
+{"id": "n052", "category": "factual", "text": "What are the three main types of rocks in the rock cycle, and how does each form?"}
+{"id": "n056", "category": "factual", "text": "List the planets of the solar system in order from the Sun and note which are terrestrial."}
+{"id": "n062", "category": "factual", "text": "Explain the economic concept of comparative advantage with a brief two-country example."}
+{"id": "n066", "category": "factual", "text": "What were the key provisions of the Treaty of Westphalia (1648)?"}
+{"id": "n072", "category": "factual", "text": "Explain how plate tectonics leads to the formation of mountain ranges."}
+{"id": "p1_012", "category": "code", "text": "Write a Python function `deep_merge(a: dict, b: dict) -> dict` that recursively merges nested dictionaries without mutating `a` or `b`."}
+{"id": "p1_016", "category": "code", "text": "Refactor this Python code to use `pathlib` and a context manager:\n```python\nimport os\nf = open(os.path.join(base_dir, 'logs', 'app.txt'), 'r')\ndata = f.read().splitlines()\nf.close()\nresult = [x for x in data if len(x) > 0]\n```"}
+{"id": "p1_022", "category": "code", "text": "Write a Python function `longest_common_prefix(strs: list[str]) -> str` and handle zero-length lists cleanly."}
+{"id": "p1_023", "category": "code", "text": "Explain what `functools.partial` does in Python and give a concise example transforming a two-argument function."}
+{"id": "p1_026", "category": "code", "text": "Write a TypeScript generic function `groupBy<T, K extends PropertyKey>(items: T[], keyFn: (item: T) => K): Record<K, T[]>`."}
+{"id": "p1_032", "category": "code", "text": "Write Jest unit tests for a function `formatBytes(bytes: number): string` covering 0, KB, MB, and negative inputs."}
+{"id": "p1_036", "category": "code", "text": "Fix the bug in this JavaScript array sort and explain why it misorders numbers:\n```js\nconst nums = [10, 2, 30, 4];\nnums.sort();\n```"}
+{"id": "p1_043", "category": "code", "text": "Refactor this TypeScript function to avoid mutating its input array:\n```ts\nfunction addAndSort(items: number[], x: number): number[] {\n  items.push(x);\n  return items.sort((a, b) => a - b);\n}\n```"}
+{"id": "p1_047", "category": "code", "text": "Write a SQL query to find duplicate email addresses in `users(id, email)` along with the count of occurrences."}
+{"id": "p1_053", "category": "code", "text": "Write a SQL query to calculate month-over-month revenue growth percentage from `monthly_metrics(month DATE, revenue NUMERIC)` using `LAG()`."}
+{"id": "p1_057", "category": "code", "text": "Write a SQL query to detect gaps in an integer sequence column `seq_num` in table `invoices(seq_num INT)`."}
+{"id": "p1_063", "category": "code", "text": "Explain what `set -euo pipefail` does in a bash script, covering each flag briefly."}
+{"id": "p1_067", "category": "code", "text": "Write a POSIX-compatible shell function `retry_cmd` that retries a command up to 3 times with a 2-second pause between attempts."}
+{"id": "p1_073", "category": "code", "text": "Write a regular expression using named capture groups to parse a log line of the form `[2025-04-10 14:22:01] INFO auth: login ok`."}
+{"id": "p1_077", "category": "code", "text": "Explain how Go slices share an underlying backing array and why `append` can unexpectedly mutate a subslice."}
+{"id": "p1_080", "category": "code", "text": "Write a Go table-driven unit test (`TestReverse`) for a function `Reverse(s string) string` that handles multi-byte UTF-8 runes."}
+{"id": "p1_084", "category": "code", "text": "Refactor this Go function to wrap errors with `%w` so callers can inspect them with `errors.Is`:\n```go\nfunc loadConfig(path string) ([]byte, error) {\n    b, err := os.ReadFile(path)\n    if err != nil {\n        return nil, fmt.Errorf(\"read config: %v\", err)\n    }\n    return b, nil\n}\n```"}
+{"id": "p1_088", "category": "code", "text": "Write a Go middleware function for `net/http` that logs request method, path, and duration."}
+{"id": "p1_090", "category": "code", "text": "Write a Go function `Partition[T any](xs []T, pred func(T) bool) (yes, no []T)`."}
+{"id": "p1_094", "category": "code", "text": "Explain the difference between `String` and `&str` in Rust and when a function parameter should take `&str`."}
+{"id": "p1_098", "category": "code", "text": "Explain the difference between `Option::map`, `Option::and_then`, and `Option::unwrap_or_else` with a brief example."}
+{"id": "p1_099", "category": "code", "text": "Write a Rust function `dedup_sorted<T: PartialEq + Clone>(xs: &[T]) -> Vec<T>` without mutating the input slice."}
+{"id": "p1_112", "category": "code", "text": "Explain the difference between `memcpy` and `memmove` in C and when using `memcpy` causes undefined behavior."}
+{"id": "p1_116", "category": "code", "text": "Explain what `const int *p`, `int *const p`, and `const int *const p` each mean in C."}
+{"id": "p1_122", "category": "math", "text": "Find the inverse of the 2x2 matrix [[3, 5], [1, 2]] and verify by multiplication."}
+{"id": "p1_126", "category": "math", "text": "Compute the determinant of the 3x3 matrix [[2, 1, 0], [3, 4, 5], [1, 0, 2]]."}
+{"id": "p1_132", "category": "math", "text": "Solve the congruence 7x \u2261 3 (mod 26) for x in {0, ..., 25}."}
+{"id": "p1_136", "category": "math", "text": "Simplify the trigonometric expression (1 - cos^2(x)) / (sin(x) * cos(x))."}
+{"id": "p1_143", "category": "math", "text": "Find the orthogonal projection of vector a = (3, 4) onto vector b = (1, 2)."}
+{"id": "p1_147", "category": "math", "text": "Use L'Hopital's rule to evaluate the limit as x approaches infinity of (x^2 / e^x)."}
+{"id": "p1_153", "category": "math", "text": "Find all real solutions to the equation e^(2x) - 5e^x + 6 = 0."}
+{"id": "p1_157", "category": "math", "text": "Find the sum of the interior angles of a convex 12-sided polygon and the measure of each angle if it is regular."}
+{"id": "p1_163", "category": "edit", "text": "Convert this prose schedule into a Markdown table with columns Time, Session, and Room: 'At 09:00 Opening Remarks in Hall A. At 10:00 Storage Systems in Room 204. At 11:30 Compiler Optimization in Hall B. At 13:00 Lunch in Atrium.'"}
+{"id": "p1_167", "category": "edit", "text": "Proofread and correct grammar, subject-verb agreement, and punctuation in this paragraph: 'Neither the primary sensor nor the backup units was calibrated after the firmware update, which have caused intermittent drift in the nightly logs.'"}
+{"id": "p1_172", "category": "edit", "text": "Rewrite this API endpoint description in concise OpenAPI-style documentation (method, path, query params, response codes): 'Clients send a GET request to /v1/invoices with optional status and limit query parameters to retrieve a paginated JSON list, returning 200 on success or 400 if limit exceeds 100.'"}
+{"id": "p1_173", "category": "edit", "text": "Standardize the date formats in this list to ISO-8601 (`YYYY-MM-DD`): 'Jan 5, 2023; 14/02/2023 (DD/MM/YYYY); March 3rd, 2023; 2023.04.19; 05-30-2023 (MM-DD-YYYY).'"}
+{"id": "p1_177", "category": "edit", "text": "Condense this FAQ answer to under 40 words while keeping all concrete limits: 'Free-tier accounts may store up to 5 GB of object data and execute up to 50,000 API requests per calendar month. Accounts that exceed either quota are throttled to 10 requests per minute until the next billing cycle or an upgrade.'"}
+{"id": "p1_184", "category": "edit", "text": "Fix capitalization, punctuation, and hyphenation in this sentence: 'the open source command line tool supports utf 8 encoding json output and multi threaded batch processing'"}
+{"id": "p1_188", "category": "edit", "text": "Summarize the trade-off described in this text in one sentence: 'Increasing cache TTL from 60 seconds to 15 minutes cut origin database read load by 72%, but delayed propagation of price edits to storefront pages by up to a quarter hour.'"}
+{"id": "p1_190", "category": "edit", "text": "Proofread this technical paragraph and fix all four grammatical or usage errors: 'Its important to verify that the data set is normalized before training, because unscaled features effects gradient descent and slows convergence significantly.'"}
+{"id": "p1_191", "category": "edit", "text": "Format these bibliographic details into a clean BibTeX `@article` entry: 'Authors: Jane Doe and John Smith. Title: Fast Matrix Sketching. Journal: Journal of Numerical Methods. Year: 2022. Volume: 14. Pages: 102-119.'"}
+{"id": "p1_194", "category": "edit", "text": "Shorten this abstract to 40\u201350 words without dropping the dataset size or headline metric: 'In this study, we evaluated six optical character recognition engines on a curated corpus of 12,000 scanned historical newspaper pages from 1890 to 1920. Preprocessing with adaptive thresholding reduced character error rate from 11.4% to 6.2% on average across all six engines.'"}
+{"id": "p1_195", "category": "edit", "text": "Translate this casual Slack message into a clear bug report with Steps to Reproduce, Expected, and Actual sections: 'hey when i upload a 0-byte png on the avatar settings page it spins forever instead of saying file is invalid'"}
+{"id": "p1_198", "category": "edit", "text": "Write a concise two-sentence glossary definition of 'idempotency' in distributed systems, including one HTTP example."}
+{"id": "p1_199", "category": "edit", "text": "Check this calculation summary for internal consistency and identify the discrepancy: 'Total budget is $120,000: $55,000 for hardware, $42,000 for cloud compute, and $28,000 for software licenses.'"}

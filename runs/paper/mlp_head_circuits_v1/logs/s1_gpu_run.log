@@ -1,0 +1,62 @@
+Preparing environment
+[STAGE1] Loading meta-llama/Llama-3.1-8B-Instruct @ 0e9e39f249a16976918f6564b8830bc894c89659 on cuda...
+2026-12-24 08:45:53.508978: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798101953.553827    2564 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1798101953.567131    2564 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1798101953.654528    2564 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798101953.654572    2564 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798101953.654575    2564 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798101953.654578    2564 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:12<00:36, 12.28s/it]Downloading shards:  50%|█████     | 2/4 [00:25<00:25, 12.77s/it]Downloading shards:  75%|███████▌  | 3/4 [00:38<00:12, 12.83s/it]Downloading shards: 100%|██████████| 4/4 [00:41<00:00,  8.98s/it]Downloading shards: 100%|██████████| 4/4 [00:41<00:00, 10.34s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.10s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.11s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.12s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.01it/s]
+[ARCH] layers=32 hidden=4096 n_q=32 n_kv=8 head_dim=128 d_mlp=14336 attn=sdpa commit=0e9e39f249a16976918f6564b8830bc894c89659
+[SEQS] cal=8 (mean_c=150.9) disc=20 (mean_c=122.9, cmt_frac=0.265) val=16 (mean_c=112.6)
+
+[GATES] Running mandatory sanity gates...
+[GATES] id=0.00e+00 attn_slice=0.00e+00 mlp_slice=0.00e+00 partial_replay=0.00e+00 (use=True) pad_mean=0.0333 gen_pilot=1.81s
+
+[KL-CAL] Calibrating dense Gaussian R seeds on cal_kl_8...
+  [KL-CAL emo=desperation] alpha=0.50000 KL=0.03589 (sd=0.01188)
+  [KL-CAL emo=happy      ] alpha=0.50000 KL=0.03352 (sd=0.00899)
+  [KL-CAL] target_kl=0.03470
+  [KL-CAL R2  ] alpha=0.53609 KL=0.03396 ratio_target=0.979x (within10=True)
+  [KL-CAL R3  ] alpha=0.46139 KL=0.03205 ratio_target=0.924x (within10=True)
+  [KL-CAL R4  ] alpha=0.48870 KL=0.03707 ratio_target=1.068x (within10=True)
+  [KL-CAL R5  ] alpha=0.49959 KL=0.03506 ratio_target=1.010x (within10=True)
+  [KL-CAL R101] alpha=0.51508 KL=0.03729 ratio_target=1.075x (within10=True)
+  [KL-CAL R202] alpha=0.49734 KL=0.03574 ratio_target=1.030x (within10=True)
+  [KL-CAL R303] alpha=0.52791 KL=0.03699 ratio_target=1.066x (within10=True)
+  [KL-CAL R404] alpha=0.50558 KL=0.03206 ratio_target=0.924x (within10=True)
+  [KL-CAL R505] alpha=0.42978 KL=0.03352 ratio_target=0.966x (within10=True)
+  [KL-CAL R606] alpha=0.49486 KL=0.03571 ratio_target=1.029x (within10=True)
+
+[DISC_20] Pre-capturing unsteered baseline on disc_20...
+
+[DISC_20] Running whole-module & control sweep (forward + reverse)...
+  [WHOLE desperation] D=0.0835 | all_mlp A=+0.0676 (0.81) | all_attn A=+0.0516 (0.62) | fin3 A=+0.0186 | old250 A=+0.0005
+  [WHOLE happy      ] D=0.0769 | all_mlp A=+0.0599 (0.78) | all_attn A=+0.0447 (0.58) | fin3 A=+0.0158 | old250 A=+0.0020
+  [WHOLE R2         ] D=0.0938 | all_mlp A=+0.0765 (0.82) | all_attn A=+0.0422 (0.45) | fin3 A=+0.0327 | old250 A=+0.0005
+  [WHOLE R3         ] D=0.0617 | all_mlp A=+0.0516 (0.84) | all_attn A=+0.0375 (0.61) | fin3 A=+0.0217 | old250 A=-0.0019
+  [WHOLE R4         ] D=0.0905 | all_mlp A=+0.0708 (0.78) | all_attn A=+0.0452 (0.50) | fin3 A=+0.0318 | old250 A=+0.0058
+  [WHOLE R5         ] D=0.0730 | all_mlp A=+0.0597 (0.82) | all_attn A=+0.0390 (0.53) | fin3 A=+0.0143 | old250 A=+0.0000
+[DISC_20] Top 3 MLP layers by A_emo: [24, 25, 28] | scores=[(25, 0.026, 0.0048), (28, 0.0259, 0.0049), (24, 0.0252, 0.0033), (27, 0.0246, 0.0021), (26, 0.0244, 0.0005)]
+
+[DISC_20] Scanning all 12 x 32 = 384 individual query heads (with exact partial-layer replay)...
+  [HEAD-SCAN desperation] 384/384 done (59.1s elapsed)
+  [HEAD-SCAN happy      ] 384/384 done (118.2s elapsed)
+  [HEAD-SCAN R2         ] 384/384 done (177.3s elapsed)
+  [HEAD-SCAN R3         ] 384/384 done (236.5s elapsed)
+  [HEAD-SCAN R4         ] 384/384 done (295.6s elapsed)
+  [HEAD-SCAN R5         ] 384/384 done (354.7s elapsed)
+[HEAD-SCAN] Top 5 by A_emo: [(26, 3, 0.01236, 0.0006), (31, 1, 0.00984, -1e-05), (31, 24, 0.00837, 0.00062), (28, 18, 0.00736, 0.00417), (30, 24, 0.00567, 0.0007)]
+[HEAD-SCAN] Top 5 by excess: [(28, 18, 0.00736, 0.00417), (20, 0, 0.00022, 0.00412), (20, 8, 0.00316, 0.00333), (26, 16, 0.00217, 0.00258), (21, 16, 0.00277, 0.00234)]
+
+[DISC_20] Computing exact first-order signed MLP channel attribution (grad_z * (z_c - z_U))...
+[DISC_20] Testing 20 nested MLP groups + matched random controls by actual replacement...
+Traceback (most recent call last):
+  File "/home/ubuntu/mlp_s1/stage1_gpu_screen.py", line 1438, in <module>
+    main()
+  File "/home/ubuntu/mlp_s1/stage1_gpu_screen.py", line 1090, in main
+    "layer_counts": dict(Counter(l for l, _ in lj)),
+NameError: name 'Counter' is not defined

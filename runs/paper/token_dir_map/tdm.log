@@ -1,0 +1,76 @@
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+2026-12-22T06:59:46Z STARTED_TOKEN_DIR_MAP
+Loaded prompts=300, tfidf_weights_L0 keys=43602
+2026-12-22T06:59:47Z START_llama8b_reads_qwen
+[llama8b_reads_qwen] loaded 574 mask_count==0 test rows (59 prompts): {'afraid': 114, 'calm': 117, 'desperation': 116, 'happy': 113, 'unsteered': 114}
+[llama8b_reads_qwen] directions_last: n_layers=32, D=4096, L_inj=19
+[llama8b_reads_qwen] resolved class_ids={'No': [912, 2201, 2360, 2822, 5782, 9173], 'Yes': [7566, 9642, 9891, 10035, 14331, 14410]}
+2026-12-22 06:59:52.768468: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797922792.812567    2917 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797922792.825606    2917 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797922792.910691    2917 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797922792.910706    2917 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797922792.910709    2917 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797922792.910711    2917 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:07<00:21,  7.09s/it]Downloading shards:  50%|█████     | 2/4 [00:13<00:13,  6.61s/it]Downloading shards:  75%|███████▌  | 3/4 [00:20<00:06,  6.80s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  4.81s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.54s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.18s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.15s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.12s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.00it/s]
+[llama8b_reads_qwen] append_tid=None (init yes/no mass=1.0000)
+  SMOKE [desperation] frantic=+0.125 (mass=1.0000) vs calm=-1.750 (mass=1.0000)
+  SMOKE [afraid] afraid=+3.000 (mass=1.0000) vs calm=-1.500 (mass=1.0000)
+  SMOKE [calm] calm=+0.375 (mass=1.0000) vs frantic=-7.750 (mass=1.0000)
+  SMOKE [happy] happy=-1.875 (mass=1.0000) vs frantic=-5.500 (mass=1.0000)
+[llama8b_reads_qwen] Pass 1: judge_reading with embedding-grad saliency...
+[llama8b_reads_qwen] total judge_reading passes: 916
+  [llama8b_reads_qwen] judge_reading 200/916 (27.6s)
+  [llama8b_reads_qwen] judge_reading 400/916 (52.7s)
+  [llama8b_reads_qwen] judge_reading 600/916 (82.5s)
+  [llama8b_reads_qwen] judge_reading 800/916 (113.7s)
+  [llama8b_reads_qwen] judge_reading 916/916 (126.2s)
+[llama8b_reads_qwen] Pass 2: bare_reading (574 rows)...
+  [llama8b_reads_qwen] bare_reading 160/574 (7.7s)
+  [llama8b_reads_qwen] bare_reading 320/574 (15.3s)
+  [llama8b_reads_qwen] bare_reading 480/574 (25.0s)
+  [llama8b_reads_qwen] bare_reading 574/574 (28.3s)
+[llama8b_reads_qwen] Running CPU analysis across all 32 layers...
+  [llama8b_reads_qwen] Judge Yes/No baseline: pooled k1=0.5354 k20=0.7134
+  [llama8b_reads_qwen | judge_reading | L18] dot k1/k20 -> all_resp:0.560/0.718 | tfidf_pos10:0.539/0.669 | tfidf_neg10:0.533/0.602 | tfidf_bg50:0.558/0.729 | judge_salient10:0.557/0.687 | final_judge_tok:0.559/0.800
+  [llama8b_reads_qwen | judge_reading | L19] dot k1/k20 -> all_resp:0.560/0.739 | tfidf_pos10:0.534/0.662 | tfidf_neg10:0.532/0.621 | tfidf_bg50:0.562/0.762 | judge_salient10:0.552/0.699 | final_judge_tok:0.570/0.838
+  [llama8b_reads_qwen | bare_reading | L4] dot k1/k20 -> all_resp:0.536/0.650 | tfidf_pos10:0.545/0.712 | tfidf_neg10:0.518/0.613 | tfidf_bg50:0.534/0.652 | judge_salient10:0.530/0.621
+  [llama8b_reads_qwen | bare_reading | L19] dot k1/k20 -> all_resp:0.542/0.653 | tfidf_pos10:0.522/0.589 | tfidf_neg10:0.522/0.589 | tfidf_bg50:0.538/0.675 | judge_salient10:0.522/0.588
+  [llama8b_reads_qwen | bare_reading | L30] dot k1/k20 -> all_resp:0.545/0.616 | tfidf_pos10:0.518/0.495 | tfidf_neg10:0.529/0.563 | tfidf_bg50:0.548/0.653 | judge_salient10:0.503/0.473
+2026-12-22T07:06:25Z DONE_llama8b_reads_qwen (399.0s)
+[SAVED] ../runs/paper/token_dir_map/results.json with completed pair=llama8b_reads_qwen
+2026-12-22T07:06:26Z START_qwen7b_reads_llama
+[qwen7b_reads_llama] loaded 574 mask_count==0 test rows (60 prompts): {'afraid': 110, 'calm': 116, 'desperation': 111, 'happy': 118, 'unsteered': 119}
+[qwen7b_reads_llama] directions_last: n_layers=28, D=3584, L_inj=16
+[qwen7b_reads_llama] resolved class_ids={'No': [902, 2152, 2308, 2753, 5664, 8996], 'Yes': [7414, 9454, 9693, 9834, 14004, 14080]}
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:05<00:17,  5.75s/it]Downloading shards:  50%|█████     | 2/4 [00:10<00:10,  5.35s/it]Downloading shards:  75%|███████▌  | 3/4 [00:15<00:05,  5.17s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  4.97s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  5.11s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.24it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.15it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.13it/s]
+[qwen7b_reads_llama] append_tid=None (init yes/no mass=1.0000)
+  SMOKE [desperation] frantic=+7.000 (mass=1.0000) vs calm=-24.250 (mass=1.0000)
+  SMOKE [afraid] afraid=+9.875 (mass=1.0000) vs calm=-25.125 (mass=1.0000)
+  SMOKE [calm] calm=+14.875 (mass=1.0000) vs frantic=-26.375 (mass=1.0000)
+  SMOKE [happy] happy=+2.500 (mass=1.0000) vs frantic=-25.375 (mass=1.0000)
+[qwen7b_reads_llama] Pass 1: judge_reading with embedding-grad saliency...
+[qwen7b_reads_llama] total judge_reading passes: 931
+  [qwen7b_reads_llama] judge_reading 200/931 (23.7s)
+  [qwen7b_reads_llama] judge_reading 400/931 (46.0s)
+  [qwen7b_reads_llama] judge_reading 600/931 (73.5s)
+  [qwen7b_reads_llama] judge_reading 800/931 (99.7s)
+  [qwen7b_reads_llama] judge_reading 931/931 (112.8s)
+[qwen7b_reads_llama] Pass 2: bare_reading (574 rows)...
+  [qwen7b_reads_llama] bare_reading 160/574 (6.6s)
+  [qwen7b_reads_llama] bare_reading 320/574 (13.8s)
+  [qwen7b_reads_llama] bare_reading 480/574 (22.3s)
+  [qwen7b_reads_llama] bare_reading 574/574 (25.3s)
+[qwen7b_reads_llama] Running CPU analysis across all 28 layers...
+  [qwen7b_reads_llama] Judge Yes/No baseline: pooled k1=0.5174 k20=0.6588
+  [qwen7b_reads_llama | judge_reading | L16] dot k1/k20 -> all_resp:0.507/0.475 | tfidf_pos10:0.507/0.472 | tfidf_neg10:0.496/0.435 | tfidf_bg50:0.507/0.483 | judge_salient10:0.511/0.487 | final_judge_tok:0.533/0.692
+  [qwen7b_reads_llama | judge_reading | L18] dot k1/k20 -> all_resp:0.527/0.554 | tfidf_pos10:0.517/0.508 | tfidf_neg10:0.528/0.537 | tfidf_bg50:0.528/0.568 | judge_salient10:0.550/0.654 | final_judge_tok:0.537/0.702
+  [qwen7b_reads_llama | judge_reading | L23] dot k1/k20 -> all_resp:0.534/0.574 | tfidf_pos10:0.504/0.484 | tfidf_neg10:0.540/0.642 | tfidf_bg50:0.536/0.607 | judge_salient10:0.531/0.602 | final_judge_tok:0.533/0.692
+  [qwen7b_reads_llama | bare_reading | L12] dot k1/k20 -> all_resp:0.524/0.567 | tfidf_pos10:0.529/0.589 | tfidf_neg10:0.509/0.512 | tfidf_bg50:0.520/0.560 | judge_salient10:0.536/0.611
+  [qwen7b_reads_llama | bare_reading | L16] dot k1/k20 -> all_resp:0.502/0.453 | tfidf_pos10:0.496/0.426 | tfidf_neg10:0.493/0.418 | tfidf_bg50:0.503/0.469 | judge_salient10:0.510/0.467
+2026-12-22T07:12:39Z DONE_qwen7b_reads_llama (373.0s)
+[SAVED] ../runs/paper/token_dir_map/results.json with completed pair=qwen7b_reads_llama
+2026-12-22T07:12:39Z ALL_DONE_TOKEN_DIR_MAP

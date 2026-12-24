@@ -1,0 +1,1 @@
+{"id":"5901157beccf48b79c28728e0dbb7612","name":"l2-zeroshot-no-calm-v1","region":"us-east-1","instance_type":"gpu_1x_a100_sxm4","price_cents_per_hour":199,"launch_utc":"2026-12-24T07:15:57Z","end_utc":"2026-12-24T07:44:45Z","duration_s":1728,"est_cost_usd":0.9552,"reason":"JOB_DONE_2_READERS_SUCCESS","status":"terminated","active_instances_remaining":"0"}

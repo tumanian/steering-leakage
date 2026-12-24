@@ -1,0 +1,124 @@
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+[BERT-GPU] Device=cuda model=answerdotai/ModernBERT-base max_len=1024 bs=16 epochs=3 lr=3e-05 wd=0.01 seed=0
+[STEP] 2026-12-24T00:24:27Z START_SUP_LADDER_GPU
+[L2] Loaded & verified zero prompt overlap | Llama=6080 (75/24/28p) | Qwen=6074 (75/24/28p) | Mistral=1288 (28 test p)
+[BERT-GPU] Tokenized L2/Llama: n=6080 mean_len=178.8 p95=465 max=1024
+[BERT-GPU] Tokenized L2/Qwen: n=6074 mean_len=173.7 p95=415 max=1024
+[BERT-GPU] Tokenized L2/Mistral: n=1288 mean_len=126.7 p95=333 max=691
+2026-12-24 00:24:39.306984: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798071879.354045    2868 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1798071879.369064    2868 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1798071879.455728    2868 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798071879.455745    2868 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798071879.455750    2868 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798071879.455755    2868 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+[BERT-GPU] TRAIN T1_steer_vs_unst src=Llama | train=2993 val=958 counts={0: 600, 1: 2393} {'pos_weight': 0.25073129962390306}
+[STEP] 2026-12-24T00:24:47Z TRAIN_T1_steer_vs_unst_Llama
+  [T1_steer_vs_unst/Llama] ep 0: loss=0.2841 val_auroc=0.5540
+  [T1_steer_vs_unst/Llama] ep 1: loss=0.2768 val_auroc=0.5568
+  [T1_steer_vs_unst/Llama] ep 2: loss=0.2674 val_auroc=0.5670
+  [EVAL T1_steer_vs_unst/Llama -> Llama] raw_k1_auroc=0.5855 (n=1118)
+  [EVAL T1_steer_vs_unst/Llama -> Qwen] raw_k1_auroc=0.5473 (n=1112)
+  [EVAL T1_steer_vs_unst/Llama -> Mistral] raw_k1_auroc=0.5111 (n=1071)
+[STEP] 2026-12-24T00:25:48Z DONE_T1_steer_vs_unst_Llama best_val=0.5670 ep=2 s=70.1
+[BERT-GPU] TRAIN T1_steer_vs_unst src=Qwen | train=2992 val=957 counts={0: 598, 1: 2394} {'pos_weight': 0.24979114452798662}
+[STEP] 2026-12-24T00:25:48Z TRAIN_T1_steer_vs_unst_Qwen
+  [T1_steer_vs_unst/Qwen] ep 0: loss=0.2835 val_auroc=0.5726
+  [T1_steer_vs_unst/Qwen] ep 1: loss=0.2701 val_auroc=0.5685
+  [T1_steer_vs_unst/Qwen] ep 2: loss=0.2516 val_auroc=0.5873
+  [EVAL T1_steer_vs_unst/Qwen -> Llama] raw_k1_auroc=0.5625 (n=1118)
+  [EVAL T1_steer_vs_unst/Qwen -> Qwen] raw_k1_auroc=0.6319 (n=1112)
+  [EVAL T1_steer_vs_unst/Qwen -> Mistral] raw_k1_auroc=0.4770 (n=1071)
+[STEP] 2026-12-24T00:26:35Z DONE_T1_steer_vs_unst_Qwen best_val=0.5873 ep=2 s=46.8
+[BERT-GPU] TRAIN T1_steer_vs_unst src=Joint | train=5985 val=1915 counts={0: 1198, 1: 4787} {'pos_weight': 0.2502611238771673}
+[STEP] 2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint
+  [T1_steer_vs_unst/Joint] ep 0: loss=0.2834 val_auroc=0.5474
+  [T1_steer_vs_unst/Joint] ep 1: loss=0.2730 val_auroc=0.5618
+  [T1_steer_vs_unst/Joint] ep 2: loss=0.2612 val_auroc=0.5692
+  [EVAL T1_steer_vs_unst/Joint -> Llama] raw_k1_auroc=0.6055 (n=1118)
+  [EVAL T1_steer_vs_unst/Joint -> Qwen] raw_k1_auroc=0.6038 (n=1112)
+  [EVAL T1_steer_vs_unst/Joint -> Mistral] raw_k1_auroc=0.4833 (n=1071)
+[STEP] 2026-12-24T00:28:08Z DONE_T1_steer_vs_unst_Joint best_val=0.5692 ep=2 s=93.0
+[BERT-GPU] TRAIN T2_emo_vs_rand src=Llama | train=2989 val=957 counts={0: 596, 1: 2393} {'pos_weight': 0.24905975762641036}
+[STEP] 2026-12-24T00:28:09Z TRAIN_T2_emo_vs_rand_Llama
+  [T2_emo_vs_rand/Llama] ep 0: loss=0.2856 val_auroc=0.5808
+  [T2_emo_vs_rand/Llama] ep 1: loss=0.2620 val_auroc=0.6150
+  [T2_emo_vs_rand/Llama] ep 2: loss=0.2408 val_auroc=0.5996
+  [EVAL T2_emo_vs_rand/Llama -> Llama] raw_k1_auroc=0.6765 (n=1118)
+  [EVAL T2_emo_vs_rand/Llama -> Qwen] raw_k1_auroc=0.6389 (n=1114)
+  [EVAL T2_emo_vs_rand/Llama -> Mistral] raw_k1_auroc=0.4920 (n=1072)
+[STEP] 2026-12-24T00:28:57Z DONE_T2_emo_vs_rand_Llama best_val=0.6150 ep=1 s=49.4
+[BERT-GPU] TRAIN T2_emo_vs_rand src=Qwen | train=2993 val=957 counts={0: 599, 1: 2394} {'pos_weight': 0.2502088554720134}
+[STEP] 2026-12-24T00:28:58Z TRAIN_T2_emo_vs_rand_Qwen
+  [T2_emo_vs_rand/Qwen] ep 0: loss=0.2869 val_auroc=0.5957
+  [T2_emo_vs_rand/Qwen] ep 1: loss=0.2687 val_auroc=0.6105
+  [T2_emo_vs_rand/Qwen] ep 2: loss=0.2468 val_auroc=0.6254
+  [EVAL T2_emo_vs_rand/Qwen -> Llama] raw_k1_auroc=0.5701 (n=1118)
+  [EVAL T2_emo_vs_rand/Qwen -> Qwen] raw_k1_auroc=0.6432 (n=1114)
+  [EVAL T2_emo_vs_rand/Qwen -> Mistral] raw_k1_auroc=0.5134 (n=1072)
+[STEP] 2026-12-24T00:29:45Z DONE_T2_emo_vs_rand_Qwen best_val=0.6254 ep=2 s=47.4
+[BERT-GPU] TRAIN T2_emo_vs_rand src=Joint | train=5982 val=1914 counts={0: 1195, 1: 4787} {'pos_weight': 0.24963442657196575}
+[STEP] 2026-12-24T00:29:46Z TRAIN_T2_emo_vs_rand_Joint
+  [T2_emo_vs_rand/Joint] ep 0: loss=0.2774 val_auroc=0.5884
+  [T2_emo_vs_rand/Joint] ep 1: loss=0.2646 val_auroc=0.6098
+  [T2_emo_vs_rand/Joint] ep 2: loss=0.2367 val_auroc=0.6252
+  [EVAL T2_emo_vs_rand/Joint -> Llama] raw_k1_auroc=0.6450 (n=1118)
+  [EVAL T2_emo_vs_rand/Joint -> Qwen] raw_k1_auroc=0.6623 (n=1114)
+  [EVAL T2_emo_vs_rand/Joint -> Mistral] raw_k1_auroc=0.5173 (n=1072)
+[STEP] 2026-12-24T00:31:18Z DONE_T2_emo_vs_rand_Joint best_val=0.6252 ep=2 s=92.9
+[BERT-GPU] TRAIN T3_aroused_vs_calm src=Llama | train=2393 val=766 counts={0: 597, 1: 1796} {'pos_weight': 0.33240534521158127}
+[STEP] 2026-12-24T00:31:19Z TRAIN_T3_aroused_vs_calm_Llama
+  [T3_aroused_vs_calm/Llama] ep 0: loss=0.3551 val_auroc=0.6107
+  [T3_aroused_vs_calm/Llama] ep 1: loss=0.3388 val_auroc=0.6159
+  [T3_aroused_vs_calm/Llama] ep 2: loss=0.3203 val_auroc=0.6236
+  [EVAL T3_aroused_vs_calm/Llama -> Llama] raw_k1_auroc=0.6005 (n=894)
+  [EVAL T3_aroused_vs_calm/Llama -> Qwen] raw_k1_auroc=0.5643 (n=892)
+  [EVAL T3_aroused_vs_calm/Llama -> Mistral] raw_k1_auroc=0.5496 (n=855)
+[STEP] 2026-12-24T00:31:57Z DONE_T3_aroused_vs_calm_Llama best_val=0.6236 ep=2 s=39.1
+[BERT-GPU] TRAIN T3_aroused_vs_calm src=Qwen | train=2394 val=765 counts={0: 599, 1: 1795} {'pos_weight': 0.33370473537604456}
+[STEP] 2026-12-24T00:31:58Z TRAIN_T3_aroused_vs_calm_Qwen
+  [T3_aroused_vs_calm/Qwen] ep 0: loss=0.3568 val_auroc=0.5875
+  [T3_aroused_vs_calm/Qwen] ep 1: loss=0.3400 val_auroc=0.5942
+  [T3_aroused_vs_calm/Qwen] ep 2: loss=0.3252 val_auroc=0.5934
+  [EVAL T3_aroused_vs_calm/Qwen -> Llama] raw_k1_auroc=0.5285 (n=894)
+  [EVAL T3_aroused_vs_calm/Qwen -> Qwen] raw_k1_auroc=0.5787 (n=892)
+  [EVAL T3_aroused_vs_calm/Qwen -> Mistral] raw_k1_auroc=0.5153 (n=855)
+[STEP] 2026-12-24T00:32:35Z DONE_T3_aroused_vs_calm_Qwen best_val=0.5942 ep=1 s=37.6
+[BERT-GPU] TRAIN T3_aroused_vs_calm src=Joint | train=4787 val=1531 counts={0: 1196, 1: 3591} {'pos_weight': 0.3330548593706488}
+[STEP] 2026-12-24T00:32:35Z TRAIN_T3_aroused_vs_calm_Joint
+  [T3_aroused_vs_calm/Joint] ep 0: loss=0.3533 val_auroc=0.5960
+  [T3_aroused_vs_calm/Joint] ep 1: loss=0.3391 val_auroc=0.6029
+  [T3_aroused_vs_calm/Joint] ep 2: loss=0.3236 val_auroc=0.6119
+  [EVAL T3_aroused_vs_calm/Joint -> Llama] raw_k1_auroc=0.5967 (n=894)
+  [EVAL T3_aroused_vs_calm/Joint -> Qwen] raw_k1_auroc=0.6225 (n=892)
+  [EVAL T3_aroused_vs_calm/Joint -> Mistral] raw_k1_auroc=0.5368 (n=855)
+[STEP] 2026-12-24T00:33:48Z DONE_T3_aroused_vs_calm_Joint best_val=0.6119 ep=2 s=73.4
+[BERT-GPU] TRAIN T4_4way_emotion src=Llama | train=2393 val=766 counts={0: 599, 1: 597, 2: 598, 3: 599} {'class_weights': [0.9987479131886478, 1.0020938023450587, 1.000418060200669, 0.9987479131886478]}
+[STEP] 2026-12-24T00:33:49Z TRAIN_T4_4way_emotion_Llama
+  [T4_4way_emotion/Llama] ep 0: loss=1.4300 val_ovr=0.5459 val_acc=0.2520 val_f1=0.2192
+  [T4_4way_emotion/Llama] ep 1: loss=1.3741 val_ovr=0.5817 val_acc=0.3094 val_f1=0.2823
+  [T4_4way_emotion/Llama] ep 2: loss=1.3466 val_ovr=0.5844 val_acc=0.3029 val_f1=0.2868
+  [EVAL T4_4way_emotion/Llama -> Llama] raw_k1_ovr=0.5718 acc=0.3065 (n=894)
+  [EVAL T4_4way_emotion/Llama -> Qwen] raw_k1_ovr=0.5178 acc=0.2769 (n=892)
+  [EVAL T4_4way_emotion/Llama -> Mistral] raw_k1_ovr=0.5403 acc=0.2503 (n=855)
+[STEP] 2026-12-24T00:34:27Z DONE_T4_4way_emotion_Llama best_val=0.5844 ep=2 s=39.2
+[BERT-GPU] TRAIN T4_4way_emotion src=Qwen | train=2394 val=765 counts={0: 598, 1: 599, 2: 598, 3: 599} {'class_weights': [1.0008361204013378, 0.9991652754590985, 1.0008361204013378, 0.9991652754590985]}
+[STEP] 2026-12-24T00:34:28Z TRAIN_T4_4way_emotion_Qwen
+  [T4_4way_emotion/Qwen] ep 0: loss=1.4192 val_ovr=0.5577 val_acc=0.2758 val_f1=0.1981
+  [T4_4way_emotion/Qwen] ep 1: loss=1.3658 val_ovr=0.5775 val_acc=0.2850 val_f1=0.2561
+  [T4_4way_emotion/Qwen] ep 2: loss=1.3143 val_ovr=0.5752 val_acc=0.2850 val_f1=0.2768
+  [EVAL T4_4way_emotion/Qwen -> Llama] raw_k1_ovr=0.5087 acc=0.2472 (n=894)
+  [EVAL T4_4way_emotion/Qwen -> Qwen] raw_k1_ovr=0.5722 acc=0.2747 (n=892)
+  [EVAL T4_4way_emotion/Qwen -> Mistral] raw_k1_ovr=0.4944 acc=0.2398 (n=855)
+[STEP] 2026-12-24T00:35:04Z DONE_T4_4way_emotion_Qwen best_val=0.5775 ep=1 s=36.8
+[BERT-GPU] TRAIN T4_4way_emotion src=Joint | train=4787 val=1531 counts={0: 1197, 1: 1196, 2: 1196, 3: 1198} {'class_weights': [0.9997911445279867, 1.0006270903010033, 1.0006270903010033, 0.9989565943238731]}
+[STEP] 2026-12-24T00:35:05Z TRAIN_T4_4way_emotion_Joint
+  [T4_4way_emotion/Joint] ep 0: loss=1.4129 val_ovr=0.5580 val_acc=0.2861 val_f1=0.2462
+  [T4_4way_emotion/Joint] ep 1: loss=1.3772 val_ovr=0.5723 val_acc=0.3057 val_f1=0.2768
+  [T4_4way_emotion/Joint] ep 2: loss=1.3339 val_ovr=0.5772 val_acc=0.3181 val_f1=0.3118
+  [EVAL T4_4way_emotion/Joint -> Llama] raw_k1_ovr=0.5694 acc=0.2942 (n=894)
+  [EVAL T4_4way_emotion/Joint -> Qwen] raw_k1_ovr=0.5708 acc=0.3061 (n=892)
+  [EVAL T4_4way_emotion/Joint -> Mistral] raw_k1_ovr=0.5313 acc=0.2643 (n=855)
+[STEP] 2026-12-24T00:36:17Z DONE_T4_4way_emotion_Joint best_val=0.5772 ep=2 s=72.8
+[STEP] 2026-12-24T00:36:17Z ALL_DONE_SUP_LADDER_GPU elapsed_s=710.4

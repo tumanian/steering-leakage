@@ -1,0 +1,26 @@
+{
+  "alpha": 0.25,
+  "pooled_tok_kl": 0.032741173903397584,
+  "total_tokens": 37322,
+  "n_rows": 120,
+  "per_seed": {
+    "2": {
+      "tok_kl": 0.03403911276741773,
+      "sum_kl": 611.4445826411247,
+      "resp_kl_mean": 0.03209828435922099,
+      "resp_kl_sd": 0.020528239743800008,
+      "n_tokens": 17963,
+      "n_rows": 60
+    },
+    "3": {
+      "tok_kl": 0.03153683092006198,
+      "sum_kl": 610.5215097814798,
+      "resp_kl_mean": 0.030289363785920294,
+      "resp_kl_sd": 0.013367798327092255,
+      "n_tokens": 19359,
+      "n_rows": 60
+    }
+  },
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "layer": 19
+}

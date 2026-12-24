@@ -1,0 +1,7 @@
+date_utc: 2026-12-24T06:51:38Z
+python: 3.9.13 (main, Aug 25 2022, 18:29:29)  [Clang 12.0.0 ]
+platform: macOS-27.0-x86_64-i386-64bit
+numpy: 1.24.4
+scipy: 1.9.1
+scikit-learn: 1.6.1
+git_commit: 803e5e9c01d9d8242df3bd8ae226dc6c5e905b4b

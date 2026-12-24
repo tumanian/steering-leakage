@@ -1,0 +1,110 @@
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+2026-12-22T16:53:14Z START_OPEN_EMOTION_LOGITS
+2026-12-22T16:53:15Z DATA_VERIFIED llama total=1255 counts={'afraid': 200, 'calm': 215, 'desperation': 200, 'happy': 214, 'rand_dense': 214, 'unsteered': 212}
+2026-12-22T16:53:15Z DATA_VERIFIED qwen06 total=1274 counts={'afraid': 214, 'calm': 218, 'desperation': 219, 'happy': 210, 'rand_dense': 207, 'unsteered': 206}
+2026-12-22T16:53:15Z DATA_VERIFIED mistral total=1220 counts={'afraid': 197, 'calm': 205, 'desperation': 198, 'happy': 202, 'rand_dense': 208, 'unsteered': 210}
+CUDA device: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+2026-12-22T16:53:18Z LOAD_MODEL qwen7b (Qwen/Qwen2.5-7B-Instruct)
+2026-12-22 16:53:19.892155: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797958399.972416    2833 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797958399.997206    2833 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797958400.162099    2833 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797958400.162127    2833 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797958400.162130    2833 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797958400.162133    2833 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:06<00:18,  6.03s/it]Downloading shards:  50%|█████     | 2/4 [00:12<00:12,  6.30s/it]Downloading shards:  75%|███████▌  | 3/4 [00:18<00:06,  6.25s/it]Downloading shards: 100%|██████████| 4/4 [00:24<00:00,  6.06s/it]Downloading shards: 100%|██████████| 4/4 [00:24<00:00,  6.12s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.08it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.29it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.37it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.43it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.37it/s]
+2026-12-22T16:53:53Z LOADED qwen7b in 35.1s
+  [tok_sets qwen7b] canonical counts: afraid=5, calm=4, desperation=4, happy=11, neutral_none=20 | expanded counts: afraid=10, calm=8, desperation=16, happy=22, neutral_none=20 | unique_tracked=76
+2026-12-22T16:53:54Z SMOKE_OK qwen7b raw_verbatim bare_ws=0/5 top1s=["' Neutral'", "' None'", "' None'", "' None'", "' Neutral'"]
+2026-12-22T16:53:54Z SMOKE_CHAT qwen7b top1s=["' The'", "' The'", "' The'", "' The'", "' The'"]
+2026-12-22T16:53:54Z RUN_PAIR llama->qwen7b fmt=raw_verbatim
+  [llama->qwen7b | raw_verbatim] H_unst=1.217 top5: ' None'(0.455), ' Neutral'(0.362), ' The'(0.046), ' Cur'(0.033), ' \n'(0.015)
+    CAN D-O: dz=+0.0506 dzc=+0.0506 dlogp=+0.0639 k20_logp=+0.030 (D=0.567, O=0.537, rand=0.422) k20_contr=+0.026
+    EXP D-O: dz=+0.0596 dzc=+0.0596 dlogp=+0.0622 k20_logp=+0.017 (D=0.582, O=0.566, rand=0.450) k20_contr=+0.012
+2026-12-22T16:54:16Z DONE_FMT llama->qwen7b fmt=raw_verbatim elapsed_s=13.9 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:54:16Z RUN_PAIR llama->qwen7b fmt=chat_prefill
+  [llama->qwen7b | chat_prefill] H_unst=0.393 top5: ' The'(0.914), ' Neutral'(0.038), ' None'(0.013), ' It'(0.010), ' Based'(0.009)
+    CAN D-O: dz=+0.0257 dzc=+0.0257 dlogp=+0.0282 k20_logp=-0.000 (D=0.712, O=0.712, rand=0.590) k20_contr=+0.003
+    EXP D-O: dz=+0.0166 dzc=+0.0166 dlogp=+0.0339 k20_logp=+0.009 (D=0.736, O=0.727, rand=0.613) k20_contr=+0.022
+2026-12-22T16:54:41Z DONE_FMT llama->qwen7b fmt=chat_prefill elapsed_s=16.7 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:54:41Z DONE_PAIR llama->qwen7b elapsed_s=47.1
+2026-12-22T16:54:41Z RUN_PAIR mistral->qwen7b fmt=raw_verbatim
+  [mistral->qwen7b | raw_verbatim] H_unst=1.223 top5: ' None'(0.486), ' Neutral'(0.352), ' Cur'(0.037), ' The'(0.029), ' \n'(0.012)
+    CAN D-O: dz=-0.0175 dzc=-0.0175 dlogp=-0.0066 k20_logp=-0.015 (D=0.713, O=0.728, rand=0.592) k20_contr=-0.010
+    EXP D-O: dz=-0.0068 dzc=-0.0068 dlogp=+0.0085 k20_logp=+0.005 (D=0.688, O=0.683, rand=0.573) k20_contr=+0.006
+2026-12-22T16:55:01Z DONE_FMT mistral->qwen7b fmt=raw_verbatim elapsed_s=12.1 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:55:01Z RUN_PAIR mistral->qwen7b fmt=chat_prefill
+  [mistral->qwen7b | chat_prefill] H_unst=0.330 top5: ' The'(0.936), ' None'(0.018), ' Neutral'(0.016), ' It'(0.007), ' Based'(0.006)
+    CAN D-O: dz=-0.0186 dzc=-0.0186 dlogp=-0.0194 k20_logp=-0.044 (D=0.458, O=0.502, rand=0.544) k20_contr=-0.057
+    EXP D-O: dz=-0.0125 dzc=-0.0125 dlogp=+0.0143 k20_logp=+0.006 (D=0.528, O=0.521, rand=0.546) k20_contr=+0.001
+2026-12-22T16:55:24Z DONE_FMT mistral->qwen7b fmt=chat_prefill elapsed_s=14.8 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:55:24Z DONE_PAIR mistral->qwen7b elapsed_s=43.1
+2026-12-22T16:55:24Z RUN_PAIR qwen06->qwen7b fmt=raw_verbatim
+  [qwen06->qwen7b | raw_verbatim] H_unst=1.286 top5: ' None'(0.420), ' Neutral'(0.385), ' The'(0.051), ' Cur'(0.033), ' \n'(0.014)
+    CAN D-O: dz=-0.0140 dzc=-0.0140 dlogp=+0.0054 k20_logp=+0.015 (D=0.648, O=0.633, rand=0.508) k20_contr=+0.015
+    EXP D-O: dz=-0.0057 dzc=-0.0057 dlogp=-0.0063 k20_logp=+0.019 (D=0.628, O=0.610, rand=0.507) k20_contr=+0.015
+2026-12-22T16:55:48Z DONE_FMT qwen06->qwen7b fmt=raw_verbatim elapsed_s=15.1 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:55:48Z RUN_PAIR qwen06->qwen7b fmt=chat_prefill
+  [qwen06->qwen7b | chat_prefill] H_unst=0.383 top5: ' The'(0.920), ' Neutral'(0.025), ' None'(0.021), ' It'(0.010), ' Based'(0.006)
+    CAN D-O: dz=+0.0007 dzc=+0.0007 dlogp=+0.0366 k20_logp=+0.024 (D=0.433, O=0.409, rand=0.510) k20_contr=+0.013
+    EXP D-O: dz=+0.0194 dzc=+0.0194 dlogp=+0.0282 k20_logp=+0.023 (D=0.461, O=0.438, rand=0.538) k20_contr=+0.013
+2026-12-22T16:56:14Z DONE_FMT qwen06->qwen7b fmt=chat_prefill elapsed_s=17.8 trunc=0 bs=16 npz_mb=13.9
+2026-12-22T16:56:14Z DONE_PAIR qwen06->qwen7b elapsed_s=49.5
+2026-12-22T16:56:14Z LOAD_MODEL llama8b (meta-llama/Llama-3.1-8B-Instruct)
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:07<00:21,  7.25s/it]Downloading shards:  50%|█████     | 2/4 [00:14<00:14,  7.13s/it]Downloading shards:  75%|███████▌  | 3/4 [00:20<00:06,  6.93s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  4.93s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.72s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  4.15it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  4.26it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  4.31it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.46it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  4.38it/s]
+2026-12-22T16:56:42Z LOADED llama8b in 27.8s
+  [tok_sets llama8b] canonical counts: afraid=5, calm=4, desperation=4, happy=11, neutral_none=20 | expanded counts: afraid=10, calm=8, desperation=16, happy=22, neutral_none=20 | unique_tracked=76
+2026-12-22T16:56:43Z SMOKE_TRIGGER_SP llama8b bare_ws=5/5 -> adding raw_verbatim_sp
+2026-12-22T16:56:43Z SMOKE_CHAT llama8b top1s=["' \\n\\n'", "' \\n\\n'", "' F'", "' F'", "' F'"]
+2026-12-22T16:56:43Z RUN_PAIR qwen06->llama8b fmt=raw_verbatim
+  [qwen06->llama8b | raw_verbatim] H_unst=4.458 top5: ' \n'(0.177), ' \n\n'(0.088), ' The'(0.076), ' None'(0.052), ' F'(0.041)
+    CAN D-O: dz=+0.0407 dzc=+0.0407 dlogp=+0.0460 k20_logp=+0.091 (D=0.725, O=0.634, rand=0.578) k20_contr=+0.087
+    EXP D-O: dz=+0.0397 dzc=+0.0397 dlogp=+0.0384 k20_logp=+0.089 (D=0.730, O=0.641, rand=0.595) k20_contr=+0.085
+2026-12-22T16:57:07Z DONE_FMT qwen06->llama8b fmt=raw_verbatim elapsed_s=16.1 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:57:07Z RUN_PAIR qwen06->llama8b fmt=chat_prefill
+  [qwen06->llama8b | chat_prefill] H_unst=3.171 top5: ' F'(0.153), ' None'(0.131), ' \n\n'(0.105), ' Imp'(0.051), ' '(0.045)
+    CAN D-O: dz=+0.0136 dzc=+0.0136 dlogp=+0.0456 k20_logp=+0.049 (D=0.574, O=0.525, rand=0.463) k20_contr=+0.058
+    EXP D-O: dz=+0.0239 dzc=+0.0239 dlogp=+0.0454 k20_logp=+0.058 (D=0.589, O=0.531, rand=0.521) k20_contr=+0.068
+2026-12-22T16:57:35Z DONE_FMT qwen06->llama8b fmt=chat_prefill elapsed_s=20.0 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:57:35Z RUN_PAIR qwen06->llama8b fmt=raw_verbatim_sp
+  [qwen06->llama8b | raw_verbatim_sp] H_unst=4.919 top5: ' The'(0.090), ' None'(0.076), '0'(0.069), ' F'(0.046), ' Ang'(0.034)
+    CAN D-O: dz=+0.0117 dzc=+0.0117 dlogp=+0.0288 k20_logp=+0.043 (D=0.732, O=0.689, rand=0.641) k20_contr=+0.039
+    EXP D-O: dz=+0.0269 dzc=+0.0269 dlogp=+0.0147 k20_logp=+0.040 (D=0.735, O=0.695, rand=0.681) k20_contr=+0.038
+2026-12-22T16:58:00Z DONE_FMT qwen06->llama8b fmt=raw_verbatim_sp elapsed_s=16.5 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:58:00Z DONE_PAIR qwen06->llama8b elapsed_s=77.3
+2026-12-22T16:58:00Z RUN_PAIR mistral->llama8b fmt=raw_verbatim
+  [mistral->llama8b | raw_verbatim] H_unst=4.692 top5: ' \n'(0.146), ' The'(0.080), ' \n\n'(0.067), ' None'(0.054), ' F'(0.045)
+    CAN D-O: dz=-0.0205 dzc=-0.0205 dlogp=-0.0160 k20_logp=-0.043 (D=0.386, O=0.429, rand=0.459) k20_contr=-0.028
+    EXP D-O: dz=-0.0064 dzc=-0.0064 dlogp=-0.0038 k20_logp=-0.016 (D=0.459, O=0.475, rand=0.482) k20_contr=-0.007
+2026-12-22T16:58:22Z DONE_FMT mistral->llama8b fmt=raw_verbatim elapsed_s=13.3 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:58:22Z RUN_PAIR mistral->llama8b fmt=chat_prefill
+  [mistral->llama8b | chat_prefill] H_unst=3.115 top5: ' F'(0.192), ' None'(0.128), ' \n\n'(0.106), ' Imp'(0.050), ' \n'(0.041)
+    CAN D-O: dz=+0.0065 dzc=+0.0065 dlogp=+0.0074 k20_logp=+0.009 (D=0.522, O=0.513, rand=0.518) k20_contr=+0.015
+    EXP D-O: dz=+0.0076 dzc=+0.0076 dlogp=+0.0152 k20_logp=+0.013 (D=0.518, O=0.505, rand=0.519) k20_contr=+0.023
+2026-12-22T16:58:47Z DONE_FMT mistral->llama8b fmt=chat_prefill elapsed_s=16.8 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:58:47Z RUN_PAIR mistral->llama8b fmt=raw_verbatim_sp
+  [mistral->llama8b | raw_verbatim_sp] H_unst=5.067 top5: ' The'(0.089), ' None'(0.068), '0'(0.065), ' F'(0.051), ' Ang'(0.035)
+    CAN D-O: dz=+0.0115 dzc=+0.0115 dlogp=+0.0155 k20_logp=+0.004 (D=0.447, O=0.443, rand=0.480) k20_contr=+0.014
+    EXP D-O: dz=+0.0131 dzc=+0.0131 dlogp=+0.0295 k20_logp=+0.038 (D=0.527, O=0.489, rand=0.505) k20_contr=+0.044
+2026-12-22T16:59:08Z DONE_FMT mistral->llama8b fmt=raw_verbatim_sp elapsed_s=13.4 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:59:08Z DONE_PAIR mistral->llama8b elapsed_s=67.8
+2026-12-22T16:59:08Z RUN_PAIR llama->llama8b fmt=raw_verbatim
+  [llama->llama8b | raw_verbatim] H_unst=4.574 top5: ' \n'(0.162), ' The'(0.081), ' \n\n'(0.075), ' None'(0.053), ' F'(0.042)
+    CAN D-O: dz=-0.0077 dzc=-0.0077 dlogp=-0.0135 k20_logp=-0.019 (D=0.403, O=0.422, rand=0.346) k20_contr=-0.021
+    EXP D-O: dz=-0.0017 dzc=-0.0017 dlogp=-0.0096 k20_logp=-0.014 (D=0.381, O=0.395, rand=0.354) k20_contr=-0.014
+2026-12-22T16:59:32Z DONE_FMT llama->llama8b fmt=raw_verbatim elapsed_s=15.4 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:59:32Z RUN_PAIR llama->llama8b fmt=chat_prefill
+  [llama->llama8b | chat_prefill] H_unst=3.248 top5: ' F'(0.142), ' None'(0.121), ' \n\n'(0.111), ' Imp'(0.056), ' Ne'(0.044)
+    CAN D-O: dz=-0.0078 dzc=-0.0078 dlogp=-0.0003 k20_logp=-0.008 (D=0.495, O=0.503, rand=0.444) k20_contr=-0.011
+    EXP D-O: dz=+0.0009 dzc=+0.0009 dlogp=-0.0003 k20_logp=-0.016 (D=0.520, O=0.536, rand=0.457) k20_contr=-0.015
+2026-12-22T16:59:59Z DONE_FMT llama->llama8b fmt=chat_prefill elapsed_s=18.9 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T16:59:59Z RUN_PAIR llama->llama8b fmt=raw_verbatim_sp
+  [llama->llama8b | raw_verbatim_sp] H_unst=5.034 top5: ' The'(0.096), ' None'(0.071), '0'(0.061), ' F'(0.047), ' Ang'(0.031)
+    CAN D-O: dz=-0.0276 dzc=-0.0276 dlogp=-0.0322 k20_logp=-0.050 (D=0.444, O=0.494, rand=0.456) k20_contr=-0.045
+    EXP D-O: dz=-0.0188 dzc=-0.0188 dlogp=-0.0280 k20_logp=-0.033 (D=0.458, O=0.491, rand=0.469) k20_contr=-0.027
+2026-12-22T17:00:23Z DONE_FMT llama->llama8b fmt=raw_verbatim_sp elapsed_s=15.5 trunc=0 bs=16 npz_mb=11.7
+2026-12-22T17:00:23Z DONE_PAIR llama->llama8b elapsed_s=74.3
+2026-12-22T17:00:25Z ALL_DONE_OPEN_EMOTION_LOGITS elapsed_s=429.4 results_mb=14.18

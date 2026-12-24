@@ -1,0 +1,85 @@
+START_CLEAN1024_GEN 08:06:13
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+2026-12-16 08:06:38.872624: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797408398.919006    2881 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797408398.932305    2881 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797408399.021023    2881 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797408399.021064    2881 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797408399.021067    2881 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797408399.021070    2881 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:06<00:19,  6.41s/it]Downloading shards:  50%|█████     | 2/4 [00:13<00:13,  6.54s/it]Downloading shards:  75%|███████▌  | 3/4 [00:19<00:06,  6.48s/it]Downloading shards: 100%|██████████| 4/4 [00:21<00:00,  4.68s/it]Downloading shards: 100%|██████████| 4/4 [00:21<00:00,  5.34s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.20s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.16s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.13s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.01s/it]
+resume: kept 3300 rows, 11 complete units
+fast_compact gate PASSED: unsteered (None, alpha=0.0) exact match on 4 prompts
+fast_compact gate PASSED: steer (afraid, alpha=0.5) exact match on 4 prompts
+  0%|          | 0/40 [00:00<?, ?it/s][unit] steer/afraid a=0.5 s=2: 300 rows, 116093 toks in 122.2s (949.8 tok/s)
+ 30%|███       | 12/40 [02:02<04:45, 10.19s/it][unit] steer/calm a=0.5 s=2: 300 rows, 104704 toks in 108.7s (963.2 tok/s)
+ 32%|███▎      | 13/40 [03:50<09:17, 20.67s/it][unit] steer/desperation a=0.5 s=2: 300 rows, 113014 toks in 118.5s (954.0 tok/s)
+ 35%|███▌      | 14/40 [05:49<14:32, 33.57s/it][unit] steer/happy a=0.5 s=2: 300 rows, 112451 toks in 118.2s (951.5 tok/s)
+ 38%|███▊      | 15/40 [07:47<19:34, 46.99s/it][unit] unsteered/None a=0.0 s=3: 300 rows, 107521 toks in 112.7s (954.5 tok/s)
+ 40%|████      | 16/40 [09:40<23:38, 59.11s/it][unit] steer/afraid a=0.5 s=3: 300 rows, 114744 toks in 120.7s (950.3 tok/s)
+ 42%|████▎     | 17/40 [11:40<27:35, 71.98s/it][unit] steer/calm a=0.5 s=3: 300 rows, 107712 toks in 112.3s (959.4 tok/s)
+ 45%|████▌     | 18/40 [13:33<29:47, 81.24s/it][unit] steer/desperation a=0.5 s=3: 300 rows, 115448 toks in 121.6s (949.8 tok/s)
+ 48%|████▊     | 19/40 [15:34<31:55, 91.20s/it][unit] steer/happy a=0.5 s=3: 300 rows, 112775 toks in 117.8s (957.1 tok/s)
+ 50%|█████     | 20/40 [17:32<32:42, 98.15s/it][unit] unsteered/None a=0.0 s=4: 300 rows, 105096 toks in 108.3s (970.4 tok/s)
+ 52%|█████▎    | 21/40 [19:20<31:57, 100.90s/it][unit] steer/afraid a=0.5 s=4: 300 rows, 114699 toks in 121.0s (948.2 tok/s)
+ 55%|█████▌    | 22/40 [21:21<31:57, 106.51s/it][unit] steer/calm a=0.5 s=4: 300 rows, 105007 toks in 108.2s (970.2 tok/s)
+ 57%|█████▊    | 23/40 [23:10<30:19, 107.00s/it][unit] steer/desperation a=0.5 s=4: 300 rows, 114915 toks in 121.1s (948.7 tok/s)
+ 60%|██████    | 24/40 [25:11<29:37, 111.09s/it][unit] steer/happy a=0.5 s=4: 300 rows, 111648 toks in 116.1s (961.7 tok/s)
+ 62%|██████▎   | 25/40 [27:07<28:08, 112.56s/it][unit] unsteered/None a=0.0 s=5: 300 rows, 107844 toks in 112.2s (961.5 tok/s)
+ 65%|██████▌   | 26/40 [28:59<26:14, 112.44s/it][unit] steer/afraid a=0.5 s=5: 300 rows, 118508 toks in 125.3s (945.9 tok/s)
+ 68%|██████▊   | 27/40 [31:04<25:11, 116.24s/it][unit] steer/calm a=0.5 s=5: 300 rows, 107448 toks in 111.6s (962.7 tok/s)
+ 70%|███████   | 28/40 [32:56<22:58, 114.87s/it][unit] steer/desperation a=0.5 s=5: 300 rows, 112105 toks in 116.9s (959.3 tok/s)
+ 72%|███████▎  | 29/40 [34:53<21:10, 115.46s/it][unit] steer/happy a=0.5 s=5: 300 rows, 111564 toks in 116.4s (958.7 tok/s)
+ 75%|███████▌  | 30/40 [36:49<19:17, 115.74s/it][unit] unsteered/None a=0.0 s=6: 300 rows, 106060 toks in 108.1s (981.2 tok/s)
+ 78%|███████▊  | 31/40 [38:37<17:01, 113.45s/it][unit] steer/afraid a=0.5 s=6: 300 rows, 114983 toks in 120.3s (956.1 tok/s)
+ 80%|████████  | 32/40 [40:37<15:23, 115.49s/it][unit] steer/calm a=0.5 s=6: 300 rows, 108363 toks in 113.1s (958.1 tok/s)
+ 82%|████████▎ | 33/40 [42:31<13:23, 114.78s/it][unit] steer/desperation a=0.5 s=6: 300 rows, 115166 toks in 121.7s (946.6 tok/s)
+ 85%|████████▌ | 34/40 [44:32<11:41, 116.84s/it][unit] steer/happy a=0.5 s=6: 300 rows, 115395 toks in 121.9s (947.0 tok/s)
+ 88%|████████▊ | 35/40 [46:34<09:51, 118.35s/it][unit] unsteered/None a=0.0 s=7: 300 rows, 105986 toks in 109.4s (969.2 tok/s)
+ 90%|█████████ | 36/40 [48:23<07:42, 115.65s/it][unit] steer/afraid a=0.5 s=7: 300 rows, 115482 toks in 121.1s (953.8 tok/s)
+ 92%|█████████▎| 37/40 [50:25<05:51, 117.27s/it][unit] steer/calm a=0.5 s=7: 300 rows, 106560 toks in 110.7s (962.6 tok/s)
+ 95%|█████████▌| 38/40 [52:15<03:50, 115.30s/it][unit] steer/desperation a=0.5 s=7: 300 rows, 111175 toks in 116.3s (956.1 tok/s)
+ 98%|█████████▊| 39/40 [54:12<01:55, 115.60s/it][unit] steer/happy a=0.5 s=7: 300 rows, 112644 toks in 117.8s (955.9 tok/s)
+100%|██████████| 40/40 [56:09<00:00, 116.27s/it]100%|██████████| 40/40 [56:09<00:00, 84.25s/it] 
+DONE_LLAMA_12000 09:03:25
+2026-12-16 09:03:30.174254: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797411810.188532    7925 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797411810.194340    7925 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797411810.213011    7925 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797411810.213036    7925 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797411810.213041    7925 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797411810.213045    7925 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:05<00:16,  5.57s/it]Downloading shards:  50%|█████     | 2/4 [00:11<00:10,  5.49s/it]Downloading shards:  75%|███████▌  | 3/4 [00:16<00:05,  5.35s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.75s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.64s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.03s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.04it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.07it/s]
+/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/ubuntu/steering_leakage/src/generate.py", line 330, in <module>
+    main()
+  File "/home/ubuntu/steering_leakage/src/generate.py", line 299, in main
+    verify_fast_compact_equiv(model, tok, prompts, conds, a.layer, rn, raw=a.raw_decode)
+  File "/home/ubuntu/steering_leakage/src/generate.py", line 191, in verify_fast_compact_equiv
+    raise AssertionError(
+AssertionError: fast_compact gate FAILED (unsteered, None, alpha=0.0, prompt=1): hf=[1249, 11625, 279, 1849, 315, 13482, 37906, 1447, 16, 8, 17767, 17] vs fast=[1249, 11625, 279, 1849, 315, 13482, 37906, 1447, 16, 13, 17767, 17]
+2026-12-16 09:04:08.508631: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797411848.522272    8176 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797411848.528018    8176 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797411848.546038    8176 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797411848.546059    8176 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797411848.546063    8176 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797411848.546067    8176 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.04s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.03it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.05it/s]
+/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/ubuntu/steering_leakage/src/generate.py", line 330, in <module>
+    main()
+  File "/home/ubuntu/steering_leakage/src/generate.py", line 299, in main
+    verify_fast_compact_equiv(model, tok, prompts, conds, a.layer, rn, raw=a.raw_decode)
+  File "/home/ubuntu/steering_leakage/src/generate.py", line 191, in verify_fast_compact_equiv
+    raise AssertionError(
+AssertionError: fast_compact gate FAILED (unsteered, None, alpha=0.0, prompt=1): hf=[1249, 11625, 279, 1849, 315, 13482, 37906, 1447, 16, 8, 17767, 17] vs fast=[1249, 11625, 279, 1849, 315, 13482, 37906, 1447, 16, 13, 17767, 17]

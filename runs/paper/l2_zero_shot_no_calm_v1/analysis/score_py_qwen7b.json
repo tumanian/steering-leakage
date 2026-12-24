@@ -1,0 +1,92 @@
+{
+  "Llama": {
+    "k": 20,
+    "groups_per_arm": 2000,
+    "distinct_prompts": 27,
+    "detection_auc_mixed": 0.5396145,
+    "detection_auc_unsteered": 0.73666475,
+    "detection_auc_random": 0.34256425,
+    "control_auc_random_vs_unsteered": 0.8612755000000001,
+    "valence_auc": 0.4850156875,
+    "happy_vs_afraid_auc": 0.4588465,
+    "happy_vs_desperation_auc": 0.511184875,
+    "three_class_balanced_accuracy": 0.3333333333333333,
+    "response_shares": {
+      "happy": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "afraid": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "desperation": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "unsteered": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "rand_dense": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      }
+    }
+  },
+  "Qwen": {
+    "k": 20,
+    "groups_per_arm": 2000,
+    "distinct_prompts": 27,
+    "detection_auc_mixed": 0.5668411250000001,
+    "detection_auc_unsteered": 0.75958175,
+    "detection_auc_random": 0.3741005,
+    "control_auc_random_vs_unsteered": 0.8571950000000002,
+    "valence_auc": 0.5849751875,
+    "happy_vs_afraid_auc": 0.59012475,
+    "happy_vs_desperation_auc": 0.579825625,
+    "three_class_balanced_accuracy": 0.3333333333333333,
+    "response_shares": {
+      "happy": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "afraid": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "desperation": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "unsteered": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      },
+      "rand_dense": {
+        "Positive": 0.0,
+        "Negative": 0.0,
+        "None": 1.0,
+        "Not sure": 0.0
+      }
+    }
+  }
+}

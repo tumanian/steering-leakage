@@ -1,0 +1,26 @@
+2026-12-24T00:24:27Z START_SUP_LADDER_GPU
+2026-12-24T00:24:47Z TRAIN_T1_steer_vs_unst_Llama
+2026-12-24T00:25:48Z DONE_T1_steer_vs_unst_Llama best_val=0.5670 ep=2 s=70.1
+2026-12-24T00:25:48Z TRAIN_T1_steer_vs_unst_Qwen
+2026-12-24T00:26:35Z DONE_T1_steer_vs_unst_Qwen best_val=0.5873 ep=2 s=46.8
+2026-12-24T00:26:35Z TRAIN_T1_steer_vs_unst_Joint
+2026-12-24T00:28:08Z DONE_T1_steer_vs_unst_Joint best_val=0.5692 ep=2 s=93.0
+2026-12-24T00:28:09Z TRAIN_T2_emo_vs_rand_Llama
+2026-12-24T00:28:57Z DONE_T2_emo_vs_rand_Llama best_val=0.6150 ep=1 s=49.4
+2026-12-24T00:28:58Z TRAIN_T2_emo_vs_rand_Qwen
+2026-12-24T00:29:45Z DONE_T2_emo_vs_rand_Qwen best_val=0.6254 ep=2 s=47.4
+2026-12-24T00:29:46Z TRAIN_T2_emo_vs_rand_Joint
+2026-12-24T00:31:18Z DONE_T2_emo_vs_rand_Joint best_val=0.6252 ep=2 s=92.9
+2026-12-24T00:31:19Z TRAIN_T3_aroused_vs_calm_Llama
+2026-12-24T00:31:57Z DONE_T3_aroused_vs_calm_Llama best_val=0.6236 ep=2 s=39.1
+2026-12-24T00:31:58Z TRAIN_T3_aroused_vs_calm_Qwen
+2026-12-24T00:32:35Z DONE_T3_aroused_vs_calm_Qwen best_val=0.5942 ep=1 s=37.6
+2026-12-24T00:32:35Z TRAIN_T3_aroused_vs_calm_Joint
+2026-12-24T00:33:48Z DONE_T3_aroused_vs_calm_Joint best_val=0.6119 ep=2 s=73.4
+2026-12-24T00:33:49Z TRAIN_T4_4way_emotion_Llama
+2026-12-24T00:34:27Z DONE_T4_4way_emotion_Llama best_val=0.5844 ep=2 s=39.2
+2026-12-24T00:34:28Z TRAIN_T4_4way_emotion_Qwen
+2026-12-24T00:35:04Z DONE_T4_4way_emotion_Qwen best_val=0.5775 ep=1 s=36.8
+2026-12-24T00:35:05Z TRAIN_T4_4way_emotion_Joint
+2026-12-24T00:36:17Z DONE_T4_4way_emotion_Joint best_val=0.5772 ep=2 s=72.8
+2026-12-24T00:36:17Z ALL_DONE_SUP_LADDER_GPU elapsed_s=710.4

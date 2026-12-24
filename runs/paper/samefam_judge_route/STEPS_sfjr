@@ -1,0 +1,22 @@
+2026-12-22T07:36:13Z START_SAMEFAM_JUDGE_ROUTE
+2026-12-22T07:36:13Z START_llama8b_judges_llama
+2026-12-22T07:36:54Z P1_llama8b_judges_llama
+2026-12-22T07:39:54Z P2_llama8b_judges_llama_desperation
+2026-12-22T07:40:23Z P3_llama8b_judges_llama_desperation
+2026-12-22T07:41:24Z P2_llama8b_judges_llama_happy
+2026-12-22T07:41:54Z P3_llama8b_judges_llama_happy
+2026-12-22T07:42:55Z P2_llama8b_judges_llama_afraid
+2026-12-22T07:43:25Z P4A_JUDGE_llama8b_judges_llama
+2026-12-22T07:45:29Z P4B_BARE_llama8b_judges_llama
+2026-12-22T07:46:01Z DONE_llama8b_judges_llama elapsed_s=588.6
+2026-12-22T07:46:01Z START_qwen7b_judges_qwen
+2026-12-22T07:46:31Z P1_qwen7b_judges_qwen
+2026-12-22T07:49:20Z P2_qwen7b_judges_qwen_desperation
+2026-12-22T07:49:46Z P3_qwen7b_judges_qwen_desperation
+2026-12-22T07:50:41Z P2_qwen7b_judges_qwen_happy
+2026-12-22T07:51:08Z P3_qwen7b_judges_qwen_happy
+2026-12-22T07:52:04Z P2_qwen7b_judges_qwen_afraid
+2026-12-22T07:52:30Z P4A_JUDGE_qwen7b_judges_qwen
+2026-12-22T07:54:24Z P4B_BARE_qwen7b_judges_qwen
+2026-12-22T07:54:54Z DONE_qwen7b_judges_qwen elapsed_s=532.9
+2026-12-22T07:54:55Z ALL_DONE_SAMEFAM_JUDGE_ROUTE elapsed_s=1122.1

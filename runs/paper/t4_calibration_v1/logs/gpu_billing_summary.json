@@ -1,0 +1,1 @@
+{"id":"9b3fc0a47fb248c88f42b0f322b7f58f","name":"t4-calibration-v1","region":"us-east-1","instance_type":"gpu_1x_a100_sxm4","price_cents_per_hour":199,"launch_utc":"2026-12-24T06:52:39Z","end_utc":"2026-12-24T07:05:00Z","duration_s":741,"est_cost_usd":0.4096,"reason":"JOB_DONE_6_SUCCESS","status":"terminated","active_instances_remaining":"0"}

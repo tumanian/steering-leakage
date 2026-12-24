@@ -1,0 +1,1 @@
+{"id":"759f057332ad431aa3f84bac79b3b829","name":"mlp-circuits-s1-llama","region":"us-east-1","instance_type":"gpu_1x_a100_sxm4","price_cents_per_hour":199,"launch_utc":"2026-12-24T09:00:11Z","end_utc":"2026-12-24T09:12:53Z","duration_s":762,"est_cost_usd":0.4212,"reason":"EXIT_RC_6","status":"terminated","active_instances_remaining":"0"}

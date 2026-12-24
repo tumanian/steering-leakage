@@ -1,0 +1,25 @@
+=== DATE UTC ===
+2026-12-24T07:03:18Z
+=== UNAME ===
+Linux 132-145-139-124 6.8.0-60-generic #63~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Apr 22 19:00:15 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+=== NVIDIA-SMI ===
+NVIDIA A100-SXM4-40GB, 40960 MiB, 570.148.08
+=== PYTHON / PACKAGES ===
+<string>:7: DeprecationWarning: The '__version__' attribute is deprecated and will be removed in MarkupSafe 3.1. Use feature detection, or `importlib.metadata.version("markupsafe")`, instead.
+<string>:8: DeprecationWarning: The '__version__' attribute is deprecated and will be removed in MarkupSafe 3.1. Use feature detection, or `importlib.metadata.version("markupsafe")`, instead.
+python: 3.10.12 (main, May 27 2025, 17:12:29) [GCC 11.4.0]
+platform: Linux-6.8.0-60-generic-x86_64-with-glibc2.35
+torch: 2.7.0
+transformers: 4.48.3
+huggingface_hub: 0.36.2
+sklearn: 0.23.2
+scipy: 1.8.0
+numpy: 1.21.5
+google.protobuf: 5.29.3
+sentencepiece: 0.2.0
+jinja2: 3.1.6
+markupsafe: 3.0.4
+cuda_available: True
+torch_cuda: 12.8
+cudnn: 90800
+gpu_name: NVIDIA A100-SXM4-40GB

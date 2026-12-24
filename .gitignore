@@ -1,7 +1,22 @@
 .env
 __pycache__/
-runs/
-*.npz
-*.pt
+*.pyc
 .git-stale*
 .keys/
+*.tmp
+*.tmp.*
+.DS_Store
+
+# Ephemeral Lambda VM state/IP logs
+runs/**/*_state/
+runs/**/*_state_*/
+runs/**/*_state*_orch.log
+runs/phase1_state/
+runs/phase1_stageB_state*/
+runs/phase2_step*_state/
+
+# Files >= 100 MB (exceed GitHub's 100 MB/file hard limit)
+runs/paper/ckpts/*.pt
+runs/paper/emotion_vs_mixed_control/checkpoints/*.pt
+runs/paper/mech_followup/trackA_ckpt_*.pt
+runs/phase0/reader_*.npz

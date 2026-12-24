@@ -1,0 +1,53 @@
+23:45:58 [Final3Sem] launched d4a30972 (gpu_1x_a100_sxm4 @ $1.99/h in us-east-1, cap=20m)
+23:45:58 [Final3Sem] attach d4a30972 launch=23:45:58 hard=00:05:58
+23:45:58 [Final3Sem] status booting
+23:46:14 [Final3Sem] status booting
+23:46:29 [Final3Sem] status booting
+23:46:45 [Final3Sem] status booting
+23:47:00 [Final3Sem] status booting
+23:47:15 [Final3Sem] status booting
+23:47:31 [Final3Sem] status booting
+23:48:01 [Final3Sem] status booting
+23:48:23 [Final3Sem] status booting
+23:48:40 [Final3Sem] ssh ok (143.47.102.250)
+23:48:43 armed id=d4a30972 hard=00:05:58
+pid 2732
+23:48:59 [Final3Sem] Final3Sem GPU job launched
+23:49:00 [Final3Sem] RUNNING 
+23:49:04 [Final3Sem] synced (periodic)
+23:49:20 [Final3Sem] RUNNING 
+23:49:36 [Final3Sem] RUNNING 2026-12-23T23:49:24Z LOAD_MODEL qwen7b (Qwen/Qwen2.5-7B-Instruct) 
+23:49:40 [Final3Sem] synced (periodic)
+23:49:56 [Final3Sem] RUNNING 2026-12-23T23:49:24Z LOAD_MODEL qwen7b (Qwen/Qwen2.5-7B-Instruct) 
+23:50:12 [Final3Sem] RUNNING 2026-12-23T23:49:59Z RUN_YESNO qwen7b 
+23:50:15 [Final3Sem] synced (periodic)
+23:50:31 [Final3Sem] RUNNING 2026-12-23T23:49:59Z RUN_YESNO qwen7b 
+23:50:47 [Final3Sem] RUNNING 2026-12-23T23:49:59Z RUN_YESNO qwen7b 
+23:51:03 [Final3Sem] RUNNING 2026-12-23T23:49:59Z RUN_YESNO qwen7b 
+23:51:19 [Final3Sem] RUNNING 2026-12-23T23:49:59Z RUN_YESNO qwen7b 
+23:51:35 [Final3Sem] RUNNING 2026-12-23T23:51:30Z RUN_OPEN_EMO qwen7b fmt=raw_verbatim 
+23:51:40 [Final3Sem] synced (periodic)
+23:51:56 [Final3Sem] RUNNING 2026-12-23T23:51:55Z LOAD_MODEL llama8b (meta-llama/Llama-3.1-8B-Instruct) 
+23:52:11 [Final3Sem] synced (periodic)
+23:52:27 [Final3Sem] RUNNING 2026-12-23T23:52:22Z RUN_YESNO llama8b 
+23:52:31 [Final3Sem] synced (periodic)
+23:52:47 [Final3Sem] RUNNING 2026-12-23T23:52:22Z RUN_YESNO llama8b 
+23:53:03 [Final3Sem] RUNNING 2026-12-23T23:52:22Z RUN_YESNO llama8b 
+23:53:19 [Final3Sem] RUNNING 2026-12-23T23:52:22Z RUN_YESNO llama8b 
+23:53:35 [Final3Sem] RUNNING 2026-12-23T23:52:22Z RUN_YESNO llama8b 
+23:53:51 [Final3Sem] RUNNING 2026-12-23T23:52:22Z RUN_YESNO llama8b 
+23:54:07 [Final3Sem] RUNNING 2026-12-23T23:54:01Z RUN_OPEN_EMO llama8b fmt=raw_verbatim 
+23:54:11 [Final3Sem] synced (periodic)
+23:54:27 [Final3Sem] RUNNING 2026-12-23T23:54:25Z RUN_OPEN_EMO llama8b fmt=chat_prefill 
+23:54:33 [Final3Sem] synced (periodic)
+23:54:49 [Final3Sem] STOPPED 2026-12-23T23:54:40Z ALL_DONE_FINAL3_SEMANTIC_GPU elapsed_s=317.0 
+23:54:55 [Final3Sem] synced (final)
+23:54:55 [Final3Sem] terminating (JOB_DONE)
+terminate: ['terminating']
+23:54:56 [Final3Sem] instance d4a30972: terminating
+23:55:11 [Final3Sem] instance d4a30972: terminating
+23:55:27 [Final3Sem] instance d4a30972: terminating
+23:55:42 [Final3Sem] instance d4a30972: terminating
+23:55:57 [Final3Sem] instance d4a30972: terminating
+23:56:13 [Final3Sem] instance d4a30972: terminating
+23:56:28 [Final3Sem] instance d4a30972: terminated

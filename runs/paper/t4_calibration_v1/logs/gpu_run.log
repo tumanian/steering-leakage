@@ -1,0 +1,59 @@
+Preparing environment
+[T4-BERT] device=cuda model=answerdotai/ModernBERT-base seeds=[0, 1, 2]
+2026-12-24 06:56:46.206255: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798095406.259765    2588 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1798095406.275905    2588 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1798095406.368330    2588 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798095406.368373    2588 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798095406.368376    2588 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798095406.368379    2588 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+[T4-BERT] Pinned model revision: 8949b909ec900327062f0ebf497f51aef5e6f0c8
+[TOK] Llama/train: n=2393 mean=195.4 p95=503 max=1024 trunc=4
+[TOK] Llama/val: n=766 mean=158.6 p95=394 max=781 trunc=0
+[TOK] Llama/test: n=894 mean=148.5 p95=369 max=840 trunc=0
+[TOK] Qwen/train: n=2394 mean=185.5 p95=457 max=1024 trunc=1
+[TOK] Qwen/val: n=765 mean=156.1 p95=362 max=687 trunc=0
+[TOK] Qwen/test: n=892 mean=154.9 p95=341 max=646 trunc=0
+  [INNER Llama s=0] ep=0 loss=1.4282 ovr=0.5240 acc=0.2547 f1=0.2132 lr_end=2.00e-05
+  [INNER Llama s=0] ep=1 loss=1.3784 ovr=0.5465 acc=0.2797 f1=0.2501 lr_end=1.00e-05
+  [INNER Llama s=0] ep=2 loss=1.3475 ovr=0.5581 acc=0.2965 f1=0.2818 lr_end=0.00e+00
+  [REFIT Llama s=0] ep=0/2 loss=1.4249 lr=0.00e+00->2.00e-05 (sched_steps=450)
+  [REFIT Llama s=0] ep=1/2 loss=1.3763 lr=2.00e-05->1.00e-05 (sched_steps=450)
+  [REFIT Llama s=0] ep=2/2 loss=1.3394 lr=1.00e-05->0.00e+00 (sched_steps=450)
+[DONE] modernbert_Llama_seed0.json best_ep=2 inner_ovr=0.5581 elapsed=76.7s
+  [INNER Llama s=1] ep=0 loss=1.4188 ovr=0.5278 acc=0.2526 f1=0.1244 lr_end=2.00e-05
+  [INNER Llama s=1] ep=1 loss=1.3790 ovr=0.5481 acc=0.2651 f1=0.1867 lr_end=1.00e-05
+  [INNER Llama s=1] ep=2 loss=1.3404 ovr=0.5545 acc=0.3111 f1=0.2982 lr_end=0.00e+00
+  [REFIT Llama s=1] ep=0/2 loss=1.4206 lr=0.00e+00->2.00e-05 (sched_steps=450)
+  [REFIT Llama s=1] ep=1/2 loss=1.3736 lr=2.00e-05->1.00e-05 (sched_steps=450)
+  [REFIT Llama s=1] ep=2/2 loss=1.3316 lr=1.00e-05->0.00e+00 (sched_steps=450)
+[DONE] modernbert_Llama_seed1.json best_ep=2 inner_ovr=0.5545 elapsed=64.8s
+  [INNER Llama s=2] ep=0 loss=1.4215 ovr=0.5237 acc=0.2463 f1=0.1294 lr_end=2.00e-05
+  [INNER Llama s=2] ep=1 loss=1.3804 ovr=0.5580 acc=0.3006 f1=0.2772 lr_end=1.00e-05
+  [INNER Llama s=2] ep=2 loss=1.3438 ovr=0.5574 acc=0.3006 f1=0.2913 lr_end=0.00e+00
+  [REFIT Llama s=2] ep=0/1 loss=1.4207 lr=0.00e+00->2.00e-05 (sched_steps=450)
+  [REFIT Llama s=2] ep=1/1 loss=1.3823 lr=2.00e-05->1.00e-05 (sched_steps=450)
+[DONE] modernbert_Llama_seed2.json best_ep=1 inner_ovr=0.5580 elapsed=55.1s
+  [INNER Qwen s=0] ep=0 loss=1.4176 ovr=0.5464 acc=0.2646 f1=0.1697 lr_end=2.00e-05
+  [INNER Qwen s=0] ep=1 loss=1.3588 ovr=0.5541 acc=0.2729 f1=0.2166 lr_end=1.00e-05
+  [INNER Qwen s=0] ep=2 loss=1.3090 ovr=0.5524 acc=0.2625 f1=0.2505 lr_end=0.00e+00
+  [REFIT Qwen s=0] ep=0/1 loss=1.4226 lr=0.00e+00->2.00e-05 (sched_steps=450)
+  [REFIT Qwen s=0] ep=1/1 loss=1.3611 lr=2.00e-05->1.00e-05 (sched_steps=450)
+[DONE] modernbert_Qwen_seed0.json best_ep=1 inner_ovr=0.5541 elapsed=54.0s
+  [INNER Qwen s=1] ep=0 loss=1.4129 ovr=0.5198 acc=0.2625 f1=0.2017 lr_end=2.00e-05
+  [INNER Qwen s=1] ep=1 loss=1.3593 ovr=0.5309 acc=0.2771 f1=0.1930 lr_end=1.00e-05
+  [INNER Qwen s=1] ep=2 loss=1.3019 ovr=0.5362 acc=0.2646 f1=0.2579 lr_end=0.00e+00
+  [REFIT Qwen s=1] ep=0/2 loss=1.4264 lr=0.00e+00->2.00e-05 (sched_steps=450)
+  [REFIT Qwen s=1] ep=1/2 loss=1.3592 lr=2.00e-05->1.00e-05 (sched_steps=450)
+  [REFIT Qwen s=1] ep=2/2 loss=1.2924 lr=1.00e-05->0.00e+00 (sched_steps=450)
+[DONE] modernbert_Qwen_seed1.json best_ep=2 inner_ovr=0.5362 elapsed=63.4s
+  [INNER Qwen s=2] ep=0 loss=1.4184 ovr=0.5160 acc=0.2750 f1=0.2246 lr_end=2.00e-05
+  [INNER Qwen s=2] ep=1 loss=1.3739 ovr=0.5325 acc=0.2521 f1=0.1797 lr_end=1.00e-05
+  [INNER Qwen s=2] ep=2 loss=1.3188 ovr=0.5393 acc=0.2750 f1=0.2730 lr_end=0.00e+00
+  [REFIT Qwen s=2] ep=0/2 loss=1.4168 lr=0.00e+00->2.00e-05 (sched_steps=450)
+  [REFIT Qwen s=2] ep=1/2 loss=1.3666 lr=2.00e-05->1.00e-05 (sched_steps=450)
+  [REFIT Qwen s=2] ep=2/2 loss=1.3099 lr=1.00e-05->0.00e+00 (sched_steps=450)
+[DONE] modernbert_Qwen_seed2.json best_ep=2 inner_ovr=0.5393 elapsed=65.0s
+[T4-BERT] All 6 models finished in 390.8s
+SUCCESS

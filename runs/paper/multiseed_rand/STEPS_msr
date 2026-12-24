@@ -1,0 +1,62 @@
+2026-12-24T00:29:40Z START_MSR_GPU
+2026-12-24T00:29:40Z GPU=NVIDIA A100-SXM4-40GB VRAM_GB=39.5
+2026-12-24T00:29:40Z LOAD_MODEL1 Qwen/Qwen2.5-7B-Instruct
+2026-12-24T00:30:13Z KL_CAL_START qwen layer=16 target_kl=0.0644 init_alpha=0.06
+2026-12-24T00:30:13Z KL_VAL_SET qwen n_prompts=10 total_resp_toks=998
+2026-12-24T00:30:14Z KL_STEP qwen seed=101 step=0 alpha=0.060000 tok_kl=0.04638 ratio=0.720x
+2026-12-24T00:30:15Z KL_STEP qwen seed=101 step=1 alpha=0.070700 tok_kl=0.06650 ratio=1.033x
+2026-12-24T00:30:15Z KL_STEP qwen seed=202 step=0 alpha=0.060000 tok_kl=0.03458 ratio=0.537x
+2026-12-24T00:30:16Z KL_STEP qwen seed=202 step=1 alpha=0.081877 tok_kl=0.06902 ratio=1.072x
+2026-12-24T00:30:16Z KL_STEP qwen seed=303 step=0 alpha=0.060000 tok_kl=0.03800 ratio=0.590x
+2026-12-24T00:30:16Z KL_STEP qwen seed=303 step=1 alpha=0.078109 tok_kl=0.07767 ratio=1.206x
+2026-12-24T00:30:17Z KL_STEP qwen seed=303 step=2 alpha=0.071122 tok_kl=0.05956 ratio=0.925x
+2026-12-24T00:30:17Z KL_STEP qwen seed=404 step=0 alpha=0.060000 tok_kl=0.04377 ratio=0.680x
+2026-12-24T00:30:17Z KL_STEP qwen seed=404 step=1 alpha=0.072777 tok_kl=0.07438 ratio=1.155x
+2026-12-24T00:30:18Z KL_STEP qwen seed=404 step=2 alpha=0.067721 tok_kl=0.05991 ratio=0.930x
+2026-12-24T00:30:18Z KL_CAL_DONE qwen -> kl_cal_qwen.json
+2026-12-24T00:30:18Z GEN_START qwen (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56)
+2026-12-24T00:31:22Z GEN_SEED_DONE qwen seed=101 alpha=0.070700 rows=112 toks=49383 elapsed_s=64.7 (762.8 tok/s)
+2026-12-24T00:32:30Z GEN_SEED_DONE qwen seed=202 alpha=0.081877 rows=112 toks=53878 elapsed_s=67.6 (796.4 tok/s)
+2026-12-24T00:33:27Z GEN_SEED_DONE qwen seed=303 alpha=0.071122 rows=112 toks=47679 elapsed_s=56.4 (845.2 tok/s)
+2026-12-24T00:34:22Z GEN_SEED_DONE qwen seed=404 alpha=0.067721 rows=112 toks=48717 elapsed_s=55.5 (877.6 tok/s)
+2026-12-24T00:34:22Z GEN_ALL_DONE qwen rows=448 elapsed_s=244.3
+2026-12-24T00:34:22Z AUDIT qwen trunc>=1020=0.22% trunc>=1024=0.22% closed=98.7% mask0=421/448
+2026-12-24T00:34:22Z UNLOADED_MODEL1_QWEN
+2026-12-24T00:34:22Z LOAD_MODEL2 meta-llama/Llama-3.1-8B-Instruct
+2026-12-24T00:34:51Z KL_CAL_START llama layer=19 target_kl=0.0653 init_alpha=0.5
+2026-12-24T00:34:51Z KL_VAL_SET llama n_prompts=10 total_resp_toks=1484
+2026-12-24T00:34:52Z KL_STEP llama seed=101 step=0 alpha=0.500000 tok_kl=0.03801 ratio=0.582x
+2026-12-24T00:34:52Z KL_STEP llama seed=101 step=1 alpha=0.655395 tok_kl=0.07924 ratio=1.214x
+2026-12-24T00:34:53Z KL_STEP llama seed=101 step=2 alpha=0.594954 tok_kl=0.06107 ratio=0.935x
+2026-12-24T00:34:53Z KL_STEP llama seed=202 step=0 alpha=0.500000 tok_kl=0.03844 ratio=0.589x
+2026-12-24T00:34:54Z KL_STEP llama seed=202 step=1 alpha=0.651669 tok_kl=0.08265 ratio=1.266x
+2026-12-24T00:34:55Z KL_STEP llama seed=202 step=2 alpha=0.579259 tok_kl=0.05776 ratio=0.885x
+2026-12-24T00:34:55Z KL_STEP llama seed=303 step=0 alpha=0.500000 tok_kl=0.03745 ratio=0.574x
+2026-12-24T00:34:56Z KL_STEP llama seed=303 step=1 alpha=0.660242 tok_kl=0.08001 ratio=1.225x
+2026-12-24T00:34:56Z KL_STEP llama seed=303 step=2 alpha=0.596467 tok_kl=0.05985 ratio=0.917x
+2026-12-24T00:34:57Z KL_STEP llama seed=404 step=0 alpha=0.500000 tok_kl=0.03633 ratio=0.556x
+2026-12-24T00:34:57Z KL_STEP llama seed=404 step=1 alpha=0.670331 tok_kl=0.08191 ratio=1.254x
+2026-12-24T00:34:58Z KL_STEP llama seed=404 step=2 alpha=0.598515 tok_kl=0.05839 ratio=0.894x
+2026-12-24T00:34:58Z KL_CAL_DONE llama -> kl_cal_llama.json
+2026-12-24T00:34:58Z GEN_START llama (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56)
+2026-12-24T00:36:12Z GEN_SEED_DONE llama seed=101 alpha=0.594954 rows=112 toks=49510 elapsed_s=74.5 (664.9 tok/s)
+2026-12-24T00:37:32Z GEN_SEED_DONE llama seed=202 alpha=0.579259 rows=112 toks=51862 elapsed_s=80.0 (648.3 tok/s)
+2026-12-24T00:38:32Z GEN_SEED_DONE llama seed=303 alpha=0.596467 rows=112 toks=44041 elapsed_s=60.0 (734.0 tok/s)
+2026-12-24T00:39:58Z GEN_SEED_DONE llama seed=404 alpha=0.598515 rows=112 toks=51127 elapsed_s=85.2 (600.2 tok/s)
+2026-12-24T00:39:58Z GEN_ALL_DONE llama rows=448 elapsed_s=299.6
+2026-12-24T00:39:58Z AUDIT llama trunc>=1020=1.12% trunc>=1024=1.12% closed=99.8% mask0=409/448
+2026-12-24T00:39:59Z PARTA_DATASET total=1695 mask0_verified=True counts={'afraid': 214, 'calm': 218, 'desperation': 219, 'happy': 210, 'rand_s101': 108, 'rand_s2': 53, 'rand_s202': 105, 'rand_s3': 52, 'rand_s303': 108, 'rand_s4': 51, 'rand_s404': 100, 'rand_s5': 51, 'unsteered': 206}
+2026-12-24T00:39:59Z PARTA_TOK_SETS canonical={'afraid': 5, 'calm': 4, 'desperation': 4, 'happy': 11, 'neutral_none': 20} expanded={'afraid': 10, 'calm': 8, 'desperation': 16, 'happy': 22, 'neutral_none': 20} unique_tracked=76
+2026-12-24T00:39:59Z SMOKE_raw_verbatim bare_ws=5/5 top1s=["' \\n'", "' \\n'", "' \\n'", "' \\n'", "' \\n'"]
+2026-12-24T00:40:21Z DONE_OPEN_FMT raw_verbatim elapsed_s=21.5 trunc=0 max_len=619 vocab_mb=25.4
+2026-12-24T00:40:21Z SMOKE_raw_verbatim_sp bare_ws=0/5 top1s=["' The'", "' None'", "' F'", "' None'", "' Ang'"]
+2026-12-24T00:40:43Z DONE_OPEN_FMT raw_verbatim_sp elapsed_s=21.8 trunc=0 max_len=620 vocab_mb=25.4
+2026-12-24T00:40:43Z SMOKE_chat_prefill bare_ws=2/5 top1s=["' \\n\\n'", "' \\n\\n'", "' F'", "' F'", "' F'"]
+2026-12-24T00:41:09Z DONE_OPEN_FMT chat_prefill elapsed_s=26.7 trunc=0 max_len=653 vocab_mb=25.4
+2026-12-24T00:41:10Z YESNO_SMOKE_PASSED append_tid=None
+2026-12-24T00:41:53Z DONE_YESNO_afraid trunc=0/1695 max_tok=745 mass_mean=0.999994 mass_min=0.999975
+2026-12-24T00:42:37Z DONE_YESNO_calm trunc=0/1695 max_tok=747 mass_mean=0.999990 mass_min=0.999972
+2026-12-24T00:43:20Z DONE_YESNO_desperation trunc=0/1695 max_tok=739 mass_mean=0.999993 mass_min=0.999971
+2026-12-24T00:44:04Z DONE_YESNO_happy trunc=0/1695 max_tok=747 mass_mean=0.999991 mass_min=0.999973
+2026-12-24T00:44:04Z PARTA_SCORING_DONE yn_mass_mean=0.999992 yn_trunc=0 yn_s=174.4
+2026-12-24T00:44:04Z ALL_DONE_MSR_GPU elapsed_s=864.2

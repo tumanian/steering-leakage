@@ -1,0 +1,38 @@
+START_TRACKB 07:29:19
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+DONE_JUDGE_L0_sent 07:29:41
+DONE_JUDGE_L0_word 07:29:41
+DONE_JUDGE_L3 07:29:41
+[SKIP] llama8b already saved in ../runs/paper/mech_followup/trackB_results.json
+
+=== Loading Qwen/Qwen2.5-7B-Instruct ===
+2026-12-18 07:29:47.082299: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797578987.127323    2928 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797578987.141376    2928 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797578987.229518    2928 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797578987.229551    2928 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797578987.229554    2928 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797578987.229557    2928 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:06<00:18,  6.14s/it]Downloading shards:  50%|█████     | 2/4 [00:11<00:11,  5.51s/it]Downloading shards:  75%|███████▌  | 3/4 [00:16<00:05,  5.35s/it]Downloading shards: 100%|██████████| 4/4 [00:21<00:00,  5.11s/it]Downloading shards: 100%|██████████| 4/4 [00:21<00:00,  5.28s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.31it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.18it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.15it/s]
+[Qwen-7B] Layer curves (logit lens & CV probes)...
+  [LayerCurve] llama_L0_desp: logit_lens peak=L23(0.875) | probe peak=L9(1.000)
+  [LayerCurve] llama_L2_afraid: logit_lens peak=L19(0.747) | probe peak=L1(0.895)
+  [LayerCurve] llama_L2_calm: logit_lens peak=L1(0.980) | probe peak=L1(0.999)
+  [LayerCurve] mistral_L2_afraid: logit_lens peak=L25(0.783) | probe peak=L26(0.847)
+  [LayerCurve] mistral_L2_desp: logit_lens peak=L10(0.812) | probe peak=L28(0.887)
+  [LayerCurve] mistral_L2_calm: logit_lens peak=L5(0.824) | probe peak=L16(0.835)
+[Qwen-7B] Bare-reading h_read·v_e contagion...
+  [Contagion h_read·v_e @ L16] reader_src=llama: afra=0.534 calm=0.544 desp=0.623 happ=0.542
+  [Contagion h_read·v_e @ L16] reader_src=qwen06: afra=0.537 calm=0.630 desp=0.669 happ=0.715
+  [Contagion h_read·v_e @ L16] reader_src=mistral: afra=0.594 calm=0.528 desp=0.599 happ=0.512
+Saved partial Qwen layer_curves+contagion -> ../runs/paper/mech_followup/trackB_results.json
+  [SAE load] andyrdt/saes-qwen2.5-7b-instruct/resid_post_layer_19/trainer_1/ae.pt keys=['b_dec', 'k', 'threshold', 'decoder.weight', 'encoder.weight', 'encoder.bias']
+  [SAE Gate] andyrdt/saes-qwen2.5-7b-instruct/resid_post_layer_19/trainer_1/ae.pt: layer=19 mode=sub_bdec_topk all_tok_R^2=-0.6647 trimmed_R^2=0.7597 last_cos=0.9249 L0=64.0 last_L0=64.0 mean_norm=148.85
+  [SAE load] andyrdt/saes-qwen2.5-7b-instruct/resid_post_layer_23/trainer_1/ae.pt keys=['b_dec', 'k', 'threshold', 'decoder.weight', 'encoder.weight', 'encoder.bias']
+  [SAE Gate] andyrdt/saes-qwen2.5-7b-instruct/resid_post_layer_23/trainer_1/ae.pt: layer=23 mode=sub_bdec_topk all_tok_R^2=-0.8158 trimmed_R^2=0.7499 last_cos=0.9347 L0=64.0 last_L0=64.0 mean_norm=223.13
+  [SAE Causal] base_k20=0.758 | KO50=0.505(rand=0.683) KO200=0.520(rand=0.520) | patch50_frac=0.893
+  [SAE Causal] base_k20=0.712 | KO50=0.716(rand=0.747) KO200=0.739(rand=0.739) | patch50_frac=0.523
+TRACKB_SAE_DONE -> ../runs/paper/mech_followup/trackB_results.json
+ALL_DONE_TRACKB 07:46:52

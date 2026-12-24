@@ -1,0 +1,23 @@
+2026-12-23T23:49:23Z START_FINAL3_SEMANTIC_GPU
+2026-12-23T23:49:24Z DATA_VERIFIED n_total=976 n_canon_prompts=28 parity=True
+2026-12-23T23:49:24Z LOAD_MODEL qwen7b (Qwen/Qwen2.5-7B-Instruct)
+2026-12-23T23:49:59Z LOADED qwen7b in 35.0s
+2026-12-23T23:49:59Z RUN_YESNO qwen7b
+2026-12-23T23:51:30Z DONE_YESNO qwen7b elapsed_s=91.1 mass=1.000000
+2026-12-23T23:51:30Z RUN_OPEN_EMO qwen7b fmt=raw_verbatim
+2026-12-23T23:51:41Z DONE_OPEN_EMO qwen7b fmt=raw_verbatim elapsed_s=11.2 npz_mb=20.9
+2026-12-23T23:51:41Z RUN_OPEN_EMO qwen7b fmt=chat_prefill
+2026-12-23T23:51:55Z DONE_OPEN_EMO qwen7b fmt=chat_prefill elapsed_s=13.3 npz_mb=20.9
+2026-12-23T23:51:55Z LOAD_MODEL llama8b (meta-llama/Llama-3.1-8B-Instruct)
+2026-12-23T23:52:22Z LOADED llama8b in 26.6s
+2026-12-23T23:52:22Z RUN_YESNO llama8b
+2026-12-23T23:54:01Z DONE_YESNO llama8b elapsed_s=98.9 mass=0.999993
+2026-12-23T23:54:01Z RUN_OPEN_EMO llama8b fmt=raw_verbatim
+2026-12-23T23:54:13Z DONE_OPEN_EMO llama8b fmt=raw_verbatim elapsed_s=12.1 npz_mb=17.6
+2026-12-23T23:54:13Z RUN_OPEN_EMO llama8b fmt=raw_verbatim_sp
+2026-12-23T23:54:25Z DONE_OPEN_EMO llama8b fmt=raw_verbatim_sp elapsed_s=12.2 npz_mb=17.6
+2026-12-23T23:54:25Z RUN_OPEN_EMO llama8b fmt=chat_prefill
+2026-12-23T23:54:40Z DONE_OPEN_EMO llama8b fmt=chat_prefill elapsed_s=14.9 npz_mb=17.6
+2026-12-23T23:54:40Z ALL_DONE_FINAL3_SEMANTIC_GPU elapsed_s=317.0
+2026-12-23T23:56:50Z START_ANALYZE_LOCAL
+2026-12-24T00:06:23Z ALL_DONE_ANALYZE_LOCAL elapsed_s=572.5 results_mb=6.07

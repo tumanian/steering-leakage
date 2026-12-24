@@ -1,0 +1,11 @@
+START_B 00:44:53
+SURP_steer_vs_unsteered 00:44:53
+MBERT_steer_vs_unsteered 00:50:45
+SURP_rand_vs_unsteered 00:51:05
+MBERT_rand_vs_unsteered 00:53:28
+SURP_emotion4 00:53:49
+MBERT_emotion4 00:58:20
+SURP_afraid75_vs_unsteered 00:58:39
+MBERT_afraid75_vs_unsteered 01:01:03
+MBERT_MASKED_steer_vs_unsteered 01:07:05
+MBERT_MASKED_emotion4 01:12:04

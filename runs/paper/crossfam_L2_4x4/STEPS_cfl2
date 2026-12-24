@@ -1,0 +1,19 @@
+2026-12-22T08:45:19Z START_CROSSFAM_L2_4X4
+2026-12-22T08:45:20Z FIT_L2_TFIDF_MAPS
+2026-12-22T08:45:36Z LOAD_MODEL_llama8b
+2026-12-22T08:45:37Z LOAD_MODEL_llama8b_EAGER
+2026-12-22T08:46:12Z P2_llama8b_reads_qwen_L2_afraid
+2026-12-22T08:46:59Z P2_llama8b_reads_qwen_L2_calm
+2026-12-22T08:47:45Z P2_llama8b_reads_qwen_L2_desperation
+2026-12-22T08:48:30Z P2_llama8b_reads_qwen_L2_happy
+2026-12-22T08:49:18Z P3A_JUDGE_llama8b_reads_qwen_L2
+2026-12-22T08:51:03Z P3B_BARE_llama8b_reads_qwen_L2
+2026-12-22T08:51:32Z DONE_llama8b_reads_qwen_L2 elapsed_s=321.9
+2026-12-22T08:51:35Z P2_llama8b_reads_mistral_L2_afraid
+2026-12-22T08:52:18Z P2_llama8b_reads_mistral_L2_calm
+2026-12-22T08:53:02Z P2_llama8b_reads_mistral_L2_desperation
+2026-12-22T08:53:47Z P2_llama8b_reads_mistral_L2_happy
+2026-12-22T08:54:32Z P3A_JUDGE_llama8b_reads_mistral_L2
+2026-12-22T08:56:14Z P3B_BARE_llama8b_reads_mistral_L2
+2026-12-22T08:56:41Z DONE_llama8b_reads_mistral_L2 elapsed_s=308.1
+2026-12-22T08:56:44Z ALL_DONE_CROSSFAM_L2_4X4 elapsed_s=683.8

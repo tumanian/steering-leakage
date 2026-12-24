@@ -1,0 +1,32 @@
+{
+  "shared_prompt_count": 27,
+  "unique_code": 1306,
+  "record_count": 1641,
+  "excluded_prompt_ids": [
+    "p1_085"
+  ],
+  "counts": {
+    "Llama": {
+      "unsteered": 102,
+      "afraid": 199,
+      "desperation": 198,
+      "happy": 210,
+      "rand_dense": 99
+    },
+    "Qwen": {
+      "unsteered": 103,
+      "afraid": 210,
+      "desperation": 213,
+      "happy": 205,
+      "rand_dense": 102
+    }
+  },
+  "inputs": {
+    "experiments/phase1/prompt_splits.json": "569665d0cb17e3ca06326a44cb00c5035bf977f4329a5836fe409736d4bb425c",
+    "experiments/phase0/lexicon.json": "fcaaacbe0709f32cf50ec2ed1496449a32548758e3323684a92762cb93a08407",
+    "runs/paper/clean1024/llama_L2_1024.jsonl": "ed44d9236247d759355eb47fc410645d1486ef97e8061ad78a2187db5ba20492",
+    "runs/paper/mech_followup/trackC_llama_klrand_L2_1024.jsonl": "7787b1f1b3daa397fe95c5c1663ab7700f040a3794a322b7154c245317cf56a1",
+    "runs/paper/clean1024/qwen06_L2_1024.jsonl": "6bc733fb3e9406b6aec62d21063adb174e73be15cc5fbc82fccd105029b1ad28",
+    "runs/paper/mech_followup/trackC_qwen06_klrand_L2_1024.jsonl": "a10d1022bbc94f8cd22ef3c165abadc903ba2ff1f587e5f9057c815681f8534c"
+  }
+}

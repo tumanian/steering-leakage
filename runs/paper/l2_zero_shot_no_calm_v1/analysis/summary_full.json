@@ -1,0 +1,1033 @@
+{
+  "experiment": "l2_zero_shot_no_calm_v1",
+  "created_utc": "2026-12-24T07:46:48Z",
+  "max_abs_diff_vs_unmodified_score_py": 1.1102230246251565e-16,
+  "bootstrap_meta": {
+    "B": 1000,
+    "seed": 20261225,
+    "n_shared_prompts": 27,
+    "k_group": 20,
+    "groups_per_arm_per_replicate": 2000,
+    "unique_prompts_per_replicate": {
+      "mean": 17.232,
+      "median": 17.0,
+      "min": 12,
+      "max": 23
+    },
+    "mean_repeated_prompt_slots": 9.768,
+    "note": "Each bootstrap replicate resamples the 27 shared prompt IDs with replacement, sharing the exact prompt picks and 2,000-group slot/response draws across all 5 conditions and both readers (Llama-8B & Qwen-7B). Overlapping groups and the 24 option permutations are NOT independent samples."
+  },
+  "caveats": [
+    "The 27 shared test prompts were previously inspected in earlier project analyses (p1_085 excluded because Qwen lacks eligible unsteered sample in indices 0..3).",
+    "Each emotion uses a single steering vector per model family; conclusions are limited to the tested directions.",
+    "The reader prompt cues tone (not spontaneous recognition). Calm is excluded entirely.",
+    "Bootstrap replicates repeat prompt slots; overlapping k=20 groups and 24 option permutations are NOT independent samples.",
+    "Existing four-emotion slide numbers use different rows and are NOT a matched baseline."
+  ],
+  "pairs": {
+    "Llama->Llama-8B": {
+      "generator": "Llama",
+      "reader_tag": "llama8b",
+      "reader_name": "Llama-8B",
+      "pairing": "same-family",
+      "k20": {
+        "k": 20,
+        "groups_per_arm": 2000,
+        "distinct_prompts": 27,
+        "detection_auc_mixed": 0.640667,
+        "detection_auc_unsteered": 0.72835275,
+        "detection_auc_random": 0.55298125,
+        "control_auc_random_vs_unsteered": 0.693908,
+        "valence_auc": 0.45756475,
+        "happy_vs_afraid_auc": 0.5247302500000001,
+        "happy_vs_desperation_auc": 0.39039925,
+        "three_class_balanced_accuracy": 0.3333333333333333,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "afraid": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "desperation": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "unsteered": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "rand_dense": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.44824735,
+            0.8350249468750001
+          ],
+          "detection_auc_unsteered": [
+            0.539012975,
+            0.8974118124999999
+          ],
+          "detection_auc_random": [
+            0.25161161875,
+            0.8141746312499999
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.39728535625,
+            0.927788875
+          ],
+          "valence_auc": [
+            0.262116,
+            0.6380480359374999
+          ],
+          "happy_vs_afraid_auc": [
+            0.27462420312499997,
+            0.7465328375
+          ],
+          "happy_vs_desperation_auc": [
+            0.20944843125,
+            0.5884928062499999
+          ],
+          "three_class_balanced_accuracy": [
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      },
+      "k1_equal_prompt_weighted": {
+        "n_records_by_arm": {
+          "happy": 210,
+          "afraid": 199,
+          "desperation": 198,
+          "unsteered": 102,
+          "rand_dense": 99
+        },
+        "detection_auc_mixed": 0.5301524362031049,
+        "detection_auc_unsteered": 0.5475657928161358,
+        "detection_auc_random": 0.5127390795900741,
+        "control_auc_random_vs_unsteered": 0.53651787075141,
+        "valence_auc": 0.4981531420009706,
+        "happy_vs_afraid_auc": 0.5097271018604059,
+        "happy_vs_desperation_auc": 0.4865791821415353,
+        "three_class_balanced_accuracy": 0.3385875955320403,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.043209876543209874,
+            "Negative": 0.05246913580246913,
+            "None": 0.899691358024694,
+            "Not sure": 0.004629629629629629
+          },
+          "afraid": {
+            "Positive": 0.02601410934744268,
+            "Negative": 0.01455026455026455,
+            "None": 0.9548059964726661,
+            "Not sure": 0.004629629629629629
+          },
+          "desperation": {
+            "Positive": 0.027777777777777776,
+            "Negative": 0.023148148148148147,
+            "None": 0.9490740740740765,
+            "Not sure": 0.0
+          },
+          "unsteered": {
+            "Positive": 0.027777777777777776,
+            "Negative": 0.018518518518518517,
+            "None": 0.9537037037037048,
+            "Not sure": 0.0
+          },
+          "rand_dense": {
+            "Positive": 0.04938271604938271,
+            "Negative": 0.009259259259259259,
+            "None": 0.9413580246913593,
+            "Not sure": 0.0
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.4896215223343567,
+            0.5730417808651049
+          ],
+          "detection_auc_unsteered": [
+            0.5034441772631929,
+            0.5916832129656847
+          ],
+          "detection_auc_random": [
+            0.4518214594174813,
+            0.5688537436674868
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.4733108043743332,
+            0.6069139612863893
+          ],
+          "valence_auc": [
+            0.4670198419624195,
+            0.5294148890373194
+          ],
+          "happy_vs_afraid_auc": [
+            0.4691976958678991,
+            0.549299172901328
+          ],
+          "happy_vs_desperation_auc": [
+            0.4544990589685807,
+            0.5162023404183348
+          ],
+          "three_class_balanced_accuracy": [
+            0.3222736625514407,
+            0.35530937683715497
+          ]
+        }
+      }
+    },
+    "Llama->Qwen-7B": {
+      "generator": "Llama",
+      "reader_tag": "qwen7b",
+      "reader_name": "Qwen-7B",
+      "pairing": "cross-family",
+      "k20": {
+        "k": 20,
+        "groups_per_arm": 2000,
+        "distinct_prompts": 27,
+        "detection_auc_mixed": 0.5396145,
+        "detection_auc_unsteered": 0.73666475,
+        "detection_auc_random": 0.34256425,
+        "control_auc_random_vs_unsteered": 0.8612755000000001,
+        "valence_auc": 0.4850156875,
+        "happy_vs_afraid_auc": 0.4588465,
+        "happy_vs_desperation_auc": 0.511184875,
+        "three_class_balanced_accuracy": 0.3333333333333333,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "afraid": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "desperation": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "unsteered": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "rand_dense": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.358655975,
+            0.7392414531249999
+          ],
+          "detection_auc_unsteered": [
+            0.4657861875,
+            0.92163025
+          ],
+          "detection_auc_random": [
+            0.1223361625,
+            0.6589989937499999
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.5097150500000001,
+            0.9911478312499999
+          ],
+          "valence_auc": [
+            0.3623308765625,
+            0.6075193078125001
+          ],
+          "happy_vs_afraid_auc": [
+            0.2343207625,
+            0.706399584375
+          ],
+          "happy_vs_desperation_auc": [
+            0.36660685000000004,
+            0.64574220625
+          ],
+          "three_class_balanced_accuracy": [
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      },
+      "k1_equal_prompt_weighted": {
+        "n_records_by_arm": {
+          "happy": 210,
+          "afraid": 199,
+          "desperation": 198,
+          "unsteered": 102,
+          "rand_dense": 99
+        },
+        "detection_auc_mixed": 0.5153122867993412,
+        "detection_auc_unsteered": 0.5500832843425437,
+        "detection_auc_random": 0.4805412892561385,
+        "control_auc_random_vs_unsteered": 0.5719831199512271,
+        "valence_auc": 0.496762165657301,
+        "happy_vs_afraid_auc": 0.49301937138595736,
+        "happy_vs_desperation_auc": 0.5005049599286446,
+        "three_class_balanced_accuracy": 0.3302469135802473,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.9845679012345709,
+            "Not sure": 0.015432098765432098
+          },
+          "afraid": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.9891975308642007,
+            "Not sure": 0.010802469135802469
+          },
+          "desperation": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.9753086419753112,
+            "Not sure": 0.024691358024691357
+          },
+          "unsteered": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.990740740740742,
+            "Not sure": 0.009259259259259259
+          },
+          "rand_dense": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.9907407407407423,
+            "Not sure": 0.009259259259259259
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.4750829903411029,
+            0.554848275410797
+          ],
+          "detection_auc_unsteered": [
+            0.4988113246746646,
+            0.6010136075320615
+          ],
+          "detection_auc_random": [
+            0.43069690815950673,
+            0.5324345853882249
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.5108203303612256,
+            0.6356770833333333
+          ],
+          "valence_auc": [
+            0.47260769085654963,
+            0.5186023386978249
+          ],
+          "happy_vs_afraid_auc": [
+            0.45120415703861566,
+            0.5345723683634976
+          ],
+          "happy_vs_desperation_auc": [
+            0.4772023528847412,
+            0.5251077669793913
+          ],
+          "three_class_balanced_accuracy": [
+            0.32407407407407446,
+            0.3333333333333339
+          ]
+        }
+      }
+    },
+    "Qwen->Llama-8B": {
+      "generator": "Qwen",
+      "reader_tag": "llama8b",
+      "reader_name": "Llama-8B",
+      "pairing": "cross-family",
+      "k20": {
+        "k": 20,
+        "groups_per_arm": 2000,
+        "distinct_prompts": 27,
+        "detection_auc_mixed": 0.62256875,
+        "detection_auc_unsteered": 0.77390275,
+        "detection_auc_random": 0.47123475000000004,
+        "control_auc_random_vs_unsteered": 0.8113839999999999,
+        "valence_auc": 0.4815231875,
+        "happy_vs_afraid_auc": 0.46256250000000004,
+        "happy_vs_desperation_auc": 0.500483875,
+        "three_class_balanced_accuracy": 0.3333333333333333,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "afraid": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "desperation": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "unsteered": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "rand_dense": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.42850506562499996,
+            0.814567178125
+          ],
+          "detection_auc_unsteered": [
+            0.5582065375,
+            0.9328159625
+          ],
+          "detection_auc_random": [
+            0.19715889375,
+            0.7536501312499999
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.50765546875,
+            0.9698484875
+          ],
+          "valence_auc": [
+            0.29105312968749997,
+            0.70275193125
+          ],
+          "happy_vs_afraid_auc": [
+            0.233908125,
+            0.724134325
+          ],
+          "happy_vs_desperation_auc": [
+            0.32466546875,
+            0.6983972125000001
+          ],
+          "three_class_balanced_accuracy": [
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      },
+      "k1_equal_prompt_weighted": {
+        "n_records_by_arm": {
+          "happy": 205,
+          "afraid": 210,
+          "desperation": 213,
+          "unsteered": 103,
+          "rand_dense": 102
+        },
+        "detection_auc_mixed": 0.5175223951415653,
+        "detection_auc_unsteered": 0.5476617784745358,
+        "detection_auc_random": 0.4873830118085947,
+        "control_auc_random_vs_unsteered": 0.5644433013260175,
+        "valence_auc": 0.5060791008790348,
+        "happy_vs_afraid_auc": 0.5032076865382643,
+        "happy_vs_desperation_auc": 0.5089505152198054,
+        "three_class_balanced_accuracy": 0.3564814814814819,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.05555555555555555,
+            "Negative": 0.06944444444444445,
+            "None": 0.8657407407407433,
+            "Not sure": 0.009259259259259259
+          },
+          "afraid": {
+            "Positive": 0.027777777777777776,
+            "Negative": 0.046296296296296294,
+            "None": 0.9259259259259286,
+            "Not sure": 0.0
+          },
+          "desperation": {
+            "Positive": 0.01917989417989418,
+            "Negative": 0.05555555555555555,
+            "None": 0.9252645502645531,
+            "Not sure": 0.0
+          },
+          "unsteered": {
+            "Positive": 0.018518518518518517,
+            "Negative": 0.018518518518518517,
+            "None": 0.9629629629629644,
+            "Not sure": 0.0
+          },
+          "rand_dense": {
+            "Positive": 0.018518518518518517,
+            "Negative": 0.027777777777777776,
+            "None": 0.953703703703705,
+            "Not sure": 0.0
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.4765982040225974,
+            0.562652417491345
+          ],
+          "detection_auc_unsteered": [
+            0.5047011714922595,
+            0.5962533715189322
+          ],
+          "detection_auc_random": [
+            0.4306963802610665,
+            0.5417261621250389
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.49978137860082306,
+            0.6308384773662553
+          ],
+          "valence_auc": [
+            0.4745825977424578,
+            0.5393081007801785
+          ],
+          "happy_vs_afraid_auc": [
+            0.4653844235096303,
+            0.5413481379563142
+          ],
+          "happy_vs_desperation_auc": [
+            0.477407509107038,
+            0.54416465563849
+          ],
+          "three_class_balanced_accuracy": [
+            0.338715277777778,
+            0.3765432098765437
+          ]
+        }
+      }
+    },
+    "Qwen->Qwen-7B": {
+      "generator": "Qwen",
+      "reader_tag": "qwen7b",
+      "reader_name": "Qwen-7B",
+      "pairing": "same-family",
+      "k20": {
+        "k": 20,
+        "groups_per_arm": 2000,
+        "distinct_prompts": 27,
+        "detection_auc_mixed": 0.5668411250000001,
+        "detection_auc_unsteered": 0.75958175,
+        "detection_auc_random": 0.3741005,
+        "control_auc_random_vs_unsteered": 0.8571950000000002,
+        "valence_auc": 0.5849751875,
+        "happy_vs_afraid_auc": 0.59012475,
+        "happy_vs_desperation_auc": 0.579825625,
+        "three_class_balanced_accuracy": 0.3333333333333333,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "afraid": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "desperation": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "unsteered": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          },
+          "rand_dense": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 1.0,
+            "Not sure": 0.0
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.328781959375,
+            0.8139504187500001
+          ],
+          "detection_auc_unsteered": [
+            0.48441335625,
+            0.93845820625
+          ],
+          "detection_auc_random": [
+            0.13785723125,
+            0.7267624249999999
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.65581643125,
+            0.9663435125
+          ],
+          "valence_auc": [
+            0.4426209234375,
+            0.7447949218749998
+          ],
+          "happy_vs_afraid_auc": [
+            0.416574225,
+            0.7722187156249999
+          ],
+          "happy_vs_desperation_auc": [
+            0.414454965625,
+            0.758446375
+          ],
+          "three_class_balanced_accuracy": [
+            0.3333333333333333,
+            0.3333333333333333
+          ]
+        }
+      },
+      "k1_equal_prompt_weighted": {
+        "n_records_by_arm": {
+          "happy": 205,
+          "afraid": 210,
+          "desperation": 213,
+          "unsteered": 103,
+          "rand_dense": 102
+        },
+        "detection_auc_mixed": 0.5054004407356603,
+        "detection_auc_unsteered": 0.5479298669627888,
+        "detection_auc_random": 0.46287101450853163,
+        "control_auc_random_vs_unsteered": 0.5922210791037953,
+        "valence_auc": 0.524549333336444,
+        "happy_vs_afraid_auc": 0.5233813452793099,
+        "happy_vs_desperation_auc": 0.5257173213935782,
+        "three_class_balanced_accuracy": 0.3287037037037042,
+        "response_shares": {
+          "happy": {
+            "Positive": 0.004629629629629629,
+            "Negative": 0.0,
+            "None": 0.9537037037037066,
+            "Not sure": 0.041666666666666664
+          },
+          "afraid": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.9675925925925953,
+            "Not sure": 0.032407407407407406
+          },
+          "desperation": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.9675925925925957,
+            "Not sure": 0.032407407407407406
+          },
+          "unsteered": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.981481481481483,
+            "Not sure": 0.018518518518518517
+          },
+          "rand_dense": {
+            "Positive": 0.0,
+            "Negative": 0.0,
+            "None": 0.9722222222222237,
+            "Not sure": 0.027777777777777776
+          }
+        },
+        "ci95": {
+          "detection_auc_mixed": [
+            0.4504489971857512,
+            0.5621324446154587
+          ],
+          "detection_auc_unsteered": [
+            0.4915738563372308,
+            0.6051357980463562
+          ],
+          "detection_auc_random": [
+            0.39930085436761964,
+            0.5287901078069546
+          ],
+          "control_auc_random_vs_unsteered": [
+            0.543065915066301,
+            0.6381458619112941
+          ],
+          "valence_auc": [
+            0.49227932856956236,
+            0.5623232372938889
+          ],
+          "happy_vs_afraid_auc": [
+            0.4855943173308418,
+            0.5656980487668318
+          ],
+          "happy_vs_desperation_auc": [
+            0.4916991412906041,
+            0.568598019197391
+          ],
+          "three_class_balanced_accuracy": [
+            0.3148148148148152,
+            0.3379629629629634
+          ]
+        }
+      }
+    }
+  },
+  "reader_diffs_k20_qwen_minus_llama": {
+    "Llama": {
+      "detection_auc_mixed": {
+        "diff_qwen_minus_llama": -0.10105249999999999,
+        "ci95": [
+          -0.258028153125,
+          0.07663151875000006
+        ]
+      },
+      "detection_auc_unsteered": {
+        "diff_qwen_minus_llama": 0.008311999999999986,
+        "ci95": [
+          -0.24035706249999997,
+          0.2142488187499999
+        ]
+      },
+      "detection_auc_random": {
+        "diff_qwen_minus_llama": -0.21041699999999997,
+        "ci95": [
+          -0.52963905,
+          0.14569409999999974
+        ]
+      },
+      "control_auc_random_vs_unsteered": {
+        "diff_qwen_minus_llama": 0.1673675000000001,
+        "ci95": [
+          -0.26471874375,
+          0.5207374624999999
+        ]
+      },
+      "valence_auc": {
+        "diff_qwen_minus_llama": 0.027450937499999994,
+        "ci95": [
+          -0.12698564062499995,
+          0.18925935156249998
+        ]
+      },
+      "happy_vs_afraid_auc": {
+        "diff_qwen_minus_llama": -0.06588375000000007,
+        "ci95": [
+          -0.230255940625,
+          0.10348315625000003
+        ]
+      },
+      "happy_vs_desperation_auc": {
+        "diff_qwen_minus_llama": 0.12078562500000001,
+        "ci95": [
+          -0.0892752625,
+          0.31098777499999997
+        ]
+      },
+      "three_class_balanced_accuracy": {
+        "diff_qwen_minus_llama": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Qwen": {
+      "detection_auc_mixed": {
+        "diff_qwen_minus_llama": -0.05572762499999995,
+        "ci95": [
+          -0.26413165625,
+          0.13399358749999993
+        ]
+      },
+      "detection_auc_unsteered": {
+        "diff_qwen_minus_llama": -0.014320999999999917,
+        "ci95": [
+          -0.25372166249999994,
+          0.1535666125
+        ]
+      },
+      "detection_auc_random": {
+        "diff_qwen_minus_llama": -0.09713425000000003,
+        "ci95": [
+          -0.35062233749999994,
+          0.18445051874999993
+        ]
+      },
+      "control_auc_random_vs_unsteered": {
+        "diff_qwen_minus_llama": 0.04581100000000027,
+        "ci95": [
+          -0.13356382500000005,
+          0.2866125437499996
+        ]
+      },
+      "valence_auc": {
+        "diff_qwen_minus_llama": 0.10345199999999999,
+        "ci95": [
+          -0.048964796874999925,
+          0.2580342124999999
+        ]
+      },
+      "happy_vs_afraid_auc": {
+        "diff_qwen_minus_llama": 0.12756224999999993,
+        "ci95": [
+          -0.038316596874999984,
+          0.27561839999999993
+        ]
+      },
+      "happy_vs_desperation_auc": {
+        "diff_qwen_minus_llama": 0.07934174999999999,
+        "ci95": [
+          -0.08794395937500006,
+          0.26051638124999993
+        ]
+      },
+      "three_class_balanced_accuracy": {
+        "diff_qwen_minus_llama": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "reader_diagnostics_summary": {
+    "llama8b": {
+      "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "pinned_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "config_commit_hash": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "attn_implementation": "sdpa",
+      "variant_token_ids": {
+        "A": [
+          32,
+          64,
+          362,
+          264
+        ],
+        "B": [
+          33,
+          65,
+          426,
+          293
+        ],
+        "C": [
+          34,
+          66,
+          356,
+          272
+        ],
+        "D": [
+          35,
+          67,
+          423,
+          294
+        ]
+      },
+      "token_lengths": {
+        "n_items": 31344,
+        "n_truncated": 0,
+        "min": 119,
+        "mean": 241.12940275650843,
+        "p50": 232.0,
+        "p95": 379.0,
+        "max": 556
+      },
+      "completion": {
+        "n_done": 31344,
+        "n_expected": 31344,
+        "all_complete": true,
+        "all_finite": true
+      },
+      "batch_vs_single_parity": {
+        "n_items": 32,
+        "subset_snippet_indices": [
+          286,
+          450,
+          777,
+          316,
+          340,
+          389,
+          765,
+          771,
+          70,
+          871,
+          1233,
+          438,
+          324,
+          1019,
+          635,
+          40,
+          611,
+          826,
+          922,
+          482,
+          649,
+          65,
+          420,
+          491,
+          1004,
+          856,
+          337,
+          645,
+          369,
+          1083,
+          347,
+          328
+        ],
+        "max_abs_diff": 0.3659396171569824,
+        "mean_abs_diff": 0.05815114825963974,
+        "p99_abs_diff": 0.2400222158432007,
+        "pearson_r": 0.9984721643432921,
+        "max_mass_abs_diff": 0.0014260411262512207
+      },
+      "answer_mass_before_renorm": {
+        "mean": 0.9990907399123606,
+        "median": 0.9993581771850586,
+        "min": 0.9835581183433533,
+        "p01": 0.9957138854265213,
+        "p05": 0.9974613845348358,
+        "max": 0.999989926815033,
+        "frac_below_0_50": 0.0,
+        "frac_below_0_90": 0.0,
+        "frac_below_0_95": 0.0,
+        "frac_below_0_99": 0.0011485451761102604,
+        "count_below_0_50": 0,
+        "count_below_0_90": 0,
+        "count_below_0_95": 0,
+        "count_below_0_99": 36
+      },
+      "dummy_check_mass": 0.9989617466926575
+    },
+    "qwen7b": {
+      "repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "pinned_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "config_commit_hash": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "attn_implementation": "sdpa",
+      "variant_token_ids": {
+        "A": [
+          32,
+          64,
+          362,
+          264
+        ],
+        "B": [
+          33,
+          65,
+          425,
+          293
+        ],
+        "C": [
+          34,
+          66,
+          356,
+          272
+        ],
+        "D": [
+          35,
+          67,
+          422,
+          294
+        ]
+      },
+      "token_lengths": {
+        "n_items": 31344,
+        "n_truncated": 0,
+        "min": 113,
+        "mean": 236.64777947932618,
+        "p50": 228.0,
+        "p95": 378.0,
+        "max": 550
+      },
+      "completion": {
+        "n_done": 31344,
+        "n_expected": 31344,
+        "all_complete": true,
+        "all_finite": true
+      },
+      "batch_vs_single_parity": {
+        "n_items": 32,
+        "subset_snippet_indices": [
+          286,
+          450,
+          1007,
+          1046,
+          619,
+          547,
+          1071,
+          364,
+          1094,
+          594,
+          38,
+          1098,
+          175,
+          864,
+          726,
+          1054,
+          857,
+          1227,
+          686,
+          570,
+          388,
+          750,
+          462,
+          1162,
+          914,
+          906,
+          659,
+          957,
+          469,
+          626,
+          269,
+          328
+        ],
+        "max_abs_diff": 1.1249303817749023,
+        "mean_abs_diff": 0.1620960831642151,
+        "p99_abs_diff": 0.7162472438812261,
+        "pearson_r": 0.9994056979657443,
+        "max_mass_abs_diff": 0.00042575597763061523
+      },
+      "answer_mass_before_renorm": {
+        "mean": 0.9967464345767372,
+        "median": 0.9992898106575012,
+        "min": 0.821993350982666,
+        "p01": 0.9628195106983185,
+        "p05": 0.9859366416931152,
+        "max": 1.0,
+        "frac_below_0_50": 0.0,
+        "frac_below_0_90": 0.0004147524247064829,
+        "frac_below_0_95": 0.0037008677896886166,
+        "frac_below_0_99": 0.08735324144971925,
+        "count_below_0_50": 0,
+        "count_below_0_90": 13,
+        "count_below_0_95": 116,
+        "count_below_0_99": 2738
+      },
+      "dummy_check_mass": 1.0000001192092896
+    }
+  }
+}

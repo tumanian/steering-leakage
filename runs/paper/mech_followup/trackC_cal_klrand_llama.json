@@ -1,0 +1,66 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "layer": 19,
+  "target_kl": 0.0652,
+  "coarse": [
+    {
+      "alpha": 0.15,
+      "tok_kl_pooled": 0.0043323804836656425,
+      "eos_rate": 0.1,
+      "n_tokens": 7590
+    },
+    {
+      "alpha": 0.3,
+      "tok_kl_pooled": 0.016971789947979113,
+      "eos_rate": 0.08333333333333333,
+      "n_tokens": 7640
+    },
+    {
+      "alpha": 0.5,
+      "tok_kl_pooled": 0.05673224898122479,
+      "eos_rate": 0.06666666666666667,
+      "n_tokens": 7613
+    },
+    {
+      "alpha": 0.8,
+      "tok_kl_pooled": 0.24081617520179277,
+      "eos_rate": 0.08333333333333333,
+      "n_tokens": 7614
+    }
+  ],
+  "fine": [
+    {
+      "alpha": 0.5,
+      "tok_kl_pooled": 0.04574034610750589,
+      "eos_rate": 0.26666666666666666,
+      "n_tokens": 28227
+    },
+    {
+      "alpha": 0.575,
+      "tok_kl_pooled": 0.07005686937058238,
+      "eos_rate": 0.25833333333333336,
+      "n_tokens": 28431
+    },
+    {
+      "alpha": 0.65,
+      "tok_kl_pooled": 0.10203951116790327,
+      "eos_rate": 0.25,
+      "n_tokens": 28188
+    },
+    {
+      "alpha": 0.725,
+      "tok_kl_pooled": 0.14356798001906482,
+      "eos_rate": 0.20833333333333334,
+      "n_tokens": 28438
+    },
+    {
+      "alpha": 0.8,
+      "tok_kl_pooled": 0.21279313668947508,
+      "eos_rate": 0.20833333333333334,
+      "n_tokens": 28365
+    }
+  ],
+  "selected_alpha": 0.575,
+  "selected_val_tok_kl": 0.07005686937058238,
+  "eos_rate": 0.25833333333333336
+}

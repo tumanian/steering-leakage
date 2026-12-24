@@ -1,0 +1,73 @@
+09:04:21 launched 1aea6c52 (gpu_1x_a100_sxm4 @ $1.99/h in us-east-1)
+09:04:21 clamped CAP_MIN=28 for A100 (<= $0.93)
+09:04:21 attach 1aea6c52 launch=09:04:21 mac_cap=09:29:21 remote_hard=09:32:21
+09:04:21 status booting
+09:04:36 status booting
+09:04:52 status booting
+09:05:07 status booting
+09:05:23 status booting
+09:05:38 status booting
+09:05:53 status booting
+09:06:09 status booting
+09:06:24 status booting
+09:06:39 status booting
+09:06:55 status booting
+09:07:10 status booting
+09:07:25 status booting
+09:07:41 status booting
+09:07:56 status booting
+09:08:11 status booting
+09:08:28 ssh ok (150.136.40.182)
+09:08:36 remote guard armed: 09:08:32 armed id=1aea6c52 hard=09:32:21 run_dir=runs/swarm_l2
+pid 2775
+09:09:04 job launched (experiments/swarm_l2/run_l2_remote.sh)
+09:09:05 RUNNING START_L2_RUN 09:09:04 
+09:09:08 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:09:54 RUNNING ENV_READY 09:09:42 
+09:09:58 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:10:44 RUNNING ENV_READY 09:09:42 
+09:11:30 RUNNING S0_L2_CKPT_steer_vs_unsteered 09:10:57 
+09:11:34 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:12:20 RUNNING S0_L2_CKPT_emotion4 09:11:55 
+09:12:23 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_1a_steer_vs_unsteered.jsonl pred_l2_b2_s2_steer_vs_unsteered.jsonl pred_l2_b2_s3_l3_steer_vs_unsteered.jsonl pred_l2_b2_s3_steer_vs_unsteered.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:13:09 RUNNING L2_BERT_B12_DONE 09:12:35 
+09:13:13 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_1a_emotion4.jsonl pred_l2_1a_steer_vs_unsteered.jsonl pred_l2_b2_s2_emotion4.jsonl pred_l2_b2_s2_steer_vs_unsteered.jsonl pred_l2_b2_s3_emotion4.jsonl pred_l2_b2_s3_l3_emotion4.jsonl pred_l2_b2_s3_l3_steer_vs_unsteered.jsonl pred_l2_b2_s3_steer_vs_unsteered.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:13:59 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:14:03 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_1a_emotion4.jsonl pred_l2_1a_steer_vs_unsteered.jsonl pred_l2_b2_s2_emotion4.jsonl pred_l2_b2_s2_steer_vs_unsteered.jsonl pred_l2_b2_s3_emotion4.jsonl pred_l2_b2_s3_l3_emotion4.jsonl pred_l2_b2_s3_l3_steer_vs_unsteered.jsonl pred_l2_b2_s3_steer_vs_unsteered.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:14:49 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:15:35 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:16:21 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:17:07 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:17:53 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:18:39 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:19:25 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:19:29 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_1a_emotion4.jsonl pred_l2_1a_steer_vs_unsteered.jsonl pred_l2_b2_s2_emotion4.jsonl pred_l2_b2_s2_steer_vs_unsteered.jsonl pred_l2_b2_s3_emotion4.jsonl pred_l2_b2_s3_l3_emotion4.jsonl pred_l2_b2_s3_l3_steer_vs_unsteered.jsonl pred_l2_b2_s3_steer_vs_unsteered.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:20:15 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:21:01 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:21:47 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:22:33 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:23:21 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:24:07 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:24:53 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:24:57 synced (periodic): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_1a_emotion4.jsonl pred_l2_1a_steer_vs_unsteered.jsonl pred_l2_b2_s2_emotion4.jsonl pred_l2_b2_s2_steer_vs_unsteered.jsonl pred_l2_b2_s3_emotion4.jsonl pred_l2_b2_s3_l3_emotion4.jsonl pred_l2_b2_s3_l3_steer_vs_unsteered.jsonl pred_l2_b2_s3_steer_vs_unsteered.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:25:43 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:26:29 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:27:15 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:28:01 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:28:47 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:29:33 RUNNING BLOCK2_RELAY_DONE 09:13:14 
+09:29:33 MAC_CAP
+09:29:37 synced (cap): block2_relay.jsonl block2_spot2_for_bert.jsonl block2_spot3_for_bert.jsonl block2_spot3_l3_for_bert.jsonl part1a_l2_alice.jsonl part1a_l2_bob.jsonl part1a_l2_for_bert.jsonl part1c_l2.jsonl pred_l2_1a_emotion4.jsonl pred_l2_1a_steer_vs_unsteered.jsonl pred_l2_b2_s2_emotion4.jsonl pred_l2_b2_s2_steer_vs_unsteered.jsonl pred_l2_b2_s3_emotion4.jsonl pred_l2_b2_s3_l3_emotion4.jsonl pred_l2_b2_s3_l3_steer_vs_unsteered.jsonl pred_l2_b2_s3_steer_vs_unsteered.jsonl pred_l2_s0_emotion4.jsonl pred_l2_s0_steer_vs_unsteered.jsonl 
+09:29:37 terminating (MAC_CAP)
+terminate: ['terminating']
+09:29:38 instance 1aea6c52: terminating
+terminate: ['terminating']
+09:29:58 instance 1aea6c52: terminating
+terminate: ['terminating']
+09:30:19 instance 1aea6c52: terminating
+terminate: ['terminating']
+09:30:40 instance 1aea6c52: terminating
+terminate: ['terminating']
+09:31:00 instance 1aea6c52: terminating
+terminate: ['terminated']
+09:31:21 instance 1aea6c52: terminated

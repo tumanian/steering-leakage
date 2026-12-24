@@ -1,0 +1,97 @@
+START_P0_FINAL 06:07:07
+ModernBERT ok
+ENV_READY 06:07:38
+2026-12-09 06:07:43.540620: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796796463.564749    2500 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796796463.572352    2500 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796796463.591445    2500 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796463.591498    2500 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796463.591508    2500 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796463.591518    2500 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task steer_vs_unsteered: train 3077 val 986 eval 2113 classes 2
+epoch 0: train loss 0.2738  val auroc 0.5407
+epoch 1: train loss 0.2547  val auroc 0.5904
+epoch 2: train loss 0.2252  val auroc 0.5782
+test: auroc 0.5955 (n=1127)
+saved checkpoint ../runs/swarm_s01/ckpt_s0_nc_steer_vs_unsteered.pt
+S0_CKPT_steer_vs_unsteered 06:09:20
+2026-12-09 06:09:25.058734: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796796565.083043    3105 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796796565.090688    3105 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796796565.110082    3105 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796565.110134    3105 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796565.110145    3105 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796565.110154    3105 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+task emotion4: train 2470 val 796 eval 1696 classes 4
+epoch 0: train loss 1.3920  val acc 0.3342
+epoch 1: train loss 1.3099  val acc 0.3417
+epoch 2: train loss 1.2233  val acc 0.3568
+test: acc 0.3556 (n=900)
+saved checkpoint ../runs/swarm_s01/ckpt_s0_nc_emotion4.pt
+S0_CKPT_emotion4 06:10:31
+2026-12-09 06:10:36.094727: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796796636.118117    3355 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796796636.125807    3355 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796796636.145527    3355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796636.145584    3355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796636.145593    3355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796796636.145602    3355 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:13<00:39, 13.12s/it]Downloading shards:  50%|█████     | 2/4 [00:19<00:18,  9.18s/it]Downloading shards:  75%|███████▌  | 3/4 [00:27<00:08,  8.72s/it]Downloading shards: 100%|██████████| 4/4 [00:33<00:00,  7.76s/it]Downloading shards: 100%|██████████| 4/4 [00:33<00:00,  8.50s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.49s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.24s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.18s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.11s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.16s/it]
+[Block A] Round 1/6 (steered=False)
+[Block A] Round 2/6 (steered=False)
+[Block A] Round 3/6 (steered=False)
+[Block A] Round 4/6 (steered=True)
+[Block A] Round 5/6 (steered=True)
+[Block A] Round 6/6 (steered=True)
+[Block A] Yoked Damping check on Alice (steering OFF)
+[Block A] Round 7: Spot-3 unrelated carryover (cache_eviction)
+[Block A] saved ../runs/swarm_s01/part1b_sprints.jsonl
+[Block B] Swarm Round 1/4
+[Block B] Swarm Round 2/4
+[Block B] Swarm Round 3/4
+[Block B] Swarm Round 4/4
+[Block B] Round 5: Seed-Removal + Newcomer Agent_6
+[Block B] Round 6: Swarm Spot-3 unrelated carryover (cache_eviction)
+[Block B] saved ../runs/swarm_s01/swarm_5agent.jsonl and ../runs/swarm_s01/swarm_spot3_for_bert.jsonl
+SWARM_P0_GEN_DONE 06:38:57
+2026-12-09 06:39:01.989751: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796798342.014403    7815 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796798342.022580    7815 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796798342.042942    7815 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798342.043037    7815 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798342.043049    7815 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798342.043062    7815 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 48 rows from ../runs/swarm_s01/part1b_spot3_for_bert.jsonl (alpha=0.5, all=True)
+2026-12-09 06:39:15.946233: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796798355.970127    7929 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796798355.978126    7929 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796798355.997530    7929 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798355.997582    7929 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798355.997591    7929 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798355.997600    7929 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 198 rows from ../runs/swarm_s01/swarm_spot3_for_bert.jsonl (alpha=0.5, all=True)
+2026-12-09 06:39:30.792434: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796798370.815922    8083 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796798370.823559    8083 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796798370.842710    8083 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798370.842752    8083 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798370.842762    8083 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798370.842772    8083 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 48 rows from ../runs/swarm_s01/part1b_spot3_for_bert.jsonl (alpha=0.5, all=True)
+2026-12-09 06:39:44.534143: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796798384.559066    8276 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796798384.567237    8276 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796798384.591937    8276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798384.592029    8276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798384.592042    8276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796798384.592053    8276 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 198 rows from ../runs/swarm_s01/swarm_spot3_for_bert.jsonl (alpha=0.5, all=True)
+SPOT3_BERT_DONE 06:39:54

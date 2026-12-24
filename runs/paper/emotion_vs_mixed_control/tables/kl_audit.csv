@@ -1,0 +1,7 @@
+family,type,alpha,tok_kl,n_rows,total_tokens,directions
+Llama,steer,0.5,0.06523282869709238,480,165756,"afraid,calm,desperation,happy"
+Llama,norm,0.5,0.043931767347324506,120,41832,"2,3"
+Llama,klrand,0.575,0.06103485688218,120,41226,"2,3"
+Qwen,steer,0.06,0.06479435731603506,480,183002,"afraid,calm,desperation,happy"
+Qwen,norm,0.06,0.0350202167467662,120,46548,"2,3"
+Qwen,klrand,0.075,0.05914924322418709,120,46634,"2,3"

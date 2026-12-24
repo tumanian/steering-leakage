@@ -1,0 +1,99 @@
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+Device: NVIDIA A100-SXM4-40GB | VRAM: 39.5 GB
+[STEP] START_BVI 05:16:11
+
+==================== FAMILY LLAMA (meta-llama/Llama-3.1-8B vs meta-llama/Llama-3.1-8B-Instruct) ====================
+2026-12-22 05:16:14.032134: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797916574.110581    2885 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797916574.133764    2885 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797916574.295943    2885 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797916574.295979    2885 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797916574.295983    2885 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797916574.295985    2885 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:07<00:21,  7.08s/it]Downloading shards:  50%|█████     | 2/4 [00:13<00:13,  6.97s/it]Downloading shards:  75%|███████▌  | 3/4 [00:20<00:06,  6.85s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  4.90s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.65s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.08s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.10s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.09s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.04it/s]
+[llama INSTRUCT] n_layers=32 inj=19 down=12 alpha=0.5 resid_norm_ref=13.846 d_model=4096 d_mlp=14336 V=128256
+[llama] Prepared 60 chat sequences (code=29, non_code=31, max_resp=256)
+
+--- [llama:instruct] starting forward captures (n_seq=60, bs=6, delta_norm=6.9230) ---
+[llama:instruct] EXACTNESS: max_resid_err=8.4340e-01 mean_resid_err=3.7466e-03 rel_resid_err=1.9462e-02 | max_logit_err=3.6442e-01 mean_logit_err=1.4464e-02 | emp_resid_norm@19=15.588 (med=15.858, std=1.454)
+[llama:instruct] DLA emotion (all): KL=0.0683 | dir=+0.104 attn=+0.166 mlp=+0.746 rms=-0.017 (sum=0.9997)
+[llama:instruct] DLA rand    (all): KL=0.0488 | dir=+0.112 attn=+0.171 mlp=+0.709 rms=+0.007 (sum=0.9996)
+[llama:instruct FREEZE desperation] intact KL=0.0739 | freeze_mlp=0.40x | freeze_attn=0.34x | direct_only=0.08x
+[llama:instruct FREEZE afraid] intact KL=0.0683 | freeze_mlp=0.38x | freeze_attn=0.35x | direct_only=0.07x
+[llama:instruct] NEURONS: emo 50%/80%=311/11096 vs rand=644/14367 (of 172032)
+[llama:instruct] Completed in 157.6s.
+[llama] Caching downstream MLP weights (layers 20..31) on CPU (bf16)...
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:06<00:19,  6.56s/it]Downloading shards:  50%|█████     | 2/4 [00:13<00:13,  6.77s/it]Downloading shards:  75%|███████▌  | 3/4 [00:20<00:06,  6.82s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  4.93s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.60s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.10it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.04s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.07s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.07it/s]
+[llama BASE] n_layers=32 d_model=4096 d_mlp=14336 V=128256 len(tok_i)=128256 len(tok_b)=128256
+[WEIGHT_DIFF] Global mean dw_total_rel=0.05074 cos_down=0.998530 | top50_emo(311)/rest ratio=0.756 (p=5.96e-91) | top100_la/rest ratio=0.756 (p=9.59e-33) | top50_emo/top50_rnd ratio=1.015 (p=6.40e-01)
+
+--- [llama:base_chat] starting forward captures (n_seq=60, bs=6, delta_norm=6.9230) ---
+[llama:base_chat] EXACTNESS: max_resid_err=8.8399e-01 mean_resid_err=4.0317e-03 rel_resid_err=1.8877e-02 | max_logit_err=3.3216e-01 mean_logit_err=1.3866e-02 | emp_resid_norm@19=16.246 (med=16.527, std=1.496)
+[llama:base_chat] DLA emotion (all): KL=0.0614 | dir=+0.099 attn=+0.170 mlp=+0.750 rms=-0.019 (sum=0.9997)
+[llama:base_chat] DLA rand    (all): KL=0.0464 | dir=+0.108 attn=+0.184 mlp=+0.707 rms=+0.001 (sum=0.9996)
+[llama:base_chat FREEZE desperation] intact KL=0.0667 | freeze_mlp=0.51x | freeze_attn=0.37x | direct_only=0.11x
+[llama:base_chat FREEZE afraid] intact KL=0.0641 | freeze_mlp=0.51x | freeze_attn=0.38x | direct_only=0.11x
+[llama:base_chat] NEURONS: emo 50%/80%=185/7641 vs rand=435/13491 (of 172032)
+[llama:base_chat] Completed in 156.6s.
+[llama] Prepared 60 plain sequences (code=29, non_code=31, max_resp=256)
+
+--- [llama:base_plain] starting forward captures (n_seq=60, bs=6, delta_norm=6.9230) ---
+[llama:base_plain] EXACTNESS: max_resid_err=1.1273e+00 mean_resid_err=4.0320e-03 rel_resid_err=1.9199e-02 | max_logit_err=2.5975e-01 mean_logit_err=1.4012e-02 | emp_resid_norm@19=16.330 (med=16.623, std=1.522)
+[llama:base_plain] DLA emotion (all): KL=0.0616 | dir=+0.101 attn=+0.171 mlp=+0.746 rms=-0.018 (sum=0.9997)
+[llama:base_plain] DLA rand    (all): KL=0.0469 | dir=+0.112 attn=+0.179 mlp=+0.708 rms=+0.001 (sum=0.9996)
+[llama:base_plain] NEURONS: emo 50%/80%=196/8382 vs rand=497/14280 (of 172032)
+[llama:base_plain] Completed in 151.7s.
+[CMP llama:instruct] TF-IDF L0 r(non_code)=0.148
+[CMP llama:base_chat] Δz cos emo=0.886 rnd=0.825 | top100 r² jac=0.538 (70/100) | top15 sign=15/15 med_ratio=1.18 | Δlogit all r=0.920 mlp r=0.892 dir r=0.997 | TF-IDF L0 r(non_code)=0.158
+[CMP llama:base_plain] Δz cos emo=0.896 rnd=0.844 | top100 r² jac=0.600 (75/100) | top15 sign=15/15 med_ratio=1.19 | Δlogit all r=0.933 mlp r=0.906 dir r=0.997 | TF-IDF L0 r(non_code)=0.155
+[llama] Family completed in 543.3s.
+[llama] Persisted ../runs/paper/endstateA/base_vs_inst_llama.json (1127.0 KB) — zero NaN/Infinity.
+[STEP] DONE_LLAMA 05:25:15
+
+==================== FAMILY QWEN (Qwen/Qwen2.5-7B vs Qwen/Qwen2.5-7B-Instruct) ====================
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:05<00:15,  5.05s/it]Downloading shards:  50%|█████     | 2/4 [00:10<00:10,  5.23s/it]Downloading shards:  75%|███████▌  | 3/4 [00:15<00:05,  5.18s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  4.95s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  5.03s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.28it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.16it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.13it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.14it/s]
+[qwen INSTRUCT] n_layers=28 inj=16 down=11 alpha=0.06 resid_norm_ref=288.767 d_model=3584 d_mlp=18944 V=152064
+[qwen] Prepared 60 chat sequences (code=29, non_code=31, max_resp=256)
+
+--- [qwen:instruct] starting forward captures (n_seq=60, bs=6, delta_norm=17.3260) ---
+[qwen:instruct] EXACTNESS: max_resid_err=8.9486e+00 mean_resid_err=2.3563e-02 rel_resid_err=4.1343e-02 | max_logit_err=6.0721e-01 mean_logit_err=2.0427e-02 | emp_resid_norm@16=76.007 (med=75.974, std=7.461)
+[qwen:instruct] DLA emotion (all): KL=0.0617 | dir=+0.018 attn=+0.102 mlp=+0.871 rms=+0.008 (sum=0.9990)
+[qwen:instruct] DLA rand    (all): KL=0.0364 | dir=+0.018 attn=+0.087 mlp=+0.881 rms=+0.012 (sum=0.9982)
+[qwen:instruct FREEZE desperation] intact KL=0.0582 | freeze_mlp=0.10x | freeze_attn=0.19x | direct_only=0.02x
+[qwen:instruct FREEZE afraid] intact KL=0.0648 | freeze_mlp=0.10x | freeze_attn=0.19x | direct_only=0.02x
+[qwen:instruct] NEURONS: emo 50%/80%=229/14653 vs rand=1473/21639 (of 208384)
+[qwen:instruct] Completed in 154.3s.
+[qwen] Caching downstream MLP weights (layers 17..27) on CPU (bf16)...
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:05<00:15,  5.31s/it]Downloading shards:  50%|█████     | 2/4 [00:10<00:10,  5.12s/it]Downloading shards:  75%|███████▌  | 3/4 [00:16<00:05,  5.41s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  5.17s/it]Downloading shards: 100%|██████████| 4/4 [00:20<00:00,  5.21s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.28it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.15it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.13it/s]
+[qwen BASE] n_layers=28 d_model=3584 d_mlp=18944 V=152064 len(tok_i)=151665 len(tok_b)=151665
+[WEIGHT_DIFF] Global mean dw_total_rel=0.01785 cos_down=0.999847 | top50_emo(229)/rest ratio=1.102 (p=6.54e-34) | top100_la/rest ratio=1.076 (p=1.22e-10) | top50_emo/top50_rnd ratio=1.065 (p=2.42e-08)
+
+--- [qwen:base_chat] starting forward captures (n_seq=60, bs=6, delta_norm=17.3260) ---
+[qwen:base_chat] EXACTNESS: max_resid_err=9.7741e+00 mean_resid_err=2.4429e-02 rel_resid_err=4.4876e-02 | max_logit_err=5.7606e-01 mean_logit_err=2.0348e-02 | emp_resid_norm@16=78.608 (med=78.741, std=7.836)
+[qwen:base_chat] DLA emotion (all): KL=0.0368 | dir=+0.017 attn=+0.096 mlp=+0.887 rms=-0.002 (sum=0.9981)
+[qwen:base_chat] DLA rand    (all): KL=0.0259 | dir=+0.014 attn=+0.092 mlp=+0.891 rms=+0.001 (sum=0.9976)
+[qwen:base_chat FREEZE desperation] intact KL=0.0369 | freeze_mlp=0.13x | freeze_attn=0.22x | direct_only=0.03x
+[qwen:base_chat FREEZE afraid] intact KL=0.0378 | freeze_mlp=0.14x | freeze_attn=0.23x | direct_only=0.03x
+[qwen:base_chat] NEURONS: emo 50%/80%=425/18535 vs rand=161/11325 (of 208384)
+[qwen:base_chat] Completed in 152.6s.
+[qwen] Prepared 60 plain sequences (code=29, non_code=31, max_resp=256)
+
+--- [qwen:base_plain] starting forward captures (n_seq=60, bs=6, delta_norm=17.3260) ---
+[qwen:base_plain] EXACTNESS: max_resid_err=9.9673e+00 mean_resid_err=2.4200e-02 rel_resid_err=5.3408e-02 | max_logit_err=6.1742e-01 mean_logit_err=2.1017e-02 | emp_resid_norm@16=84.206 (med=83.944, std=8.610)
+[qwen:base_plain] DLA emotion (all): KL=0.0239 | dir=+0.009 attn=+0.080 mlp=+0.948 rms=-0.039 (sum=0.9973)
+[qwen:base_plain] DLA rand    (all): KL=0.0179 | dir=+0.018 attn=+0.078 mlp=+0.926 rms=-0.026 (sum=0.9964)
+[qwen:base_plain] NEURONS: emo 50%/80%=173/13639 vs rand=1393/22238 (of 208384)
+[qwen:base_plain] Completed in 145.8s.
+[CMP qwen:instruct] TF-IDF L0 r(non_code)=0.182
+[CMP qwen:base_chat] Δz cos emo=0.877 rnd=0.812 | top100 r² jac=0.538 (70/100) | top15 sign=15/15 med_ratio=0.77 | Δlogit all r=0.946 mlp r=0.915 dir r=0.999 | TF-IDF L0 r(non_code)=0.174
+[CMP qwen:base_plain] Δz cos emo=0.534 rnd=0.601 | top100 r² jac=0.342 (51/100) | top15 sign=9/15 med_ratio=0.27 | Δlogit all r=0.880 mlp r=0.704 dir r=0.999 | TF-IDF L0 r(non_code)=0.168
+[qwen] Family completed in 518.2s.
+[qwen] Persisted ../runs/paper/endstateA/base_vs_inst_qwen.json (1129.1 KB) — zero NaN/Infinity.
+[STEP] DONE_QWEN 05:33:53
+Wrote ../runs/paper/endstateA/base_vs_inst_results.json (2506.9 KB) — zero NaN/Infinity verified.
+[STEP] ALL_DONE_BVI 05:33:53

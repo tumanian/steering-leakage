@@ -1,0 +1,60 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "layer": 19,
+  "target_kl": 0.0578,
+  "coarse": [
+    {
+      "alpha": 0.15,
+      "tok_kl_pooled": 0.017774101624621907,
+      "eos_rate": 0.016666666666666666,
+      "n_tokens": 7668
+    },
+    {
+      "alpha": 0.3,
+      "tok_kl_pooled": 0.07066358498608073,
+      "eos_rate": 0.0,
+      "n_tokens": 7680
+    },
+    {
+      "alpha": 0.5,
+      "tok_kl_pooled": 0.25443700448697865,
+      "eos_rate": 0.016666666666666666,
+      "n_tokens": 7675
+    }
+  ],
+  "fine": [
+    {
+      "alpha": 0.15,
+      "tok_kl_pooled": 0.014593210984556558,
+      "eos_rate": 0.35833333333333334,
+      "n_tokens": 28159
+    },
+    {
+      "alpha": 0.1875,
+      "tok_kl_pooled": 0.022507740171856045,
+      "eos_rate": 0.36666666666666664,
+      "n_tokens": 28357
+    },
+    {
+      "alpha": 0.225,
+      "tok_kl_pooled": 0.033046540286922395,
+      "eos_rate": 0.3333333333333333,
+      "n_tokens": 28423
+    },
+    {
+      "alpha": 0.2625,
+      "tok_kl_pooled": 0.04495812594089648,
+      "eos_rate": 0.35,
+      "n_tokens": 27609
+    },
+    {
+      "alpha": 0.3,
+      "tok_kl_pooled": 0.061362258943357055,
+      "eos_rate": 0.31666666666666665,
+      "n_tokens": 28056
+    }
+  ],
+  "selected_alpha": 0.3,
+  "selected_val_tok_kl": 0.061362258943357055,
+  "eos_rate": 0.31666666666666665
+}

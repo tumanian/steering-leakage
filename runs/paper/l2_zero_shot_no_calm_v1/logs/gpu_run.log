@@ -1,0 +1,47 @@
+Preparing environment
+
+[llama8b] Loading meta-llama/Llama-3.1-8B-Instruct @ 0e9e39f249a16976918f6564b8830bc894c89659 ...
+2026-12-24 07:21:54.642424: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1798096914.722785    2580 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1798096914.746849    2580 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1798096914.914538    2580 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798096914.914566    2580 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798096914.914569    2580 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1798096914.914572    2580 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+[llama8b] Frozen A/B/C/D variants: {'A': [32, 64, 362, 264], 'B': [33, 65, 426, 293], 'C': [34, 66, 356, 272], 'D': [35, 67, 423, 294]}
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:16<00:48, 16.04s/it]Downloading shards:  50%|█████     | 2/4 [00:32<00:32, 16.11s/it]Downloading shards:  75%|███████▌  | 3/4 [00:48<00:16, 16.02s/it]Downloading shards: 100%|██████████| 4/4 [00:51<00:00, 11.10s/it]Downloading shards: 100%|██████████| 4/4 [00:51<00:00, 12.92s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:04,  1.42s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.26s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.18s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.05s/it]
+[llama8b] Loaded on CUDA | commit=0e9e39f249a16976918f6564b8830bc894c89659 attn=sdpa max_pos=131072 pad_id=128009
+[llama8b] Dummy check: mass=0.9990 top1='B' (0.9988) dup_bos=False
+[llama8b] Tokenized 31344 items in 18.5s | len min=119 mean=241.1 p95=379 max=556 trunc=0
+[llama8b] Batch-vs-single parity: max=0.3659 mean=0.0582 p99=0.2400 r=0.998472
+[llama8b] progress 4032/31344 (12.9%) rate=91.0/s elapsed=44.3s eta=300s batch=63/645 bs=64 max_l=159
+[llama8b] progress 8064/31344 (25.7%) rate=82.5/s elapsed=97.7s eta=282s batch=126/645 bs=64 max_l=186
+[llama8b] progress 12083/31344 (38.5%) rate=75.6/s elapsed=159.9s eta=255s batch=192/645 bs=57 max_l=213
+[llama8b] progress 16097/31344 (51.4%) rate=70.1/s elapsed=229.8s eta=218s batch=266/645 bs=52 max_l=235
+[llama8b] progress 20123/31344 (64.2%) rate=65.5/s elapsed=307.2s eta=171s batch=348/645 bs=47 max_l=261
+[llama8b] progress 24124/31344 (77.0%) rate=61.3/s elapsed=393.6s eta=118s batch=439/645 bs=42 max_l=292
+[llama8b] progress 28135/31344 (89.8%) rate=57.3/s elapsed=490.9s eta=56s batch=542/645 bs=36 max_l=337
+[llama8b] progress 31344/31344 (100.0%) rate=53.3/s elapsed=588.5s eta=0s batch=645/645 bs=22 max_l=556
+[llama8b] DONE in 679.0s | mass mean=0.9991 p01=0.9957 <0.90=0
+
+[qwen7b] Loading Qwen/Qwen2.5-7B-Instruct @ a09a35458c702b33eeacc393d103063234e8bc28 ...
+[qwen7b] Frozen A/B/C/D variants: {'A': [32, 64, 362, 264], 'B': [33, 65, 425, 293], 'C': [34, 66, 356, 272], 'D': [35, 67, 422, 294]}
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:13<00:39, 13.28s/it]Downloading shards:  50%|█████     | 2/4 [00:26<00:25, 12.96s/it]Downloading shards:  75%|███████▌  | 3/4 [00:38<00:12, 12.60s/it]Downloading shards: 100%|██████████| 4/4 [00:49<00:00, 12.12s/it]Downloading shards: 100%|██████████| 4/4 [00:49<00:00, 12.39s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.10it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.11it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.12it/s]
+[qwen7b] Loaded on CUDA | commit=a09a35458c702b33eeacc393d103063234e8bc28 attn=sdpa max_pos=32768 pad_id=151643
+[qwen7b] Dummy check: mass=1.0000 top1='B' (0.8176) dup_bos=False
+[qwen7b] Tokenized 31344 items in 20.0s | len min=113 mean=236.6 p95=378 max=550 trunc=0
+[qwen7b] Batch-vs-single parity: max=1.1249 mean=0.1621 p99=0.7162 r=0.999406
+[qwen7b] progress 4032/31344 (12.9%) rate=102.8/s elapsed=39.2s eta=266s batch=63/638 bs=64 max_l=153
+[qwen7b] progress 8064/31344 (25.7%) rate=92.9/s elapsed=86.8s eta=251s batch=126/638 bs=64 max_l=181
+[qwen7b] progress 12090/31344 (38.6%) rate=85.0/s elapsed=142.3s eta=227s batch=191/638 bs=59 max_l=208
+[qwen7b] progress 16135/31344 (51.5%) rate=78.6/s elapsed=205.2s eta=193s batch=264/638 bs=53 max_l=231
+[qwen7b] progress 20178/31344 (64.4%) rate=73.4/s elapsed=274.9s eta=152s batch=345/638 bs=47 max_l=257
+[qwen7b] progress 24186/31344 (77.2%) rate=68.6/s elapsed=352.8s eta=104s batch=435/638 bs=42 max_l=288
+[qwen7b] progress 28206/31344 (90.0%) rate=64.0/s elapsed=441.0s eta=49s batch=537/638 bs=36 max_l=336
+[qwen7b] progress 31344/31344 (100.0%) rate=59.4/s elapsed=527.7s eta=0s batch=638/638 bs=3 max_l=550
+[qwen7b] DONE in 604.1s | mass mean=0.9967 p01=0.9628 <0.90=13
+[ALL_DONE] Both readers completed in 1287.4s
+SUCCESS

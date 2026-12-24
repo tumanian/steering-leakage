@@ -1,0 +1,12 @@
+START_ONION 22:58:19
+DONE_L0_full_steer_vs_unsteered 23:03:56
+DONE_L0_full_rand_vs_unsteered 23:06:11
+DONE_L1_prose_steer_vs_unsteered 23:10:04
+DONE_L1_prose_rand_vs_unsteered 23:11:50
+DONE_L2_code_raw_steer_vs_unsteered 23:15:47
+DONE_L2_code_raw_rand_vs_unsteered 23:17:39
+DONE_L3_pure_code_steer_vs_unsteered 23:21:18
+DONE_L3_pure_code_rand_vs_unsteered 23:23:00
+DONE_L4_pure_nostr_steer_vs_unsteered 23:26:33
+DONE_L4_pure_nostr_rand_vs_unsteered 23:28:12
+ALL_DONE_ONION 23:28:12

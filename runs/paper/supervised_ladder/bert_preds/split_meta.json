@@ -1,0 +1,1 @@
+{"level": "L2", "model_name": "answerdotai/ModernBERT-base", "hyperparams": {"max_len": 1024, "bs": 16, "eval_bs": 32, "epochs": 3, "lr": 3e-05, "weight_decay": 0.01, "seed": 0}, "split_meta": {"Llama": {"train": 75, "val": 24, "test": 28}, "Qwen": {"train": 75, "val": 24, "test": 28}, "Mistral": {"test": 28}, "zero_prompt_overlap_verified": true}}

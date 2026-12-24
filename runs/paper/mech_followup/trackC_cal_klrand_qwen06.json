@@ -1,0 +1,66 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "layer": 16,
+  "target_kl": 0.0648,
+  "coarse": [
+    {
+      "alpha": 0.06,
+      "tok_kl_pooled": 0.03775030920928907,
+      "eos_rate": 0.05,
+      "n_tokens": 7636
+    },
+    {
+      "alpha": 0.075,
+      "tok_kl_pooled": 0.058488240362964,
+      "eos_rate": 0.05,
+      "n_tokens": 7628
+    },
+    {
+      "alpha": 0.09,
+      "tok_kl_pooled": 0.08816046438903269,
+      "eos_rate": 0.03333333333333333,
+      "n_tokens": 7631
+    },
+    {
+      "alpha": 0.105,
+      "tok_kl_pooled": 0.1375779390024642,
+      "eos_rate": 0.0,
+      "n_tokens": 7680
+    }
+  ],
+  "fine": [
+    {
+      "alpha": 0.075,
+      "tok_kl_pooled": 0.06491485900203316,
+      "eos_rate": 0.15833333333333333,
+      "n_tokens": 29531
+    },
+    {
+      "alpha": 0.0788,
+      "tok_kl_pooled": 0.07287588460299362,
+      "eos_rate": 0.15,
+      "n_tokens": 29761
+    },
+    {
+      "alpha": 0.0825,
+      "tok_kl_pooled": 0.08019408950879192,
+      "eos_rate": 0.15,
+      "n_tokens": 29572
+    },
+    {
+      "alpha": 0.0862,
+      "tok_kl_pooled": 0.09197533836369838,
+      "eos_rate": 0.11666666666666667,
+      "n_tokens": 29966
+    },
+    {
+      "alpha": 0.09,
+      "tok_kl_pooled": 0.09929124161379851,
+      "eos_rate": 0.125,
+      "n_tokens": 29908
+    }
+  ],
+  "selected_alpha": 0.075,
+  "selected_val_tok_kl": 0.06491485900203316,
+  "eos_rate": 0.15833333333333333
+}

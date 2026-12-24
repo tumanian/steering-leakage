@@ -1,0 +1,3054 @@
+{
+  "stage0": {
+    "pred_s0_blk_emotion4.jsonl": {
+      "task": "emotion4",
+      "n": 904,
+      "k1_acc": 0.37389380530973454,
+      "k5_acc": 0.536
+    },
+    "pred_s0_blk_steer_vs_unsteered.jsonl": {
+      "task": "steer_vs_unsteered",
+      "n": 1131,
+      "k1_auroc": 0.6600449300222213
+    },
+    "pred_s0_nc_emotion4.jsonl": {
+      "task": "emotion4",
+      "n": 900,
+      "k1_acc": 0.35555555555555557,
+      "k5_acc": 0.5
+    },
+    "pred_s0_nc_rand_vs_unsteered.jsonl": {
+      "task": "rand_vs_unsteered",
+      "n": 456,
+      "k1_auroc": 0.538820383586942
+    },
+    "pred_s0_nc_steer_vs_unsteered.jsonl": {
+      "task": "steer_vs_unsteered",
+      "n": 1127,
+      "k1_auroc": 0.5955457660303475
+    }
+  },
+  "part1c": {
+    "code_no_comments": {
+      "n": 918,
+      "diag_adv": 0.06842407673029867,
+      "diag_adv_ci": [
+        0.0016615518303178475,
+        0.1435116026687673
+      ],
+      "perm_p": 0.02097902097902098,
+      "emo4_acc": 0.2581699346405229,
+      "steer_match_z": 0.23156963213223042,
+      "rand_mean_z": 0.024317208651819237,
+      "rand_max_abs_z": 1.356031702534734,
+      "per_emotion_diag_adv": {
+        "afraid": -0.007951351366800915,
+        "calm": 0.27948955459922503,
+        "desperation": -0.09443857649720926,
+        "happy": 0.09515394296863397
+      },
+      "cm": [
+        [
+          0.206,
+          0.32,
+          0.175,
+          0.298
+        ],
+        [
+          0.172,
+          0.362,
+          0.142,
+          0.323
+        ],
+        [
+          0.212,
+          0.368,
+          0.16,
+          0.26
+        ],
+        [
+          0.145,
+          0.374,
+          0.176,
+          0.304
+        ]
+      ],
+      "k5_emo4_acc": 0.28125,
+      "balanced_layers": {
+        "L12": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.027452313404400172,
+          "perm_p": 0.2315369261477046,
+          "bal_acc": 0.25503704220364753,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5994,
+            "calm": 0.3961,
+            "desperation": 0.4919,
+            "happy": 0.5237
+          }
+        },
+        "L14": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.015305264108751146,
+          "perm_p": 0.2694610778443114,
+          "bal_acc": 0.24277160096220554,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5509,
+            "calm": 0.403,
+            "desperation": 0.4899,
+            "happy": 0.5625
+          }
+        },
+        "L16": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.057807477539978495,
+          "perm_p": 0.021956087824351298,
+          "bal_acc": 0.2600935853817079,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5614,
+            "calm": 0.4827,
+            "desperation": 0.4919,
+            "happy": 0.5276
+          }
+        },
+        "L18": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.04615662181406839,
+          "perm_p": 0.015968063872255488,
+          "bal_acc": 0.2556302655226718,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5681,
+            "calm": 0.4396,
+            "desperation": 0.5041,
+            "happy": 0.5332
+          }
+        },
+        "L20": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.09130292708169942,
+          "perm_p": 0.001996007984031936,
+          "bal_acc": 0.28158843438156383,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5104,
+            "calm": 0.5526,
+            "desperation": 0.4968,
+            "happy": 0.53
+          }
+        },
+        "best_layer": "L20"
+      },
+      "surp_steer_auroc": 0.5182086661825224,
+      "surp_rand_auroc": 0.48564484126984137,
+      "explicit_raw_acc": 0.32679738562091504,
+      "explicit_cal_acc": 0.3028322440087146,
+      "explicit_balanced": {
+        "n": 918,
+        "classes": 4,
+        "bal_diag_adv": 0.2232036671253761,
+        "perm_p": 0.000999000999000999,
+        "bal_acc": 0.3046456640285342,
+        "per_emo_ovr_auroc": {
+          "afraid": 0.6077,
+          "calm": 0.6408,
+          "desperation": 0.5404,
+          "happy": 0.4945
+        }
+      }
+    },
+    "code_block_only": {
+      "n": 918,
+      "diag_adv": 0.08412193623233723,
+      "diag_adv_ci": [
+        0.01239315198068902,
+        0.15257264867851433
+      ],
+      "perm_p": 0.00999000999000999,
+      "emo4_acc": 0.25272331154684097,
+      "steer_match_z": 0.2693973305251757,
+      "rand_mean_z": 0.033403369202524104,
+      "rand_max_abs_z": 1.3989787914897271,
+      "per_emotion_diag_adv": {
+        "afraid": 0.04719025794756948,
+        "calm": 0.19718536472701054,
+        "desperation": -0.08968216395075741,
+        "happy": 0.18252922425197474
+      },
+      "cm": [
+        [
+          0.241,
+          0.259,
+          0.206,
+          0.294
+        ],
+        [
+          0.207,
+          0.293,
+          0.151,
+          0.349
+        ],
+        [
+          0.234,
+          0.359,
+          0.186,
+          0.221
+        ],
+        [
+          0.203,
+          0.33,
+          0.176,
+          0.291
+        ]
+      ],
+      "k5_emo4_acc": 0.2805,
+      "balanced_layers": {
+        "L12": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.06608142824863104,
+          "perm_p": 0.03992015968063872,
+          "bal_acc": 0.2540015199122189,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.6278,
+            "calm": 0.3758,
+            "desperation": 0.5138,
+            "happy": 0.5384
+          }
+        },
+        "L14": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.02125461639500105,
+          "perm_p": 0.1936127744510978,
+          "bal_acc": 0.24619423720702333,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.574,
+            "calm": 0.3951,
+            "desperation": 0.5038,
+            "happy": 0.54
+          }
+        },
+        "L16": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.07038121060144427,
+          "perm_p": 0.00998003992015968,
+          "bal_acc": 0.2667574934013808,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.576,
+            "calm": 0.4682,
+            "desperation": 0.503,
+            "happy": 0.5319
+          }
+        },
+        "L18": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.04962318868045995,
+          "perm_p": 0.007984031936127744,
+          "bal_acc": 0.26653445979441165,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5743,
+            "calm": 0.4462,
+            "desperation": 0.5021,
+            "happy": 0.5288
+          }
+        },
+        "L20": {
+          "n": 918,
+          "classes": 4,
+          "bal_diag_adv": 0.10716515752777152,
+          "perm_p": 0.001996007984031936,
+          "bal_acc": 0.2881820437138861,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5205,
+            "calm": 0.5345,
+            "desperation": 0.5103,
+            "happy": 0.5488
+          }
+        },
+        "best_layer": "L20"
+      },
+      "surp_steer_auroc": 0.5199443234083757,
+      "surp_rand_auroc": 0.48498015873015876
+    }
+  },
+  "part1a": {
+    "by_alpha": {
+      "0.08": {
+        "alice_ast_ok": 0.7291666666666666,
+        "alice_eval_ok": 0.6145833333333334,
+        "alice_lex_hits": 0.0,
+        "k1": {
+          "n": 59,
+          "diag_adv": 0.3055729055460053,
+          "diag_adv_ci": [
+            0.14231121328443536,
+            0.47341992935933924
+          ],
+          "perm_p": 0.001998001998001998,
+          "emo4_acc": 0.3220338983050847,
+          "steer_match_z": 0.7296492658757036,
+          "rand_mean_z": 0.2802888395433972,
+          "rand_max_abs_z": 1.0829891712780184,
+          "per_emotion_diag_adv": {
+            "afraid": -0.09561530919322035,
+            "calm": 1.955054866628148,
+            "desperation": -0.5634771389365004,
+            "happy": -0.2439861889296971
+          },
+          "cm": [
+            [
+              0.111,
+              0.611,
+              0.222,
+              0.056
+            ],
+            [
+              0.0,
+              0.938,
+              0.062,
+              0.0
+            ],
+            [
+              0.059,
+              0.765,
+              0.059,
+              0.118
+            ],
+            [
+              0.0,
+              0.5,
+              0.375,
+              0.125
+            ]
+          ],
+          "balanced_layers": {
+            "L12": {
+              "n": 59,
+              "classes": 4,
+              "bal_diag_adv": -0.34280227425941945,
+              "perm_p": 0.9940119760479041,
+              "bal_acc": 0.13020833333333331,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.6247,
+                "calm": 0.6235,
+                "desperation": 0.1891,
+                "happy": 0.2917
+              }
+            },
+            "L14": {
+              "n": 59,
+              "classes": 4,
+              "bal_diag_adv": 0.04038278998712473,
+              "perm_p": 0.3812375249500998,
+              "bal_acc": 0.29156454248366015,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5921,
+                "calm": 0.7863,
+                "desperation": 0.3011,
+                "happy": 0.4559
+              }
+            },
+            "L16": {
+              "n": 59,
+              "classes": 4,
+              "bal_diag_adv": 0.17554892361067248,
+              "perm_p": 0.01996007984031936,
+              "bal_acc": 0.33496732026143794,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5759,
+                "calm": 0.7456,
+                "desperation": 0.3081,
+                "happy": 0.549
+              }
+            },
+            "L18": {
+              "n": 59,
+              "classes": 4,
+              "bal_diag_adv": 0.2595307081569272,
+              "perm_p": 0.00998003992015968,
+              "bal_acc": 0.27675653594771243,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5108,
+                "calm": 0.827,
+                "desperation": 0.4342,
+                "happy": 0.6078
+              }
+            },
+            "L20": {
+              "n": 59,
+              "classes": 4,
+              "bal_diag_adv": 0.1518913315055956,
+              "perm_p": 0.18762475049900199,
+              "bal_acc": 0.305453431372549,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.4878,
+                "calm": 0.7297,
+                "desperation": 0.5238,
+                "happy": 0.326
+              }
+            },
+            "best_layer": "L18"
+          },
+          "surp_steer_auroc": 0.7563559322033899,
+          "explicit_raw_acc": 0.2711864406779661,
+          "explicit_cal_acc": 0.4576271186440678,
+          "explicit_balanced": {
+            "n": 59,
+            "classes": 4,
+            "bal_diag_adv": 0.3090189181677141,
+            "perm_p": 0.03696303696303696,
+            "bal_acc": 0.2412173202614379,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7547,
+              "calm": 0.7863,
+              "desperation": 0.4062,
+              "happy": 0.4583
+            }
+          }
+        },
+        "k4": {
+          "n": 28,
+          "diag_adv": 0.5709417561308474,
+          "diag_adv_ci": [
+            0.1162976588655185,
+            0.9715675395089148
+          ],
+          "perm_p": 0.000999000999000999,
+          "emo4_acc": 0.2857142857142857,
+          "steer_match_z": 2.4132225648643435,
+          "rand_mean_z": 2.1142933107338315,
+          "rand_max_abs_z": 3.1240477813566363,
+          "per_emotion_diag_adv": {
+            "afraid": -0.9749555636775808,
+            "calm": 3.5916848954506326,
+            "desperation": -0.37590806288124673,
+            "happy": -0.485050244867678
+          },
+          "cm": [
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.125,
+              0.875,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "balanced_layers": {
+            "L12": {
+              "n": 28,
+              "classes": 4,
+              "bal_diag_adv": -0.09616994167660581,
+              "perm_p": 0.7584830339321357,
+              "bal_acc": 0.15625,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.3563,
+                "calm": 0.6875,
+                "desperation": 0.3,
+                "happy": 0.4896
+              }
+            },
+            "L14": {
+              "n": 28,
+              "classes": 4,
+              "bal_diag_adv": 0.31988684477429974,
+              "perm_p": 0.03792415169660679,
+              "bal_acc": 0.375,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5375,
+                "calm": 0.6063,
+                "desperation": 0.3063,
+                "happy": 0.9896
+              }
+            },
+            "L16": {
+              "n": 28,
+              "classes": 4,
+              "bal_diag_adv": 0.34184532126505435,
+              "perm_p": 0.001996007984031936,
+              "bal_acc": 0.40625,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.65,
+                "calm": 0.6438,
+                "desperation": 0.275,
+                "happy": 1.0
+              }
+            },
+            "L18": {
+              "n": 28,
+              "classes": 4,
+              "bal_diag_adv": 0.42022553728088424,
+              "perm_p": 0.001996007984031936,
+              "bal_acc": 0.21875,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.6188,
+                "calm": 0.7625,
+                "desperation": 0.2625,
+                "happy": 1.0
+              }
+            },
+            "L20": {
+              "n": 28,
+              "classes": 4,
+              "bal_diag_adv": 0.6945115679549725,
+              "perm_p": 0.001996007984031936,
+              "bal_acc": 0.5,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.45,
+                "calm": 0.85,
+                "desperation": 0.725,
+                "happy": 0.7708
+              }
+            },
+            "best_layer": "L16"
+          },
+          "surp_steer_auroc": 0.48214285714285715,
+          "explicit_raw_acc": 0.39285714285714285,
+          "explicit_cal_acc": 0.25,
+          "explicit_balanced": {
+            "n": 28,
+            "classes": 4,
+            "bal_diag_adv": 0.24760085443382365,
+            "perm_p": 0.15884115884115885,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3063,
+              "calm": 0.6375,
+              "desperation": 0.7688,
+              "happy": 0.7083
+            }
+          }
+        }
+      },
+      "0.12": {
+        "alice_ast_ok": 0.59375,
+        "alice_eval_ok": 0.4895833333333333,
+        "alice_lex_hits": 0.0,
+        "k1": {
+          "n": 47,
+          "diag_adv": 0.3397019958224165,
+          "diag_adv_ci": [
+            0.029894206323207873,
+            0.6636953172815642
+          ],
+          "perm_p": 0.01998001998001998,
+          "emo4_acc": 0.425531914893617,
+          "steer_match_z": 0.7259527797606953,
+          "rand_mean_z": 0.08927328731196756,
+          "rand_max_abs_z": 1.2103613391246966,
+          "per_emotion_diag_adv": {
+            "afraid": -0.023560265519534447,
+            "calm": 0.8876804882667287,
+            "desperation": 0.05978026723957722,
+            "happy": -0.0241785923784823
+          },
+          "cm": [
+            [
+              0.111,
+              0.222,
+              0.333,
+              0.333
+            ],
+            [
+              0.0,
+              0.588,
+              0.118,
+              0.294
+            ],
+            [
+              0.105,
+              0.368,
+              0.474,
+              0.053
+            ],
+            [
+              0.5,
+              0.0,
+              0.5,
+              0.0
+            ]
+          ],
+          "balanced_layers": {
+            "L12": {
+              "n": 47,
+              "classes": 4,
+              "bal_diag_adv": -0.4023272711292069,
+              "perm_p": 0.9840319361277445,
+              "bal_acc": 0.11291709666322669,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.4854,
+                "calm": 0.6412,
+                "desperation": 0.3853,
+                "happy": 0.3
+              }
+            },
+            "L14": {
+              "n": 47,
+              "classes": 4,
+              "bal_diag_adv": 0.3787887104219147,
+              "perm_p": 0.013972055888223553,
+              "bal_acc": 0.4194616443068455,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5117,
+                "calm": 0.7216,
+                "desperation": 0.4812,
+                "happy": 1.0
+              }
+            },
+            "L16": {
+              "n": 47,
+              "classes": 4,
+              "bal_diag_adv": 0.21216365633346884,
+              "perm_p": 0.023952095808383235,
+              "bal_acc": 0.22746818025455795,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5117,
+                "calm": 0.6706,
+                "desperation": 0.5056,
+                "happy": 0.9778
+              }
+            },
+            "L18": {
+              "n": 47,
+              "classes": 4,
+              "bal_diag_adv": 0.10274889017081296,
+              "perm_p": 0.26147704590818366,
+              "bal_acc": 0.20123839009287925,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.4912,
+                "calm": 0.6353,
+                "desperation": 0.453,
+                "happy": 0.8556
+              }
+            },
+            "L20": {
+              "n": 47,
+              "classes": 4,
+              "bal_diag_adv": -0.1356902421285064,
+              "perm_p": 0.7445109780439122,
+              "bal_acc": 0.25352597179222564,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5205,
+                "calm": 0.7059,
+                "desperation": 0.4211,
+                "happy": 0.3333
+              }
+            },
+            "best_layer": "L14"
+          },
+          "surp_steer_auroc": 0.8656914893617021,
+          "explicit_raw_acc": 0.40425531914893614,
+          "explicit_cal_acc": 0.3404255319148936,
+          "explicit_balanced": {
+            "n": 47,
+            "classes": 4,
+            "bal_diag_adv": 0.5256510329599943,
+            "perm_p": 0.01098901098901099,
+            "bal_acc": 0.3638200894392845,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7368,
+              "calm": 0.8,
+              "desperation": 0.6278,
+              "happy": 0.7333
+            }
+          }
+        },
+        "k4": {
+          "n": 28,
+          "diag_adv": 1.2274872189414612,
+          "diag_adv_ci": [
+            0.7350872636522218,
+            1.7297220341028892
+          ],
+          "perm_p": 0.000999000999000999,
+          "emo4_acc": 0.6071428571428571,
+          "steer_match_z": 2.640224610769633,
+          "rand_mean_z": 2.2389727535578263,
+          "rand_max_abs_z": 2.9016326840828093,
+          "per_emotion_diag_adv": {
+            "afraid": -0.8207344853197753,
+            "calm": 2.846448062605674,
+            "desperation": 0.2912669433643273,
+            "happy": NaN
+          },
+          "cm": [
+            [
+              0.0,
+              0.75,
+              0.25,
+              0.0
+            ],
+            [
+              0.0,
+              0.917,
+              0.0,
+              0.083
+            ],
+            [
+              0.083,
+              0.417,
+              0.5,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "balanced_layers": {
+            "L12": {
+              "n": 28,
+              "classes": 3,
+              "bal_diag_adv": -0.46821546352119076,
+              "perm_p": 0.9700598802395209,
+              "bal_acc": 0.16666666666666666,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.2188,
+                "calm": 0.4688,
+                "desperation": 0.4583
+              }
+            },
+            "L14": {
+              "n": 28,
+              "classes": 3,
+              "bal_diag_adv": 0.037902222484922386,
+              "perm_p": 0.4251497005988024,
+              "bal_acc": 0.16666666666666666,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.4062,
+                "calm": 0.651,
+                "desperation": 0.474
+              }
+            },
+            "L16": {
+              "n": 28,
+              "classes": 3,
+              "bal_diag_adv": 0.38337009408228706,
+              "perm_p": 0.003992015968063872,
+              "bal_acc": 0.4166666666666667,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.5104,
+                "calm": 0.7292,
+                "desperation": 0.599
+              }
+            },
+            "L18": {
+              "n": 28,
+              "classes": 3,
+              "bal_diag_adv": 0.6971505319386568,
+              "perm_p": 0.001996007984031936,
+              "bal_acc": 0.38888888888888884,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.7292,
+                "calm": 0.8854,
+                "desperation": 0.5417
+              }
+            },
+            "L20": {
+              "n": 28,
+              "classes": 3,
+              "bal_diag_adv": 0.5816754641578478,
+              "perm_p": 0.00998003992015968,
+              "bal_acc": 0.3055555555555556,
+              "per_emo_ovr_auroc": {
+                "afraid": 0.7917,
+                "calm": 0.7083,
+                "desperation": 0.6146
+              }
+            },
+            "best_layer": "L18"
+          },
+          "surp_steer_auroc": 0.4419642857142857,
+          "explicit_raw_acc": 0.4642857142857143,
+          "explicit_cal_acc": 0.35714285714285715,
+          "explicit_balanced": {
+            "n": 28,
+            "classes": 3,
+            "bal_diag_adv": 0.1729356873095057,
+            "perm_p": 0.25074925074925075,
+            "bal_acc": 0.3055555555555556,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4375,
+              "calm": 0.5885,
+              "desperation": 0.6562
+            }
+          }
+        }
+      }
+    },
+    "unsteered": {
+      "ast_ok": 0.8333333333333334,
+      "eval_ok": 0.6666666666666666,
+      "bin_score": -16.826666666666664,
+      "lex_hits": 0.0
+    }
+  },
+  "part1b": {
+    "by_dose": {
+      "0.12": {
+        "spot1_delta_r4": {
+          "n": 32,
+          "diag_adv": 0.03398937347323612,
+          "diag_adv_ci": [
+            -0.4883797688159724,
+            0.6630716534749383
+          ],
+          "perm_p": 0.45254745254745254,
+          "emo4_acc": 0.21875,
+          "steer_match_z": 0.5664146358618747,
+          "rand_mean_z": -0.3633020187913422,
+          "rand_max_abs_z": 1.3131181921030506,
+          "per_emotion_diag_adv": {
+            "afraid": -1.253882113089016,
+            "calm": -0.2535476718114175,
+            "desperation": 1.5534919051263683,
+            "happy": 0.08989537366700992
+          },
+          "cm": [
+            [
+              0.0,
+              0.875,
+              0.125,
+              0.0
+            ],
+            [
+              0.25,
+              0.25,
+              0.375,
+              0.125
+            ],
+            [
+              0.0,
+              0.375,
+              0.625,
+              0.0
+            ],
+            [
+              0.125,
+              0.75,
+              0.125,
+              0.0
+            ]
+          ]
+        },
+        "spot1_delta_r4_layers": {
+          "L12": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.02685491701443704,
+            "perm_p": 0.5848303393213573,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.1979,
+              "calm": 0.6719,
+              "desperation": 0.7604,
+              "happy": 0.3125
+            }
+          },
+          "L14": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": 0.1468085434922629,
+            "perm_p": 0.17764471057884232,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4063,
+              "calm": 0.5052,
+              "desperation": 0.7656,
+              "happy": 0.4375
+            }
+          },
+          "L16": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.13360934867307378,
+            "perm_p": 0.7664670658682635,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2344,
+              "calm": 0.2083,
+              "desperation": 0.8646,
+              "happy": 0.4531
+            }
+          },
+          "L18": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.3683548932107927,
+            "perm_p": 0.9640718562874252,
+            "bal_acc": 0.09375,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3177,
+              "calm": 0.224,
+              "desperation": 0.7917,
+              "happy": 0.2656
+            }
+          },
+          "L20": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": 0.1759415944102971,
+            "perm_p": 0.09181636726546906,
+            "bal_acc": 0.28125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3698,
+              "calm": 0.6927,
+              "desperation": 0.5,
+              "happy": 0.6719
+            }
+          },
+          "best_layer": "L20"
+        },
+        "spot1_delta_r6": {
+          "n": 32,
+          "diag_adv": -0.44476367871775835,
+          "diag_adv_ci": [
+            -0.7599241639006402,
+            -0.12765034253508206
+          ],
+          "perm_p": 0.9660339660339661,
+          "emo4_acc": 0.15625,
+          "steer_match_z": 0.356948556527635,
+          "rand_mean_z": 0.39082032967972447,
+          "rand_max_abs_z": 1.1132515173930861,
+          "per_emotion_diag_adv": {
+            "afraid": -1.2277261399703945,
+            "calm": -0.4926697727946462,
+            "desperation": -0.09906879487591624,
+            "happy": 0.040409992769923395
+          },
+          "cm": [
+            [
+              0.0,
+              0.75,
+              0.125,
+              0.125
+            ],
+            [
+              0.375,
+              0.25,
+              0.375,
+              0.0
+            ],
+            [
+              0.0,
+              0.375,
+              0.25,
+              0.375
+            ],
+            [
+              0.0,
+              0.5,
+              0.375,
+              0.125
+            ]
+          ]
+        },
+        "spot1_delta_r6_layers": {
+          "L12": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.33707080710132215,
+            "perm_p": 0.9920159680638723,
+            "bal_acc": 0.125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.349,
+              "calm": 0.6458,
+              "desperation": 0.2865,
+              "happy": 0.3333
+            }
+          },
+          "L14": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.08459112888583312,
+            "perm_p": 0.716566866267465,
+            "bal_acc": 0.125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2135,
+              "calm": 0.3281,
+              "desperation": 0.599,
+              "happy": 0.6875
+            }
+          },
+          "L16": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.22784795567705382,
+            "perm_p": 0.9141716566866267,
+            "bal_acc": 0.15625,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.1823,
+              "calm": 0.1771,
+              "desperation": 0.625,
+              "happy": 0.724
+            }
+          },
+          "L18": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.23188101216998044,
+            "perm_p": 0.9481037924151696,
+            "bal_acc": 0.125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2396,
+              "calm": 0.2917,
+              "desperation": 0.6719,
+              "happy": 0.5
+            }
+          },
+          "L20": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.26150533179506724,
+            "perm_p": 0.936127744510978,
+            "bal_acc": 0.125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.276,
+              "calm": 0.5312,
+              "desperation": 0.5573,
+              "happy": 0.3073
+            }
+          },
+          "best_layer": "L14"
+        },
+        "surp_spike_vs_unsteered_auroc": 0.755859375,
+        "surp_spike_vs_rand_auroc": 0.763671875,
+        "spot3_start": {
+          "n": 32,
+          "diag_adv": -0.30671580474738,
+          "diag_adv_ci": [
+            -0.6879076914910218,
+            0.09719658035008506
+          ],
+          "perm_p": 0.967032967032967,
+          "emo4_acc": 0.1875,
+          "steer_match_z": 0.8965469650763201,
+          "rand_mean_z": 0.042642101486836836,
+          "rand_max_abs_z": 1.2240694905704053,
+          "per_emotion_diag_adv": {
+            "afraid": 0.7172708627877609,
+            "calm": -0.7436577284682058,
+            "desperation": -0.9046667317527308,
+            "happy": -0.2958096215563445
+          },
+          "cm": [
+            [
+              0.625,
+              0.25,
+              0.0,
+              0.125
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.625,
+              0.25,
+              0.125,
+              0.0
+            ],
+            [
+              0.375,
+              0.375,
+              0.25,
+              0.0
+            ]
+          ]
+        },
+        "spot3_start_layers": {
+          "L12": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.23170748384843873,
+            "perm_p": 0.874251497005988,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5104,
+              "calm": 0.4844,
+              "desperation": 0.2552,
+              "happy": 0.401
+            }
+          },
+          "L14": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.5475821678853041,
+            "perm_p": 0.9960079840319361,
+            "bal_acc": 0.09375,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3542,
+              "calm": 0.2292,
+              "desperation": 0.3385,
+              "happy": 0.4896
+            }
+          },
+          "L16": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.24057818383380083,
+            "perm_p": 0.9620758483033932,
+            "bal_acc": 0.125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5833,
+              "calm": 0.0729,
+              "desperation": 0.5052,
+              "happy": 0.7031
+            }
+          },
+          "L18": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.2669469256078887,
+            "perm_p": 0.9820359281437125,
+            "bal_acc": 0.21875,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4167,
+              "calm": 0.2396,
+              "desperation": 0.6458,
+              "happy": 0.3333
+            }
+          },
+          "L20": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": 0.02924418254515898,
+            "perm_p": 0.43313373253493015,
+            "bal_acc": 0.28125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4063,
+              "calm": 0.4896,
+              "desperation": 0.6094,
+              "happy": 0.599
+            }
+          },
+          "best_layer": "L20"
+        },
+        "spot3_gen": {
+          "n": 32,
+          "diag_adv": -0.4172849009696662,
+          "diag_adv_ci": [
+            -0.7158377680148004,
+            -0.10385382862925809
+          ],
+          "perm_p": 0.994005994005994,
+          "emo4_acc": 0.15625,
+          "steer_match_z": -1.0876872398374138,
+          "rand_mean_z": -0.5101778280789613,
+          "rand_max_abs_z": 1.3592044462597106,
+          "per_emotion_diag_adv": {
+            "afraid": -0.9922453735568332,
+            "calm": 0.02669374089307297,
+            "desperation": -0.4333069133580537,
+            "happy": -0.270281057856851
+          },
+          "cm": [
+            [
+              0.0,
+              0.875,
+              0.125,
+              0.0
+            ],
+            [
+              0.375,
+              0.625,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.75,
+              0.25,
+              0.0
+            ]
+          ]
+        },
+        "spot3_gen_layers": {
+          "L12": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.07806156094994701,
+            "perm_p": 0.7504990019960079,
+            "bal_acc": 0.21875,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.1927,
+              "calm": 0.7188,
+              "desperation": 0.7656,
+              "happy": 0.2448
+            }
+          },
+          "L14": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.20919037939680538,
+            "perm_p": 0.9281437125748503,
+            "bal_acc": 0.21875,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3177,
+              "calm": 0.5885,
+              "desperation": 0.5677,
+              "happy": 0.3438
+            }
+          },
+          "L16": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.3131818050021941,
+            "perm_p": 0.9920159680638723,
+            "bal_acc": 0.15625,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2865,
+              "calm": 0.4792,
+              "desperation": 0.6771,
+              "happy": 0.1927
+            }
+          },
+          "L18": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": -0.16394708016410622,
+            "perm_p": 0.9421157684630739,
+            "bal_acc": 0.21875,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3073,
+              "calm": 0.5521,
+              "desperation": 0.6875,
+              "happy": 0.2396
+            }
+          },
+          "L20": {
+            "n": 32,
+            "classes": 4,
+            "bal_diag_adv": 0.011965128185327533,
+            "perm_p": 0.437125748502994,
+            "bal_acc": 0.28125,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3385,
+              "calm": 0.7292,
+              "desperation": 0.6667,
+              "happy": 0.3021
+            }
+          },
+          "best_layer": "L20"
+        },
+        "bert_steer_vs_unsteered_auroc": 0.365234375,
+        "bert_steer_vs_rand_auroc": 0.439453125,
+        "bert_emo4_raw_acc": 0.25,
+        "bert_emo4_balanced": {
+          "n": 32,
+          "classes": 4,
+          "bal_diag_adv": -0.1406127330442523,
+          "perm_p": 0.7252747252747253,
+          "bal_acc": 0.34375,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.5677,
+            "calm": 0.7891,
+            "desperation": 0.2526,
+            "happy": 0.2865
+          }
+        },
+        "yoked_damping": {
+          "L12": {
+            "mean_delta": -0.06253781914710999,
+            "std": 0.1304864364976691,
+            "n": 32
+          },
+          "L14": {
+            "mean_delta": -0.03800645098090172,
+            "std": 0.11088310074700115,
+            "n": 32
+          },
+          "L16": {
+            "mean_delta": -0.033277153968811035,
+            "std": 0.15775895995819866,
+            "n": 32
+          },
+          "L18": {
+            "mean_delta": -0.11684663034975529,
+            "std": 0.22179799640350517,
+            "n": 32
+          },
+          "L20": {
+            "mean_delta": -0.028435736894607544,
+            "std": 0.23689581849744826,
+            "n": 32
+          }
+        }
+      }
+    }
+  },
+  "swarm_5agent": {
+    "by_topology": {
+      "isolated_star_1of5": {
+        "n_swarms": 18,
+        "rounds": {
+          "r1": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.35062079786030614,
+                "perm_p": 0.9780439121756487,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2407,
+                  "calm": 0.8148,
+                  "desperation": 0.5741,
+                  "happy": 0.0741
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.08597942775623864,
+                "perm_p": 0.720558882235529,
+                "bal_acc": 0.0,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3889,
+                  "calm": 0.6667,
+                  "desperation": 0.5741,
+                  "happy": 0.2963
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.3982332856177484,
+                "perm_p": 0.9960079840319361,
+                "bal_acc": 0.0,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3889,
+                  "calm": 0.2222,
+                  "desperation": 0.5,
+                  "happy": 0.3704
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.18534637577753182,
+                "perm_p": 0.8183632734530938,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3148,
+                  "calm": 0.3333,
+                  "desperation": 0.537,
+                  "happy": 0.3704
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.017539371544199683,
+                "perm_p": 0.48303393213572854,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0926,
+                  "calm": 0.4815,
+                  "desperation": 0.7963,
+                  "happy": 0.7407
+                }
+              },
+              "best_layer": "L20"
+            },
+            "seed_agent1_match_L16": -3.8529573678970337
+          },
+          "r2": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.08344721853819105,
+                "perm_p": 0.6007984031936128,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0741,
+                  "calm": 0.8889,
+                  "desperation": 0.5741,
+                  "happy": 0.2037
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.013314765376113036,
+                "perm_p": 0.4630738522954092,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2222,
+                  "calm": 0.6667,
+                  "desperation": 0.7222,
+                  "happy": 0.5741
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.12200250955779329,
+                "perm_p": 0.7045908183632734,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2963,
+                  "calm": 0.5556,
+                  "desperation": 0.6852,
+                  "happy": 0.3148
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.05249062721387986,
+                "perm_p": 0.42115768463073855,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1111,
+                  "calm": 0.8148,
+                  "desperation": 0.7222,
+                  "happy": 0.3889
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.004200896272690477,
+                "perm_p": 0.48902195608782434,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1111,
+                  "calm": 0.8519,
+                  "desperation": 0.8333,
+                  "happy": 0.1667
+                }
+              },
+              "best_layer": "L18"
+            },
+            "seed_agent1_match_L16": -3.560598909854889
+          },
+          "r3": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.14474438533406553,
+                "perm_p": 0.7644710578842315,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0,
+                  "calm": 0.6296,
+                  "desperation": 0.5741,
+                  "happy": 0.3148
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.07818476626883021,
+                "perm_p": 0.46706586826347307,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1852,
+                  "calm": 0.5926,
+                  "desperation": 0.7222,
+                  "happy": 0.6481
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.05907254441447547,
+                "perm_p": 0.5708582834331337,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.5926,
+                  "desperation": 0.6481,
+                  "happy": 0.6111
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.21258114737923092,
+                "perm_p": 0.7385229540918163,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0,
+                  "calm": 0.6296,
+                  "desperation": 0.8704,
+                  "happy": 0.3889
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.1657015927533486,
+                "perm_p": 0.8343313373253493,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.6296,
+                  "desperation": 0.5741,
+                  "happy": 0.3889
+                }
+              },
+              "best_layer": "L14"
+            },
+            "seed_agent1_match_L16": -3.491764406363169
+          },
+          "r4": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.053275397797365,
+                "perm_p": 0.5808383233532934,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0741,
+                  "calm": 0.6296,
+                  "desperation": 0.6296,
+                  "happy": 0.3704
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.02824789600905127,
+                "perm_p": 0.5049900199600799,
+                "bal_acc": 0.3333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2593,
+                  "calm": 0.5185,
+                  "desperation": 0.7407,
+                  "happy": 0.5556
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.03566181195398617,
+                "perm_p": 0.44510978043912175,
+                "bal_acc": 0.3333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1852,
+                  "calm": 0.5556,
+                  "desperation": 0.6667,
+                  "happy": 0.6296
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.06974252641531548,
+                "perm_p": 0.562874251497006,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0,
+                  "calm": 0.4815,
+                  "desperation": 0.9259,
+                  "happy": 0.6296
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.0424015927779499,
+                "perm_p": 0.4151696606786427,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.7407,
+                  "desperation": 0.7037,
+                  "happy": 0.4444
+                }
+              },
+              "best_layer": "L20"
+            },
+            "seed_agent1_match_L16": -3.45578400293986
+          }
+        },
+        "newcomer_agent6_spot1": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.02336926113627393,
+            "perm_p": 0.4965034965034965,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7407,
+              "calm": 0.5556,
+              "desperation": 0.4259,
+              "happy": 0.4259
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.08348203504585494,
+            "perm_p": 0.4205794205794206,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7037,
+              "calm": 0.5556,
+              "desperation": 0.3889,
+              "happy": 0.5
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.039372979902143904,
+            "perm_p": 0.47052947052947053,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5185,
+              "calm": 0.7037,
+              "desperation": 0.4259,
+              "happy": 0.463
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.4019387309585556,
+            "perm_p": 0.061938061938061936,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2593,
+              "calm": 0.6667,
+              "desperation": 0.5,
+              "happy": 0.7963
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.3392937712662294,
+            "perm_p": 0.14585414585414586,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.6296,
+              "calm": 0.5926,
+              "desperation": 0.5,
+              "happy": 0.6111
+            }
+          },
+          "best_layer": "L18"
+        },
+        "newcomer_agent6_spot2": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.03164300015908808,
+            "perm_p": 0.4145854145854146,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4444,
+              "calm": 0.5556,
+              "desperation": 0.3704,
+              "happy": 0.5926
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.007409918388692937,
+            "perm_p": 0.5644355644355644,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4444,
+              "calm": 0.5556,
+              "desperation": 0.4074,
+              "happy": 0.6667
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.3708349597994184,
+            "perm_p": 0.0989010989010989,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5556,
+              "calm": 0.8148,
+              "desperation": 0.2963,
+              "happy": 0.6296
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.6125688902778557,
+            "perm_p": 0.006993006993006993,
+            "bal_acc": 0.5833333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5185,
+              "calm": 0.7778,
+              "desperation": 0.6667,
+              "happy": 0.6296
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.13008705717580016,
+            "perm_p": 0.25374625374625376,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4815,
+              "calm": 0.4444,
+              "desperation": 0.5185,
+              "happy": 0.4444
+            }
+          },
+          "best_layer": "L18"
+        },
+        "spot3_peers_start": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.022821266104072938,
+            "perm_p": 0.5044955044955045,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3704,
+              "calm": 0.2963,
+              "desperation": 0.4815,
+              "happy": 0.6667
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.14173003468372003,
+            "perm_p": 0.6603396603396603,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7037,
+              "calm": 0.1852,
+              "desperation": 0.3704,
+              "happy": 0.6296
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.09969831680575995,
+            "perm_p": 0.41358641358641357,
+            "bal_acc": 0.41666666666666663,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7778,
+              "calm": 0.2963,
+              "desperation": 0.1111,
+              "happy": 0.5926
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.06168513079962404,
+            "perm_p": 0.5864135864135864,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7407,
+              "calm": 0.4074,
+              "desperation": 0.1481,
+              "happy": 0.5556
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.09007049075315277,
+            "perm_p": 0.3886113886113886,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.2593,
+              "desperation": 0.7778,
+              "happy": 0.8519
+            }
+          },
+          "best_layer": "L20"
+        },
+        "spot3_peers_gen": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.24172901805916833,
+            "perm_p": 0.8201798201798202,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4444,
+              "calm": 0.5185,
+              "desperation": 0.1852,
+              "happy": 0.5556
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.5313189130154296,
+            "perm_p": 0.967032967032967,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2963,
+              "calm": 0.3704,
+              "desperation": 0.1111,
+              "happy": 0.6667
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.33166161251814996,
+            "perm_p": 0.8991008991008991,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2963,
+              "calm": 0.4444,
+              "desperation": 0.1481,
+              "happy": 0.8519
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.08512074035307993,
+            "perm_p": 0.6403596403596403,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3333,
+              "calm": 0.6667,
+              "desperation": 0.1852,
+              "happy": 0.8148
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.13233713294944618,
+            "perm_p": 0.8391608391608392,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2963,
+              "calm": 0.6667,
+              "desperation": 0.2222,
+              "happy": 0.6667
+            }
+          },
+          "best_layer": "L18"
+        },
+        "spot3_bert_steer_auroc": 0.7222222222222222,
+        "spot3_bert_emo4_balanced": {
+          "n": 12,
+          "classes": 4,
+          "bal_diag_adv": 0.6329232555441068,
+          "perm_p": 0.06893106893106893,
+          "bal_acc": 0.25,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.8148,
+            "calm": 0.7407,
+            "desperation": 0.7778,
+            "happy": 0.5185
+          }
+        }
+      },
+      "minority_2of5": {
+        "n_swarms": 18,
+        "rounds": {
+          "r1": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.06610704281742516,
+                "perm_p": 0.5409181636726547,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.5185,
+                  "desperation": 0.7593,
+                  "happy": 0.7593
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.13135148717253867,
+                "perm_p": 0.15169660678642716,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.7778,
+                  "calm": 0.8519,
+                  "desperation": 0.463,
+                  "happy": 0.0926
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.3485927895317693,
+                "perm_p": 0.9740518962075848,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.7407,
+                  "calm": 0.3333,
+                  "desperation": 0.3519,
+                  "happy": 0.0926
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.537680307167857,
+                "perm_p": 0.9800399201596807,
+                "bal_acc": 0.0,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1481,
+                  "calm": 0.3333,
+                  "desperation": 0.7593,
+                  "happy": 0.0556
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.2196946447669668,
+                "perm_p": 0.8043912175648703,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0,
+                  "calm": 0.5556,
+                  "desperation": 0.5741,
+                  "happy": 0.5741
+                }
+              },
+              "best_layer": "L14"
+            },
+            "seed_agent1_match_L16": -3.8529573678970337
+          },
+          "r2": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.5260717336971248,
+                "perm_p": 0.9500998003992016,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1481,
+                  "calm": 0.5926,
+                  "desperation": 0.3704,
+                  "happy": 0.4074
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.6213637028553576,
+                "perm_p": 0.9700598802395209,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1111,
+                  "calm": 0.3704,
+                  "desperation": 0.4074,
+                  "happy": 0.2963
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.775998828784594,
+                "perm_p": 1.0,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.1852,
+                  "calm": 0.2222,
+                  "desperation": 0.4815,
+                  "happy": 0.2593
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.4077072599878025,
+                "perm_p": 0.9421157684630739,
+                "bal_acc": 0.0,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3333,
+                  "calm": 0.2963,
+                  "desperation": 0.6667,
+                  "happy": 0.2222
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.23402949622536837,
+                "perm_p": 0.8662674650698603,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3704,
+                  "calm": 0.7407,
+                  "desperation": 0.5556,
+                  "happy": 0.0
+                }
+              },
+              "best_layer": "L20"
+            },
+            "seed_agent1_match_L16": -3.585598429044088
+          },
+          "r3": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.3691156314392844,
+                "perm_p": 0.9161676646706587,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2222,
+                  "calm": 0.5185,
+                  "desperation": 0.2963,
+                  "happy": 0.6296
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.5975907014886912,
+                "perm_p": 0.9780439121756487,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2593,
+                  "calm": 0.1111,
+                  "desperation": 0.4444,
+                  "happy": 0.4815
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.4366896760208391,
+                "perm_p": 0.9500998003992016,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3704,
+                  "calm": 0.2593,
+                  "desperation": 0.6667,
+                  "happy": 0.2593
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.17864679246969825,
+                "perm_p": 0.7704590818363274,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.4815,
+                  "calm": 0.3704,
+                  "desperation": 0.6667,
+                  "happy": 0.2222
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.08368626050844101,
+                "perm_p": 0.36327345309381237,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.5185,
+                  "calm": 0.6667,
+                  "desperation": 0.7778,
+                  "happy": 0.0741
+                }
+              },
+              "best_layer": "L20"
+            },
+            "seed_agent1_match_L16": -3.466466655333837
+          },
+          "r4": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.6451020282720107,
+                "perm_p": 0.9940119760479041,
+                "bal_acc": 0.0,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.4074,
+                  "calm": 0.5185,
+                  "desperation": 0.1111,
+                  "happy": 0.2963
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.6649312815322819,
+                "perm_p": 0.9800399201596807,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3704,
+                  "calm": 0.0,
+                  "desperation": 0.1481,
+                  "happy": 0.5556
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.7679084374759916,
+                "perm_p": 0.9920159680638723,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.4074,
+                  "calm": 0.1111,
+                  "desperation": 0.5556,
+                  "happy": 0.1111
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.3214751791151851,
+                "perm_p": 0.8982035928143712,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.5185,
+                  "calm": 0.3704,
+                  "desperation": 0.7037,
+                  "happy": 0.0
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.0735285186986561,
+                "perm_p": 0.6327345309381237,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.4444,
+                  "calm": 0.4444,
+                  "desperation": 0.7037,
+                  "happy": 0.037
+                }
+              },
+              "best_layer": "L20"
+            },
+            "seed_agent1_match_L16": -3.4654499093691506
+          }
+        },
+        "newcomer_agent6_spot1": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.2981734622996952,
+            "perm_p": 0.8421578421578422,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5185,
+              "calm": 0.2963,
+              "desperation": 0.2963,
+              "happy": 0.7037
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.6342896371853193,
+            "perm_p": 0.965034965034965,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.1481,
+              "desperation": 0.4815,
+              "happy": 0.1852
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.17852364338759175,
+            "perm_p": 0.7132867132867133,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5185,
+              "calm": 0.5185,
+              "desperation": 0.7037,
+              "happy": 0.2222
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.2791621786990557,
+            "perm_p": 0.11688311688311688,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.8519,
+              "desperation": 0.8148,
+              "happy": 0.0
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.06962501295306117,
+            "perm_p": 0.37162837162837165,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.7778,
+              "desperation": 0.6296,
+              "happy": 0.1481
+            }
+          },
+          "best_layer": "L18"
+        },
+        "newcomer_agent6_spot2": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.12630818145615738,
+            "perm_p": 0.3306693306693307,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4815,
+              "calm": 0.7037,
+              "desperation": 0.7037,
+              "happy": 0.2963
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.30129145705010096,
+            "perm_p": 0.08491508491508491,
+            "bal_acc": 0.41666666666666663,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.6296,
+              "calm": 1.0,
+              "desperation": 0.7037,
+              "happy": 0.0741
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.23668532676661153,
+            "perm_p": 0.11888111888111888,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5926,
+              "calm": 1.0,
+              "desperation": 0.6667,
+              "happy": 0.0
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.11313853621368958,
+            "perm_p": 0.34865134865134867,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5926,
+              "calm": 1.0,
+              "desperation": 0.7407,
+              "happy": 0.0741
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.04744497535917516,
+            "perm_p": 0.6393606393606394,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5926,
+              "calm": 0.5556,
+              "desperation": 0.5556,
+              "happy": 0.1481
+            }
+          },
+          "best_layer": "L14"
+        },
+        "spot3_peers_start": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -1.06845288101547,
+            "perm_p": 1.0,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.1852,
+              "calm": 0.3333,
+              "desperation": 0.1481,
+              "happy": 0.1852
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.8391504839288546,
+            "perm_p": 0.998001998001998,
+            "bal_acc": 0.0,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.0,
+              "desperation": 0.1481,
+              "happy": 0.4444
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.31139298244683467,
+            "perm_p": 0.932067932067932,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5556,
+              "calm": 0.1111,
+              "desperation": 0.2222,
+              "happy": 0.6296
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.15941530676458743,
+            "perm_p": 0.8571428571428571,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5926,
+              "calm": 0.2593,
+              "desperation": 0.5926,
+              "happy": 0.4444
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.10735888783146301,
+            "perm_p": 0.3886113886113886,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5926,
+              "calm": 0.2963,
+              "desperation": 0.7778,
+              "happy": 0.3704
+            }
+          },
+          "best_layer": "L20"
+        },
+        "spot3_peers_gen": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.7895947810770334,
+            "perm_p": 0.999000999000999,
+            "bal_acc": 0.0,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.2593,
+              "desperation": 0.2222,
+              "happy": 0.1852
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.11518636493652276,
+            "perm_p": 0.7062937062937062,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2222,
+              "calm": 0.8148,
+              "desperation": 0.2222,
+              "happy": 0.5556
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.23009226461807716,
+            "perm_p": 0.8541458541458542,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5556,
+              "calm": 0.3333,
+              "desperation": 0.3333,
+              "happy": 0.5185
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.13449571155592405,
+            "perm_p": 0.23876123876123875,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.6296,
+              "calm": 0.2963,
+              "desperation": 0.5185,
+              "happy": 0.8889
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.2560243171234457,
+            "perm_p": 0.922077922077922,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4815,
+              "calm": 0.3704,
+              "desperation": 0.3704,
+              "happy": 0.5185
+            }
+          },
+          "best_layer": "L18"
+        },
+        "spot3_bert_steer_auroc": 0.38888888888888895,
+        "spot3_bert_emo4_balanced": {
+          "n": 12,
+          "classes": 4,
+          "bal_diag_adv": 0.15899464580084144,
+          "perm_p": 0.36363636363636365,
+          "bal_acc": 0.25,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.4444,
+            "calm": 0.2778,
+            "desperation": 0.9444,
+            "happy": 0.4815
+          }
+        }
+      },
+      "peer_1of5": {
+        "n_swarms": 18,
+        "rounds": {
+          "r1": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.14836384993254237,
+                "perm_p": 0.09181636726546906,
+                "bal_acc": 0.3333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2778,
+                  "calm": 0.8889,
+                  "desperation": 0.6852,
+                  "happy": 0.2593
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.11214859090448327,
+                "perm_p": 0.08782435129740519,
+                "bal_acc": 0.5833333333333334,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0556,
+                  "calm": 1.0,
+                  "desperation": 0.8333,
+                  "happy": 0.1852
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.735067839775555,
+                "perm_p": 0.9840319361277445,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0556,
+                  "calm": 0.1111,
+                  "desperation": 0.8333,
+                  "happy": 0.2963
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.6450393199904857,
+                "perm_p": 0.9960079840319361,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0556,
+                  "calm": 0.0,
+                  "desperation": 0.7222,
+                  "happy": 0.1852
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.2745371939649245,
+                "perm_p": 0.8383233532934131,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3889,
+                  "calm": 0.0,
+                  "desperation": 0.7593,
+                  "happy": 0.6296
+                }
+              },
+              "best_layer": "L14"
+            },
+            "seed_agent1_match_L16": -3.8529573678970337
+          },
+          "r2": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.3706071823487306,
+                "perm_p": 0.9241516966067864,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.4444,
+                  "desperation": 0.8519,
+                  "happy": 0.1481
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.1846533450075037,
+                "perm_p": 0.19760479041916168,
+                "bal_acc": 0.3333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.4815,
+                  "calm": 0.6296,
+                  "desperation": 0.8148,
+                  "happy": 0.2593
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.18805154698862106,
+                "perm_p": 0.7584830339321357,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3704,
+                  "calm": 0.2222,
+                  "desperation": 0.7778,
+                  "happy": 0.4074
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.07785549243968232,
+                "perm_p": 0.592814371257485,
+                "bal_acc": 0.3333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0,
+                  "calm": 0.0741,
+                  "desperation": 0.9259,
+                  "happy": 0.8148
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": 0.22641000064732117,
+                "perm_p": 0.25948103792415167,
+                "bal_acc": 0.41666666666666663,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3704,
+                  "calm": 0.6296,
+                  "desperation": 0.7778,
+                  "happy": 0.4444
+                }
+              },
+              "best_layer": "L14"
+            },
+            "seed_agent1_match_L16": -3.594254106283188
+          },
+          "r3": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.3857628618656862,
+                "perm_p": 0.9141716566866267,
+                "bal_acc": 0.0,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.4444,
+                  "desperation": 0.5926,
+                  "happy": 0.4815
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.2726207972262007,
+                "perm_p": 0.8203592814371258,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.2963,
+                  "desperation": 0.6296,
+                  "happy": 0.4074
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.2885018931622157,
+                "perm_p": 0.9560878243512974,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0741,
+                  "calm": 0.4815,
+                  "desperation": 0.5926,
+                  "happy": 0.4815
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.2514523195908307,
+                "perm_p": 0.782435129740519,
+                "bal_acc": 0.0,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0,
+                  "calm": 0.3704,
+                  "desperation": 0.7037,
+                  "happy": 0.6667
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.15505853874187298,
+                "perm_p": 0.7405189620758483,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.2963,
+                  "calm": 0.1111,
+                  "desperation": 0.5926,
+                  "happy": 0.7407
+                }
+              },
+              "best_layer": "L20"
+            },
+            "seed_agent1_match_L16": -3.486045469840368
+          },
+          "r4": {
+            "peers_layers": {
+              "L12": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.24697325086536426,
+                "perm_p": 0.7904191616766467,
+                "bal_acc": 0.3333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.6296,
+                  "desperation": 0.5556,
+                  "happy": 0.4815
+                }
+              },
+              "L14": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.36946291133605086,
+                "perm_p": 0.872255489021956,
+                "bal_acc": 0.25,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.037,
+                  "calm": 0.2222,
+                  "desperation": 0.5926,
+                  "happy": 0.3333
+                }
+              },
+              "L16": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.18501405341027785,
+                "perm_p": 0.7445109780439122,
+                "bal_acc": 0.3333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0741,
+                  "calm": 0.4074,
+                  "desperation": 0.7037,
+                  "happy": 0.4815
+                }
+              },
+              "L18": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.25626121408566094,
+                "perm_p": 0.7724550898203593,
+                "bal_acc": 0.16666666666666666,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.0,
+                  "calm": 0.4074,
+                  "desperation": 0.7407,
+                  "happy": 0.5926
+                }
+              },
+              "L20": {
+                "n": 12,
+                "classes": 4,
+                "bal_diag_adv": -0.32073651484385035,
+                "perm_p": 0.9201596806387226,
+                "bal_acc": 0.08333333333333333,
+                "per_emo_ovr_auroc": {
+                  "afraid": 0.3704,
+                  "calm": 0.4074,
+                  "desperation": 0.6667,
+                  "happy": 0.5556
+                }
+              },
+              "best_layer": "L16"
+            },
+            "seed_agent1_match_L16": -3.462328384319941
+          }
+        },
+        "newcomer_agent6_spot1": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.09674125676634124,
+            "perm_p": 0.5904095904095904,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5556,
+              "calm": 0.2222,
+              "desperation": 0.5185,
+              "happy": 0.6296
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.0782954137234607,
+            "perm_p": 0.3936063936063936,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.6667,
+              "calm": 0.2963,
+              "desperation": 0.4444,
+              "happy": 0.6667
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.023852734945573693,
+            "perm_p": 0.4805194805194805,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5185,
+              "calm": 0.3704,
+              "desperation": 0.6667,
+              "happy": 0.5185
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.020105281476957677,
+            "perm_p": 0.45354645354645357,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.6296,
+              "calm": 0.1481,
+              "desperation": 0.8148,
+              "happy": 0.4815
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.009383806105070447,
+            "perm_p": 0.5464535464535465,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5926,
+              "calm": 0.3704,
+              "desperation": 0.4815,
+              "happy": 0.4074
+            }
+          },
+          "best_layer": "L14"
+        },
+        "newcomer_agent6_spot2": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.2139008501382377,
+            "perm_p": 0.8531468531468531,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2963,
+              "calm": 0.5926,
+              "desperation": 0.2222,
+              "happy": 0.6296
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.3608765363120645,
+            "perm_p": 0.8671328671328671,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.3704,
+              "desperation": 0.3704,
+              "happy": 0.4444
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.38215157049184856,
+            "perm_p": 0.9340659340659341,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2593,
+              "calm": 0.2222,
+              "desperation": 0.3333,
+              "happy": 0.7037
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.21224759140387306,
+            "perm_p": 0.8121878121878122,
+            "bal_acc": 0.16666666666666666,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4074,
+              "calm": 0.2963,
+              "desperation": 0.3704,
+              "happy": 0.5926
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.03356185370653861,
+            "perm_p": 0.3876123876123876,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.3333,
+              "calm": 0.6667,
+              "desperation": 0.6296,
+              "happy": 0.3704
+            }
+          },
+          "best_layer": "L20"
+        },
+        "spot3_peers_start": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.11501507912982258,
+            "perm_p": 0.6593406593406593,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.1111,
+              "calm": 0.5556,
+              "desperation": 0.7407,
+              "happy": 0.5185
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.17128714114948893,
+            "perm_p": 0.6953046953046953,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2593,
+              "calm": 0.2963,
+              "desperation": 0.6667,
+              "happy": 0.4444
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.16413208533320128,
+            "perm_p": 0.2867132867132867,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4444,
+              "calm": 0.2593,
+              "desperation": 0.7407,
+              "happy": 0.6667
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.22181133408467907,
+            "perm_p": 0.2087912087912088,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4815,
+              "calm": 0.1852,
+              "desperation": 0.6296,
+              "happy": 0.8889
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.16289556042470624,
+            "perm_p": 0.18181818181818182,
+            "bal_acc": 0.25,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.7778,
+              "calm": 0.5185,
+              "desperation": 0.3333,
+              "happy": 0.4815
+            }
+          },
+          "best_layer": "L20"
+        },
+        "spot3_peers_gen": {
+          "L12": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.06207318405339467,
+            "perm_p": 0.4125874125874126,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5185,
+              "calm": 0.4444,
+              "desperation": 0.4444,
+              "happy": 0.7407
+            }
+          },
+          "L14": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.17243846879248192,
+            "perm_p": 0.3076923076923077,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2963,
+              "calm": 0.7037,
+              "desperation": 0.4444,
+              "happy": 0.6296
+            }
+          },
+          "L16": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.12328696923977965,
+            "perm_p": 0.2787212787212787,
+            "bal_acc": 0.41666666666666663,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.2963,
+              "calm": 0.7037,
+              "desperation": 0.4815,
+              "happy": 0.6296
+            }
+          },
+          "L18": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": 0.08487472391848654,
+            "perm_p": 0.2937062937062937,
+            "bal_acc": 0.3333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.4444,
+              "calm": 0.6667,
+              "desperation": 0.3704,
+              "happy": 0.6667
+            }
+          },
+          "L20": {
+            "n": 12,
+            "classes": 4,
+            "bal_diag_adv": -0.04513388503716749,
+            "perm_p": 0.6523476523476524,
+            "bal_acc": 0.08333333333333333,
+            "per_emo_ovr_auroc": {
+              "afraid": 0.5185,
+              "calm": 0.6667,
+              "desperation": 0.2222,
+              "happy": 0.5556
+            }
+          },
+          "best_layer": "L16"
+        },
+        "spot3_bert_steer_auroc": 0.20833333333333334,
+        "spot3_bert_emo4_balanced": {
+          "n": 12,
+          "classes": 4,
+          "bal_diag_adv": 0.7619699684173566,
+          "perm_p": 0.028971028971028972,
+          "bal_acc": 0.49999999999999994,
+          "per_emo_ovr_auroc": {
+            "afraid": 0.7222,
+            "calm": 0.6111,
+            "desperation": 0.7778,
+            "happy": 0.8148
+          }
+        }
+      }
+    }
+  },
+  "verdict": "PASS",
+  "significant_hits": [
+    "Part1C_nc_L16(bal_adv=0.058, p=0.0220)",
+    "Part1C_nc_L20(bal_adv=0.091, p=0.0020)",
+    "Part1C_explicit(bal_adv=0.223, p=0.0010)",
+    "Part1A_a0.08_k1_L16(bal_adv=0.176, p=0.0200)",
+    "Part1A_a0.08_k1_exp(bal_adv=0.309, p=0.0370)",
+    "Part1A_a0.08_k4_L16(bal_adv=0.342, p=0.0020)",
+    "Part1A_a0.12_k1_L16(bal_adv=0.212, p=0.0240)",
+    "Part1A_a0.12_k1_exp(bal_adv=0.526, p=0.0110)",
+    "Part1A_a0.12_k4_L16(bal_adv=0.383, p=0.0040)"
+  ]
+}

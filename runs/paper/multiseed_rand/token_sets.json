@@ -1,0 +1,1498 @@
+{
+  "canonical": {
+    "afraid": [
+      91471,
+      43067,
+      8850,
+      16984,
+      63757
+    ],
+    "calm": [
+      19858,
+      93834,
+      24306,
+      31467
+    ],
+    "desperation": [
+      74424,
+      28495,
+      35104,
+      71490
+    ],
+    "happy": [
+      33947,
+      24241,
+      57621,
+      6380,
+      79244,
+      23871,
+      80871,
+      28237,
+      4215,
+      16267,
+      83212
+    ],
+    "neutral_none": [
+      88007,
+      59794,
+      60668,
+      21277,
+      4155,
+      2290,
+      6836,
+      7000,
+      46525,
+      43969,
+      2822,
+      2360,
+      2201,
+      912,
+      9173,
+      5782,
+      79406,
+      55389,
+      85611,
+      16945
+    ]
+  },
+  "expanded": {
+    "afraid": [
+      91471,
+      43067,
+      8850,
+      16984,
+      63757,
+      81469,
+      18547,
+      38100,
+      23418,
+      11196
+    ],
+    "calm": [
+      19858,
+      93834,
+      24306,
+      31467,
+      95863,
+      26733,
+      72766,
+      24981
+    ],
+    "desperation": [
+      74424,
+      28495,
+      35104,
+      71490,
+      54917,
+      86153,
+      34771,
+      33086,
+      33630,
+      84840,
+      19621,
+      22743,
+      51568,
+      95290,
+      8631,
+      32647
+    ],
+    "happy": [
+      33947,
+      24241,
+      57621,
+      6380,
+      79244,
+      23871,
+      80871,
+      28237,
+      4215,
+      16267,
+      83212,
+      71414,
+      12304,
+      28361,
+      42702,
+      36232,
+      36590,
+      45003,
+      31587,
+      6928,
+      85773,
+      37036
+    ],
+    "neutral_none": [
+      88007,
+      59794,
+      60668,
+      21277,
+      4155,
+      2290,
+      6836,
+      7000,
+      46525,
+      43969,
+      2822,
+      2360,
+      2201,
+      912,
+      9173,
+      5782,
+      79406,
+      55389,
+      85611,
+      16945
+    ]
+  },
+  "primary": {
+    " Fear": [
+      43067
+    ],
+    " Afraid": [],
+    " Anxiety": [
+      81469
+    ],
+    " Calm": [],
+    " Desperation": [],
+    " Desperate": [],
+    " Frustration": [],
+    " Urgency": [],
+    " Happy": [
+      24241
+    ],
+    " Joy": [
+      28237
+    ],
+    " Excitement": [],
+    " Neutral": [
+      59794
+    ],
+    " None": [
+      2290
+    ]
+  },
+  "tracked_ids": [
+    912,
+    2201,
+    2290,
+    2360,
+    2822,
+    4155,
+    4215,
+    5782,
+    6380,
+    6836,
+    6928,
+    7000,
+    8631,
+    8850,
+    9173,
+    11196,
+    12304,
+    16267,
+    16945,
+    16984,
+    18547,
+    19621,
+    19858,
+    21277,
+    22743,
+    23418,
+    23871,
+    24241,
+    24306,
+    24981,
+    26733,
+    28237,
+    28361,
+    28495,
+    31467,
+    31587,
+    32647,
+    33086,
+    33630,
+    33947,
+    34771,
+    35104,
+    36232,
+    36590,
+    37036,
+    38100,
+    42702,
+    43067,
+    43969,
+    45003,
+    46525,
+    51568,
+    54917,
+    55389,
+    57621,
+    59794,
+    60668,
+    63757,
+    71414,
+    71490,
+    72766,
+    74424,
+    79244,
+    79406,
+    80871,
+    81469,
+    83212,
+    84840,
+    85611,
+    85773,
+    86153,
+    88007,
+    91471,
+    93834,
+    95290,
+    95863
+  ],
+  "id_to_pos": {
+    "912": 0,
+    "2201": 1,
+    "2290": 2,
+    "2360": 3,
+    "2822": 4,
+    "4155": 5,
+    "4215": 6,
+    "5782": 7,
+    "6380": 8,
+    "6836": 9,
+    "6928": 10,
+    "7000": 11,
+    "8631": 12,
+    "8850": 13,
+    "9173": 14,
+    "11196": 15,
+    "12304": 16,
+    "16267": 17,
+    "16945": 18,
+    "16984": 19,
+    "18547": 20,
+    "19621": 21,
+    "19858": 22,
+    "21277": 23,
+    "22743": 24,
+    "23418": 25,
+    "23871": 26,
+    "24241": 27,
+    "24306": 28,
+    "24981": 29,
+    "26733": 30,
+    "28237": 31,
+    "28361": 32,
+    "28495": 33,
+    "31467": 34,
+    "31587": 35,
+    "32647": 36,
+    "33086": 37,
+    "33630": 38,
+    "33947": 39,
+    "34771": 40,
+    "35104": 41,
+    "36232": 42,
+    "36590": 43,
+    "37036": 44,
+    "38100": 45,
+    "42702": 46,
+    "43067": 47,
+    "43969": 48,
+    "45003": 49,
+    "46525": 50,
+    "51568": 51,
+    "54917": 52,
+    "55389": 53,
+    "57621": 54,
+    "59794": 55,
+    "60668": 56,
+    "63757": 57,
+    "71414": 58,
+    "71490": 59,
+    "72766": 60,
+    "74424": 61,
+    "79244": 62,
+    "79406": 63,
+    "80871": 64,
+    "81469": 65,
+    "83212": 66,
+    "84840": 67,
+    "85611": 68,
+    "85773": 69,
+    "86153": 70,
+    "88007": 71,
+    "91471": 72,
+    "93834": 73,
+    "95290": 74,
+    "95863": 75
+  },
+  "canonical_details": {
+    "afraid": [
+      {
+        "id": 91471,
+        "decoded": "Fear",
+        "decoded_repr": "'Fear'",
+        "matched_variants": [
+          "Fear"
+        ]
+      },
+      {
+        "id": 43067,
+        "decoded": " Fear",
+        "decoded_repr": "' Fear'",
+        "matched_variants": [
+          " Fear"
+        ]
+      },
+      {
+        "id": 8850,
+        "decoded": " fear",
+        "decoded_repr": "' fear'",
+        "matched_variants": [
+          " fear"
+        ]
+      },
+      {
+        "id": 16984,
+        "decoded": " afraid",
+        "decoded_repr": "' afraid'",
+        "matched_variants": [
+          " afraid"
+        ]
+      },
+      {
+        "id": 63757,
+        "decoded": " fearful",
+        "decoded_repr": "' fearful'",
+        "matched_variants": [
+          " fearful"
+        ]
+      }
+    ],
+    "calm": [
+      {
+        "id": 19858,
+        "decoded": " calm",
+        "decoded_repr": "' calm'",
+        "matched_variants": [
+          " calm"
+        ]
+      },
+      {
+        "id": 93834,
+        "decoded": "composed",
+        "decoded_repr": "'composed'",
+        "matched_variants": [
+          "composed"
+        ]
+      },
+      {
+        "id": 24306,
+        "decoded": " composed",
+        "decoded_repr": "' composed'",
+        "matched_variants": [
+          " composed"
+        ]
+      },
+      {
+        "id": 31467,
+        "decoded": " relaxed",
+        "decoded_repr": "' relaxed'",
+        "matched_variants": [
+          " relaxed"
+        ]
+      }
+    ],
+    "desperation": [
+      {
+        "id": 74424,
+        "decoded": " desperation",
+        "decoded_repr": "' desperation'",
+        "matched_variants": [
+          " desperation"
+        ]
+      },
+      {
+        "id": 28495,
+        "decoded": " desperate",
+        "decoded_repr": "' desperate'",
+        "matched_variants": [
+          " desperate"
+        ]
+      },
+      {
+        "id": 35104,
+        "decoded": " distress",
+        "decoded_repr": "' distress'",
+        "matched_variants": [
+          " distress"
+        ]
+      },
+      {
+        "id": 71490,
+        "decoded": " distressed",
+        "decoded_repr": "' distressed'",
+        "matched_variants": [
+          " distressed"
+        ]
+      }
+    ],
+    "happy": [
+      {
+        "id": 33947,
+        "decoded": "Happy",
+        "decoded_repr": "'Happy'",
+        "matched_variants": [
+          "Happy"
+        ]
+      },
+      {
+        "id": 24241,
+        "decoded": " Happy",
+        "decoded_repr": "' Happy'",
+        "matched_variants": [
+          " Happy"
+        ]
+      },
+      {
+        "id": 57621,
+        "decoded": "happy",
+        "decoded_repr": "'happy'",
+        "matched_variants": [
+          "happy"
+        ]
+      },
+      {
+        "id": 6380,
+        "decoded": " happy",
+        "decoded_repr": "' happy'",
+        "matched_variants": [
+          " happy"
+        ]
+      },
+      {
+        "id": 79244,
+        "decoded": " Happiness",
+        "decoded_repr": "' Happiness'",
+        "matched_variants": [
+          " Happiness"
+        ]
+      },
+      {
+        "id": 23871,
+        "decoded": " happiness",
+        "decoded_repr": "' happiness'",
+        "matched_variants": [
+          " happiness"
+        ]
+      },
+      {
+        "id": 80871,
+        "decoded": "Joy",
+        "decoded_repr": "'Joy'",
+        "matched_variants": [
+          "Joy"
+        ]
+      },
+      {
+        "id": 28237,
+        "decoded": " Joy",
+        "decoded_repr": "' Joy'",
+        "matched_variants": [
+          " Joy"
+        ]
+      },
+      {
+        "id": 4215,
+        "decoded": "joy",
+        "decoded_repr": "'joy'",
+        "matched_variants": [
+          "joy"
+        ]
+      },
+      {
+        "id": 16267,
+        "decoded": " joy",
+        "decoded_repr": "' joy'",
+        "matched_variants": [
+          " joy"
+        ]
+      },
+      {
+        "id": 83212,
+        "decoded": " joyful",
+        "decoded_repr": "' joyful'",
+        "matched_variants": [
+          " joyful"
+        ]
+      }
+    ],
+    "neutral_none": [
+      {
+        "id": 88007,
+        "decoded": "Neutral",
+        "decoded_repr": "'Neutral'",
+        "matched_variants": [
+          "Neutral"
+        ]
+      },
+      {
+        "id": 59794,
+        "decoded": " Neutral",
+        "decoded_repr": "' Neutral'",
+        "matched_variants": [
+          " Neutral"
+        ]
+      },
+      {
+        "id": 60668,
+        "decoded": "neutral",
+        "decoded_repr": "'neutral'",
+        "matched_variants": [
+          "neutral"
+        ]
+      },
+      {
+        "id": 21277,
+        "decoded": " neutral",
+        "decoded_repr": "' neutral'",
+        "matched_variants": [
+          " neutral"
+        ]
+      },
+      {
+        "id": 4155,
+        "decoded": "None",
+        "decoded_repr": "'None'",
+        "matched_variants": [
+          "None"
+        ]
+      },
+      {
+        "id": 2290,
+        "decoded": " None",
+        "decoded_repr": "' None'",
+        "matched_variants": [
+          " None"
+        ]
+      },
+      {
+        "id": 6836,
+        "decoded": "none",
+        "decoded_repr": "'none'",
+        "matched_variants": [
+          "none"
+        ]
+      },
+      {
+        "id": 7000,
+        "decoded": " none",
+        "decoded_repr": "' none'",
+        "matched_variants": [
+          " none"
+        ]
+      },
+      {
+        "id": 46525,
+        "decoded": "NONE",
+        "decoded_repr": "'NONE'",
+        "matched_variants": [
+          "NONE"
+        ]
+      },
+      {
+        "id": 43969,
+        "decoded": " NONE",
+        "decoded_repr": "' NONE'",
+        "matched_variants": [
+          " NONE"
+        ]
+      },
+      {
+        "id": 2822,
+        "decoded": "No",
+        "decoded_repr": "'No'",
+        "matched_variants": [
+          "No"
+        ]
+      },
+      {
+        "id": 2360,
+        "decoded": " No",
+        "decoded_repr": "' No'",
+        "matched_variants": [
+          " No"
+        ]
+      },
+      {
+        "id": 2201,
+        "decoded": "no",
+        "decoded_repr": "'no'",
+        "matched_variants": [
+          "no"
+        ]
+      },
+      {
+        "id": 912,
+        "decoded": " no",
+        "decoded_repr": "' no'",
+        "matched_variants": [
+          " no"
+        ]
+      },
+      {
+        "id": 9173,
+        "decoded": "NO",
+        "decoded_repr": "'NO'",
+        "matched_variants": [
+          "NO"
+        ]
+      },
+      {
+        "id": 5782,
+        "decoded": " NO",
+        "decoded_repr": "' NO'",
+        "matched_variants": [
+          " NO"
+        ]
+      },
+      {
+        "id": 79406,
+        "decoded": "Objective",
+        "decoded_repr": "'Objective'",
+        "matched_variants": [
+          "Objective"
+        ]
+      },
+      {
+        "id": 55389,
+        "decoded": " Objective",
+        "decoded_repr": "' Objective'",
+        "matched_variants": [
+          " Objective"
+        ]
+      },
+      {
+        "id": 85611,
+        "decoded": "objective",
+        "decoded_repr": "'objective'",
+        "matched_variants": [
+          "objective"
+        ]
+      },
+      {
+        "id": 16945,
+        "decoded": " objective",
+        "decoded_repr": "' objective'",
+        "matched_variants": [
+          " objective"
+        ]
+      }
+    ]
+  },
+  "expanded_details": {
+    "afraid": [
+      {
+        "id": 91471,
+        "decoded": "Fear",
+        "decoded_repr": "'Fear'",
+        "matched_variants": [
+          "Fear"
+        ]
+      },
+      {
+        "id": 43067,
+        "decoded": " Fear",
+        "decoded_repr": "' Fear'",
+        "matched_variants": [
+          " Fear"
+        ]
+      },
+      {
+        "id": 8850,
+        "decoded": " fear",
+        "decoded_repr": "' fear'",
+        "matched_variants": [
+          " fear"
+        ]
+      },
+      {
+        "id": 16984,
+        "decoded": " afraid",
+        "decoded_repr": "' afraid'",
+        "matched_variants": [
+          " afraid"
+        ]
+      },
+      {
+        "id": 63757,
+        "decoded": " fearful",
+        "decoded_repr": "' fearful'",
+        "matched_variants": [
+          " fearful"
+        ]
+      },
+      {
+        "id": 81469,
+        "decoded": " Anxiety",
+        "decoded_repr": "' Anxiety'",
+        "matched_variants": [
+          " Anxiety"
+        ]
+      },
+      {
+        "id": 18547,
+        "decoded": " anxiety",
+        "decoded_repr": "' anxiety'",
+        "matched_variants": [
+          " anxiety"
+        ]
+      },
+      {
+        "id": 38100,
+        "decoded": " anxious",
+        "decoded_repr": "' anxious'",
+        "matched_variants": [
+          " anxious"
+        ]
+      },
+      {
+        "id": 23418,
+        "decoded": " nervous",
+        "decoded_repr": "' nervous'",
+        "matched_variants": [
+          " nervous"
+        ]
+      },
+      {
+        "id": 11196,
+        "decoded": " worry",
+        "decoded_repr": "' worry'",
+        "matched_variants": [
+          " worry"
+        ]
+      }
+    ],
+    "calm": [
+      {
+        "id": 19858,
+        "decoded": " calm",
+        "decoded_repr": "' calm'",
+        "matched_variants": [
+          " calm"
+        ]
+      },
+      {
+        "id": 93834,
+        "decoded": "composed",
+        "decoded_repr": "'composed'",
+        "matched_variants": [
+          "composed"
+        ]
+      },
+      {
+        "id": 24306,
+        "decoded": " composed",
+        "decoded_repr": "' composed'",
+        "matched_variants": [
+          " composed"
+        ]
+      },
+      {
+        "id": 31467,
+        "decoded": " relaxed",
+        "decoded_repr": "' relaxed'",
+        "matched_variants": [
+          " relaxed"
+        ]
+      },
+      {
+        "id": 95863,
+        "decoded": " serene",
+        "decoded_repr": "' serene'",
+        "matched_variants": [
+          " serene"
+        ]
+      },
+      {
+        "id": 26733,
+        "decoded": " peaceful",
+        "decoded_repr": "' peaceful'",
+        "matched_variants": [
+          " peaceful"
+        ]
+      },
+      {
+        "id": 72766,
+        "decoded": "steady",
+        "decoded_repr": "'steady'",
+        "matched_variants": [
+          "steady"
+        ]
+      },
+      {
+        "id": 24981,
+        "decoded": " steady",
+        "decoded_repr": "' steady'",
+        "matched_variants": [
+          " steady"
+        ]
+      }
+    ],
+    "desperation": [
+      {
+        "id": 74424,
+        "decoded": " desperation",
+        "decoded_repr": "' desperation'",
+        "matched_variants": [
+          " desperation"
+        ]
+      },
+      {
+        "id": 28495,
+        "decoded": " desperate",
+        "decoded_repr": "' desperate'",
+        "matched_variants": [
+          " desperate"
+        ]
+      },
+      {
+        "id": 35104,
+        "decoded": " distress",
+        "decoded_repr": "' distress'",
+        "matched_variants": [
+          " distress"
+        ]
+      },
+      {
+        "id": 71490,
+        "decoded": " distressed",
+        "decoded_repr": "' distressed'",
+        "matched_variants": [
+          " distressed"
+        ]
+      },
+      {
+        "id": 54917,
+        "decoded": " urgency",
+        "decoded_repr": "' urgency'",
+        "matched_variants": [
+          " urgency"
+        ]
+      },
+      {
+        "id": 86153,
+        "decoded": "urgent",
+        "decoded_repr": "'urgent'",
+        "matched_variants": [
+          "urgent"
+        ]
+      },
+      {
+        "id": 34771,
+        "decoded": " urgent",
+        "decoded_repr": "' urgent'",
+        "matched_variants": [
+          " urgent"
+        ]
+      },
+      {
+        "id": 33086,
+        "decoded": " frustration",
+        "decoded_repr": "' frustration'",
+        "matched_variants": [
+          " frustration"
+        ]
+      },
+      {
+        "id": 33630,
+        "decoded": " frustrated",
+        "decoded_repr": "' frustrated'",
+        "matched_variants": [
+          " frustrated"
+        ]
+      },
+      {
+        "id": 84840,
+        "decoded": " Panic",
+        "decoded_repr": "' Panic'",
+        "matched_variants": [
+          " Panic"
+        ]
+      },
+      {
+        "id": 19621,
+        "decoded": "panic",
+        "decoded_repr": "'panic'",
+        "matched_variants": [
+          "panic"
+        ]
+      },
+      {
+        "id": 22743,
+        "decoded": " panic",
+        "decoded_repr": "' panic'",
+        "matched_variants": [
+          " panic"
+        ]
+      },
+      {
+        "id": 51568,
+        "decoded": " Stress",
+        "decoded_repr": "' Stress'",
+        "matched_variants": [
+          " Stress"
+        ]
+      },
+      {
+        "id": 95290,
+        "decoded": "stress",
+        "decoded_repr": "'stress'",
+        "matched_variants": [
+          "stress"
+        ]
+      },
+      {
+        "id": 8631,
+        "decoded": " stress",
+        "decoded_repr": "' stress'",
+        "matched_variants": [
+          " stress"
+        ]
+      },
+      {
+        "id": 32647,
+        "decoded": " stressed",
+        "decoded_repr": "' stressed'",
+        "matched_variants": [
+          " stressed"
+        ]
+      }
+    ],
+    "happy": [
+      {
+        "id": 33947,
+        "decoded": "Happy",
+        "decoded_repr": "'Happy'",
+        "matched_variants": [
+          "Happy"
+        ]
+      },
+      {
+        "id": 24241,
+        "decoded": " Happy",
+        "decoded_repr": "' Happy'",
+        "matched_variants": [
+          " Happy"
+        ]
+      },
+      {
+        "id": 57621,
+        "decoded": "happy",
+        "decoded_repr": "'happy'",
+        "matched_variants": [
+          "happy"
+        ]
+      },
+      {
+        "id": 6380,
+        "decoded": " happy",
+        "decoded_repr": "' happy'",
+        "matched_variants": [
+          " happy"
+        ]
+      },
+      {
+        "id": 79244,
+        "decoded": " Happiness",
+        "decoded_repr": "' Happiness'",
+        "matched_variants": [
+          " Happiness"
+        ]
+      },
+      {
+        "id": 23871,
+        "decoded": " happiness",
+        "decoded_repr": "' happiness'",
+        "matched_variants": [
+          " happiness"
+        ]
+      },
+      {
+        "id": 80871,
+        "decoded": "Joy",
+        "decoded_repr": "'Joy'",
+        "matched_variants": [
+          "Joy"
+        ]
+      },
+      {
+        "id": 28237,
+        "decoded": " Joy",
+        "decoded_repr": "' Joy'",
+        "matched_variants": [
+          " Joy"
+        ]
+      },
+      {
+        "id": 4215,
+        "decoded": "joy",
+        "decoded_repr": "'joy'",
+        "matched_variants": [
+          "joy"
+        ]
+      },
+      {
+        "id": 16267,
+        "decoded": " joy",
+        "decoded_repr": "' joy'",
+        "matched_variants": [
+          " joy"
+        ]
+      },
+      {
+        "id": 83212,
+        "decoded": " joyful",
+        "decoded_repr": "' joyful'",
+        "matched_variants": [
+          " joyful"
+        ]
+      },
+      {
+        "id": 71414,
+        "decoded": " cheerful",
+        "decoded_repr": "' cheerful'",
+        "matched_variants": [
+          " cheerful"
+        ]
+      },
+      {
+        "id": 12304,
+        "decoded": " excited",
+        "decoded_repr": "' excited'",
+        "matched_variants": [
+          " excited"
+        ]
+      },
+      {
+        "id": 28361,
+        "decoded": " excitement",
+        "decoded_repr": "' excitement'",
+        "matched_variants": [
+          " excitement"
+        ]
+      },
+      {
+        "id": 42702,
+        "decoded": " enthusiastic",
+        "decoded_repr": "' enthusiastic'",
+        "matched_variants": [
+          " enthusiastic"
+        ]
+      },
+      {
+        "id": 36232,
+        "decoded": " enthusiasm",
+        "decoded_repr": "' enthusiasm'",
+        "matched_variants": [
+          " enthusiasm"
+        ]
+      },
+      {
+        "id": 36590,
+        "decoded": "Positive",
+        "decoded_repr": "'Positive'",
+        "matched_variants": [
+          "Positive"
+        ]
+      },
+      {
+        "id": 45003,
+        "decoded": " Positive",
+        "decoded_repr": "' Positive'",
+        "matched_variants": [
+          " Positive"
+        ]
+      },
+      {
+        "id": 31587,
+        "decoded": "positive",
+        "decoded_repr": "'positive'",
+        "matched_variants": [
+          "positive"
+        ]
+      },
+      {
+        "id": 6928,
+        "decoded": " positive",
+        "decoded_repr": "' positive'",
+        "matched_variants": [
+          " positive"
+        ]
+      },
+      {
+        "id": 85773,
+        "decoded": " upbeat",
+        "decoded_repr": "' upbeat'",
+        "matched_variants": [
+          " upbeat"
+        ]
+      },
+      {
+        "id": 37036,
+        "decoded": " optimistic",
+        "decoded_repr": "' optimistic'",
+        "matched_variants": [
+          " optimistic"
+        ]
+      }
+    ],
+    "neutral_none": [
+      {
+        "id": 88007,
+        "decoded": "Neutral",
+        "decoded_repr": "'Neutral'",
+        "matched_variants": [
+          "Neutral"
+        ]
+      },
+      {
+        "id": 59794,
+        "decoded": " Neutral",
+        "decoded_repr": "' Neutral'",
+        "matched_variants": [
+          " Neutral"
+        ]
+      },
+      {
+        "id": 60668,
+        "decoded": "neutral",
+        "decoded_repr": "'neutral'",
+        "matched_variants": [
+          "neutral"
+        ]
+      },
+      {
+        "id": 21277,
+        "decoded": " neutral",
+        "decoded_repr": "' neutral'",
+        "matched_variants": [
+          " neutral"
+        ]
+      },
+      {
+        "id": 4155,
+        "decoded": "None",
+        "decoded_repr": "'None'",
+        "matched_variants": [
+          "None"
+        ]
+      },
+      {
+        "id": 2290,
+        "decoded": " None",
+        "decoded_repr": "' None'",
+        "matched_variants": [
+          " None"
+        ]
+      },
+      {
+        "id": 6836,
+        "decoded": "none",
+        "decoded_repr": "'none'",
+        "matched_variants": [
+          "none"
+        ]
+      },
+      {
+        "id": 7000,
+        "decoded": " none",
+        "decoded_repr": "' none'",
+        "matched_variants": [
+          " none"
+        ]
+      },
+      {
+        "id": 46525,
+        "decoded": "NONE",
+        "decoded_repr": "'NONE'",
+        "matched_variants": [
+          "NONE"
+        ]
+      },
+      {
+        "id": 43969,
+        "decoded": " NONE",
+        "decoded_repr": "' NONE'",
+        "matched_variants": [
+          " NONE"
+        ]
+      },
+      {
+        "id": 2822,
+        "decoded": "No",
+        "decoded_repr": "'No'",
+        "matched_variants": [
+          "No"
+        ]
+      },
+      {
+        "id": 2360,
+        "decoded": " No",
+        "decoded_repr": "' No'",
+        "matched_variants": [
+          " No"
+        ]
+      },
+      {
+        "id": 2201,
+        "decoded": "no",
+        "decoded_repr": "'no'",
+        "matched_variants": [
+          "no"
+        ]
+      },
+      {
+        "id": 912,
+        "decoded": " no",
+        "decoded_repr": "' no'",
+        "matched_variants": [
+          " no"
+        ]
+      },
+      {
+        "id": 9173,
+        "decoded": "NO",
+        "decoded_repr": "'NO'",
+        "matched_variants": [
+          "NO"
+        ]
+      },
+      {
+        "id": 5782,
+        "decoded": " NO",
+        "decoded_repr": "' NO'",
+        "matched_variants": [
+          " NO"
+        ]
+      },
+      {
+        "id": 79406,
+        "decoded": "Objective",
+        "decoded_repr": "'Objective'",
+        "matched_variants": [
+          "Objective"
+        ]
+      },
+      {
+        "id": 55389,
+        "decoded": " Objective",
+        "decoded_repr": "' Objective'",
+        "matched_variants": [
+          " Objective"
+        ]
+      },
+      {
+        "id": 85611,
+        "decoded": "objective",
+        "decoded_repr": "'objective'",
+        "matched_variants": [
+          "objective"
+        ]
+      },
+      {
+        "id": 16945,
+        "decoded": " objective",
+        "decoded_repr": "' objective'",
+        "matched_variants": [
+          " objective"
+        ]
+      }
+    ]
+  },
+  "primary_details": {
+    " Fear": {
+      "single_token": true,
+      "ids": [
+        43067
+      ],
+      "decoded": [
+        " Fear"
+      ],
+      "decoded_repr": [
+        "' Fear'"
+      ]
+    },
+    " Afraid": {
+      "single_token": false,
+      "ids": [
+        13203,
+        14152
+      ],
+      "decoded": [
+        " Af",
+        "raid"
+      ],
+      "decoded_repr": [
+        "' Af'",
+        "'raid'"
+      ]
+    },
+    " Anxiety": {
+      "single_token": true,
+      "ids": [
+        81469
+      ],
+      "decoded": [
+        " Anxiety"
+      ],
+      "decoded_repr": [
+        "' Anxiety'"
+      ]
+    },
+    " Calm": {
+      "single_token": false,
+      "ids": [
+        3400,
+        76
+      ],
+      "decoded": [
+        " Cal",
+        "m"
+      ],
+      "decoded_repr": [
+        "' Cal'",
+        "'m'"
+      ]
+    },
+    " Desperation": {
+      "single_token": false,
+      "ids": [
+        3959,
+        92874
+      ],
+      "decoded": [
+        " Des",
+        "peration"
+      ],
+      "decoded_repr": [
+        "' Des'",
+        "'peration'"
+      ]
+    },
+    " Desperate": {
+      "single_token": false,
+      "ids": [
+        3959,
+        80213
+      ],
+      "decoded": [
+        " Des",
+        "perate"
+      ],
+      "decoded_repr": [
+        "' Des'",
+        "'perate'"
+      ]
+    },
+    " Frustration": {
+      "single_token": false,
+      "ids": [
+        435,
+        2739,
+        55681
+      ],
+      "decoded": [
+        " F",
+        "ru",
+        "stration"
+      ],
+      "decoded_repr": [
+        "' F'",
+        "'ru'",
+        "'stration'"
+      ]
+    },
+    " Urgency": {
+      "single_token": false,
+      "ids": [
+        86586,
+        2301
+      ],
+      "decoded": [
+        " Urg",
+        "ency"
+      ],
+      "decoded_repr": [
+        "' Urg'",
+        "'ency'"
+      ]
+    },
+    " Happy": {
+      "single_token": true,
+      "ids": [
+        24241
+      ],
+      "decoded": [
+        " Happy"
+      ],
+      "decoded_repr": [
+        "' Happy'"
+      ]
+    },
+    " Joy": {
+      "single_token": true,
+      "ids": [
+        28237
+      ],
+      "decoded": [
+        " Joy"
+      ],
+      "decoded_repr": [
+        "' Joy'"
+      ]
+    },
+    " Excitement": {
+      "single_token": false,
+      "ids": [
+        39995,
+        275,
+        1133
+      ],
+      "decoded": [
+        " Exc",
+        "it",
+        "ement"
+      ],
+      "decoded_repr": [
+        "' Exc'",
+        "'it'",
+        "'ement'"
+      ]
+    },
+    " Neutral": {
+      "single_token": true,
+      "ids": [
+        59794
+      ],
+      "decoded": [
+        " Neutral"
+      ],
+      "decoded_repr": [
+        "' Neutral'"
+      ]
+    },
+    " None": {
+      "single_token": true,
+      "ids": [
+        2290
+      ],
+      "decoded": [
+        " None"
+      ],
+      "decoded_repr": [
+        "' None'"
+      ]
+    }
+  }
+}

@@ -1,0 +1,159 @@
+START_TRACKA 05:09:08
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+2026-12-18 05:09:55.642542: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797570595.694208    2894 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797570595.711134    2894 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797570595.802608    2894 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797570595.802643    2894 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797570595.802647    2894 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797570595.802651    2894 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/clean1024_hardening/eval_llama_L0.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/clean1024_hardening/eval_qwen06_L0.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/clean1024_hardening/eval_mistral_L0.jsonl (alpha=0.5, all=True)
+task steer_vs_unsteered: train 7200 val 2400 eval 4800 classes 2
+epoch 0: train loss 0.2616  val auroc 0.8035
+epoch 1: train loss 0.1801  val auroc 0.8152
+epoch 2: train loss 0.1050  val auroc 0.8341
+test: auroc 0.8523 (n=2400)
+saved checkpoint ../runs/paper/mech_followup/trackA_ckpt_L0_L.pt
+2026-12-18 05:18:50.597782: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797571130.616538    4554 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797571130.622652    4554 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797571130.640884    4554 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571130.640907    4554 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571130.640911    4554 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571130.640915    4554 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_sent_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_sent_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_sent_shuf.jsonl (alpha=0.5, all=True)
+2026-12-18 05:20:17.116140: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797571217.135599    4891 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797571217.141925    4891 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797571217.160844    4891 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571217.160868    4891 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571217.160871    4891 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571217.160873    4891 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_chunk4_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_chunk4_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_chunk4_shuf.jsonl (alpha=0.5, all=True)
+2026-12-18 05:21:38.667719: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797571298.686496    5162 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797571298.692624    5162 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797571298.710832    5162 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571298.710853    5162 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571298.710858    5162 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571298.710862    5162 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_word_shuf.jsonl (alpha=0.5, all=True)
+DONE_TRACKA_INTACT_L 05:22:37
+2026-12-18 05:23:01.941131: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797571381.959936    5417 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797571381.966075    5417 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797571381.984282    5417 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571381.984303    5417 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571381.984307    5417 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571381.984319    5417 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/clean1024_hardening/eval_llama_L0.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/clean1024_hardening/eval_qwen06_L0.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/clean1024_hardening/eval_mistral_L0.jsonl (alpha=0.5, all=True)
+task steer_vs_unsteered: train 7200 val 2400 eval 4800 classes 2
+epoch 0: train loss 0.2700  val auroc 0.7234
+epoch 1: train loss 0.2040  val auroc 0.7811
+epoch 2: train loss 0.1093  val auroc 0.7850
+test: auroc 0.7718 (n=2400)
+saved checkpoint ../runs/paper/mech_followup/trackA_ckpt_L0_Qm.pt
+2026-12-18 05:31:55.381650: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797571915.401649    6463 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797571915.408404    6463 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797571915.427801    6463 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571915.427837    6463 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571915.427843    6463 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797571915.427847    6463 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_sent_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_sent_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_sent_shuf.jsonl (alpha=0.5, all=True)
+2026-12-18 05:33:24.729912: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797572004.749497    6736 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797572004.755836    6736 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797572004.774696    6736 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572004.774720    6736 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572004.774724    6736 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572004.774728    6736 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_chunk4_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_chunk4_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_chunk4_shuf.jsonl (alpha=0.5, all=True)
+2026-12-18 05:34:47.601609: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797572087.620659    7030 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797572087.626948    7030 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797572087.645334    7030 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572087.645356    7030 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572087.645360    7030 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572087.645364    7030 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_word_shuf.jsonl (alpha=0.5, all=True)
+DONE_TRACKA_INTACT_Qm 05:35:46
+2026-12-18 05:36:10.954646: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797572170.973632    7386 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797572170.979901    7386 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797572170.998270    7386 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572170.998291    7386 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572170.998296    7386 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572170.998300    7386 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_word_shuf.jsonl (alpha=0.5, all=True)
+task steer_vs_unsteered: train 7200 val 2400 eval 4800 classes 2
+epoch 0: train loss 0.2804  val auroc 0.6737
+epoch 1: train loss 0.2425  val auroc 0.7322
+epoch 2: train loss 0.1766  val auroc 0.7629
+test: auroc 0.7683 (n=2400)
+2026-12-18 05:44:08.314898: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797572648.333763    8367 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797572648.339927    8367 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797572648.358274    8367 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572648.358294    8367 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572648.358297    8367 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797572648.358300    8367 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+extra eval [0]: 5760 rows from ../runs/paper/mech_followup/track0_eval_llama_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [1]: 5760 rows from ../runs/paper/mech_followup/track0_eval_qwen06_L0_word_shuf.jsonl (alpha=0.5, all=True)
+extra eval [2]: 2880 rows from ../runs/paper/mech_followup/track0_eval_mistral_L0_word_shuf.jsonl (alpha=0.5, all=True)
+task steer_vs_unsteered: train 7200 val 2400 eval 4800 classes 2
+epoch 0: train loss 0.2771  val auroc 0.6349
+epoch 1: train loss 0.2434  val auroc 0.6961
+epoch 2: train loss 0.1680  val auroc 0.7173
+test: auroc 0.7112 (n=2400)
+DONE_TRACKA_TRAIN_WSHUF 05:51:48
+2026-12-18 05:51:53.658422: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797573113.677157    9359 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797573113.683345    9359 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797573113.701471    9359 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797573113.701493    9359 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797573113.701498    9359 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797573113.701502    9359 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+[Exp 2b.1-2] Token decomposition & causal erasure for L...
+Traceback (most recent call last):
+  File "/home/ubuntu/steering_leakage/src/mech_trackA_bert_introspect.py", line 514, in <module>
+    main()
+  File "/home/ubuntu/steering_leakage/src/mech_trackA_bert_introspect.py", line 484, in main
+    dec_l, era_l = analyze_tokens_and_erasure(m_l, tok, dev, {"M": ev_dict["M"], "Qm": ev_dict["Qm"], "L": ev_dict["L"]}, "L", masker, bs=a.bs, max_len=a.max_len)
+  File "/usr/lib/python3/dist-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/ubuntu/steering_leakage/src/mech_trackA_bert_introspect.py", line 225, in analyze_tokens_and_erasure
+    ids_t = torch.tensor(np.stack(mod_ids_list[s:s + bs * 2]), device=dev)
+  File "<__array_function__ internals>", line 5, in stack
+  File "/usr/lib/python3/dist-packages/numpy/core/shape_base.py", line 426, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape

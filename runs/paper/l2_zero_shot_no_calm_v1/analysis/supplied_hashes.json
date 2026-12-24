@@ -1,0 +1,10 @@
+{
+  "README.txt": "64dab7e66367296b69c6504aaafe82ba1be457719f3492c39a7c74663b8886d6",
+  "reader/inputs.jsonl": "fc302635133a26c2151327c1e01b6073bbdabefa31ca5b22eb078d35d9e27bd1",
+  "reader/prompts.py": "6204feda05528bb4db2085bd87a3cde3f02719bca9be31168a47ccacc6fddc72",
+  "local/key.csv": "97f1c8372f2cdc6d9d16aa52b7d76c7f34c03465843f0301aa6aa4acc7a36e3c",
+  "local/manifest.json": "dc581c90efc573c41756f7162e9fcffcf86dd86037676705776109d1b8c565db",
+  "local/prepare.py": "5cb3ef238f2d51804f8663f8f73cbfa9cbbfc9b1130f02cda37c4b00e8a9bd5f",
+  "local/score.py": "b8da180f526149ba4da30b403f0cb775044cee9bcae8650969daa1b91a3aa39c",
+  "__zip__": "d8c5c592de12824a0cae491a0d8286e63b6666f15f8fb1f97299348989128311"
+}

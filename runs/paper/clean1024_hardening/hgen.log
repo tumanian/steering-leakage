@@ -1,0 +1,124 @@
+START_HARDENING_GEN 19:42:32
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+DONE_LLAMA_RAND 19:42:53
+DONE_KL_LLAMA 19:42:53
+DONE_QWEN_RAND 19:42:53
+DONE_KL_QWEN 19:42:53
+2026-12-16 19:43:00.149275: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797450180.207717    2909 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797450180.224859    2909 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797450180.330132    2909 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450180.330167    2909 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450180.330171    2909 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450180.330174    2909 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/3 [00:00<?, ?it/s]Downloading shards:  33%|███▎      | 1/3 [00:06<00:13,  6.96s/it]Downloading shards:  67%|██████▋   | 2/3 [00:14<00:07,  7.04s/it]Downloading shards: 100%|██████████| 3/3 [00:20<00:00,  6.97s/it]Downloading shards: 100%|██████████| 3/3 [00:20<00:00,  6.98s/it]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.20s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.17s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.13s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.14s/it]
+  0%|          | 0/280 [00:00<?, ?it/s]  0%|          | 1/280 [00:00<03:07,  1.49it/s]  1%|▏         | 4/280 [00:00<00:43,  6.38it/s]  3%|▎         | 8/280 [00:00<00:21, 12.56it/s]  4%|▍         | 12/280 [00:01<00:15, 17.75it/s]  6%|▌         | 16/280 [00:01<00:12, 21.92it/s]  7%|▋         | 20/280 [00:01<00:10, 25.13it/s]  9%|▊         | 24/280 [00:01<00:09, 27.58it/s] 10%|█         | 28/280 [00:01<00:08, 29.32it/s] 11%|█▏        | 32/280 [00:01<00:08, 30.37it/s] 13%|█▎        | 36/280 [00:01<00:07, 31.35it/s] 14%|█▍        | 40/280 [00:01<00:07, 32.10it/s] 16%|█▌        | 44/280 [00:01<00:07, 32.47it/s] 17%|█▋        | 48/280 [00:02<00:07, 32.34it/s] 19%|█▊        | 52/280 [00:02<00:06, 32.61it/s] 20%|██        | 56/280 [00:02<00:06, 32.86it/s] 21%|██▏       | 60/280 [00:02<00:06, 33.04it/s] 23%|██▎       | 64/280 [00:02<00:06, 33.15it/s] 24%|██▍       | 68/280 [00:02<00:06, 33.25it/s] 26%|██▌       | 72/280 [00:02<00:06, 33.29it/s] 27%|██▋       | 76/280 [00:02<00:06, 33.36it/s] 29%|██▊       | 80/280 [00:03<00:05, 33.43it/s] 30%|███       | 84/280 [00:03<00:05, 33.47it/s] 31%|███▏      | 88/280 [00:03<00:05, 33.53it/s] 33%|███▎      | 92/280 [00:03<00:05, 33.56it/s] 34%|███▍      | 96/280 [00:03<00:05, 33.60it/s] 36%|███▌      | 100/280 [00:03<00:05, 33.68it/s] 37%|███▋      | 104/280 [00:03<00:05, 33.81it/s] 39%|███▊      | 108/280 [00:03<00:05, 33.90it/s] 40%|████      | 112/280 [00:03<00:04, 33.94it/s] 41%|████▏     | 116/280 [00:04<00:04, 33.98it/s] 43%|████▎     | 120/280 [00:04<00:04, 33.94it/s] 44%|████▍     | 124/280 [00:04<00:04, 33.97it/s] 46%|████▌     | 128/280 [00:04<00:04, 33.99it/s] 47%|████▋     | 132/280 [00:04<00:04, 34.01it/s] 49%|████▊     | 136/280 [00:04<00:04, 34.02it/s] 50%|█████     | 140/280 [00:04<00:04, 33.91it/s] 51%|█████▏    | 144/280 [00:04<00:04, 33.76it/s] 53%|█████▎    | 148/280 [00:05<00:03, 33.71it/s] 54%|█████▍    | 152/280 [00:05<00:03, 33.72it/s] 56%|█████▌    | 156/280 [00:05<00:03, 33.72it/s] 57%|█████▋    | 160/280 [00:05<00:03, 33.79it/s] 59%|█████▊    | 164/280 [00:05<00:03, 33.81it/s] 60%|██████    | 168/280 [00:05<00:03, 33.84it/s] 61%|██████▏   | 172/280 [00:05<00:03, 33.88it/s] 63%|██████▎   | 176/280 [00:05<00:03, 33.93it/s] 64%|██████▍   | 180/280 [00:06<00:02, 33.94it/s] 66%|██████▌   | 184/280 [00:06<00:02, 33.97it/s] 67%|██████▋   | 188/280 [00:06<00:02, 33.96it/s] 69%|██████▊   | 192/280 [00:06<00:02, 33.91it/s] 70%|███████   | 196/280 [00:06<00:02, 33.93it/s] 71%|███████▏  | 200/280 [00:06<00:02, 33.97it/s] 73%|███████▎  | 204/280 [00:06<00:02, 33.99it/s] 74%|███████▍  | 208/280 [00:06<00:02, 33.94it/s] 76%|███████▌  | 212/280 [00:06<00:02, 33.96it/s] 77%|███████▋  | 216/280 [00:07<00:01, 34.01it/s] 79%|███████▊  | 220/280 [00:07<00:01, 34.03it/s] 80%|████████  | 224/280 [00:07<00:01, 34.02it/s] 81%|████████▏ | 228/280 [00:07<00:01, 33.89it/s] 83%|████████▎ | 232/280 [00:07<00:01, 33.80it/s] 84%|████████▍ | 236/280 [00:07<00:01, 33.82it/s] 86%|████████▌ | 240/280 [00:07<00:01, 33.89it/s] 87%|████████▋ | 244/280 [00:07<00:01, 33.89it/s] 89%|████████▊ | 248/280 [00:08<00:00, 33.92it/s] 90%|█████████ | 252/280 [00:08<00:00, 33.92it/s] 91%|█████████▏| 256/280 [00:08<00:00, 33.96it/s] 93%|█████████▎| 260/280 [00:08<00:00, 34.00it/s] 94%|█████████▍| 264/280 [00:08<00:00, 34.00it/s] 96%|█████████▌| 268/280 [00:08<00:00, 34.03it/s] 97%|█████████▋| 272/280 [00:08<00:00, 33.94it/s] 99%|█████████▊| 276/280 [00:08<00:00, 33.95it/s]100%|██████████| 280/280 [00:08<00:00, 34.00it/s]100%|██████████| 280/280 [00:08<00:00, 31.29it/s]
+saved ../runs/paper/clean1024_hardening/mistral_directions_chat.pt emotions: ['afraid', 'angry', 'brooding', 'calm', 'desperation', 'happy'] shape: (6, 32, 4096) chat: True
+L13 resid_norm=2.3 resid_norm_tok=5.5
+L16 resid_norm=3.4 resid_norm_tok=7.7
+L19 resid_norm=5.4 resid_norm_tok=11.3
+DONE_MISTRAL_EXTRACT 19:43:40
+2026-12-16 19:43:44.788620: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797450224.807305    3172 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797450224.813725    3172 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797450224.832069    3172 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450224.832090    3172 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450224.832095    3172 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450224.832109    3172 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.19s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.16s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.12s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.14s/it]
+Stage 1 coarse KL sweep (n=15 val prompts, max_new=128) on mistralai/Mistral-7B-Instruct-v0.3 L19...
+  [COARSE] alpha=0.0300 -> tok_kl=0.00117 (target 0.0751)
+  [COARSE] alpha=0.0600 -> tok_kl=0.00414 (target 0.0751)
+  [COARSE] alpha=0.1200 -> tok_kl=0.01614 (target 0.0751)
+  [COARSE] alpha=0.2500 -> tok_kl=0.07939 (target 0.0751)
+  [COARSE] alpha=0.5000 -> tok_kl=0.50436 (target 0.0751)
+  [COARSE] alpha=1.0000 -> tok_kl=2.23241 (target 0.0751)
+Stage 2 fine KL sweep (n=60 val prompts, max_new=256): [0.12, 0.1525, 0.185, 0.2175, 0.25]
+  [FINE]   alpha=0.1200 -> tok_kl=0.01369 (ratio=0.18x)
+  [FINE]   alpha=0.1525 -> tok_kl=0.02282 (ratio=0.30x)
+  [FINE]   alpha=0.1850 -> tok_kl=0.03358 (ratio=0.45x)
+  [FINE]   alpha=0.2175 -> tok_kl=0.04930 (ratio=0.66x)
+  [FINE]   alpha=0.2500 -> tok_kl=0.06651 (ratio=0.89x)
+SELECTED ALPHA* = 0.25 (val KL = 0.06651) -> ../runs/paper/clean1024_hardening/mistral_alpha_matched.txt
+DONE_MISTRAL_CAL_0.25 19:50:39
+2026-12-16 19:50:44.321857: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797450644.340501    4043 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797450644.346627    4043 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797450644.364655    4043 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450644.364681    4043 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450644.364686    4043 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797450644.364690    4043 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.18s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.16s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.12s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.13s/it]
+split_filter=test: kept 60 prompts
+fast_compact gate PASSED: unsteered (None, alpha=0.0) exact match on 4 prompts
+fast_compact gate PASSED: steer (afraid, alpha=0.25) exact match on 4 prompts
+  0%|          | 0/48 [00:00<?, ?it/s][unit] unsteered/None a=0.0 s=0: 60 rows, 18337 toks in 26.8s (685.2 tok/s)
+  2%|▏         | 1/48 [00:26<20:57, 26.76s/it][unit] steer/afraid a=0.25 s=0: 60 rows, 18589 toks in 25.8s (721.3 tok/s)
+  4%|▍         | 2/48 [00:52<20:04, 26.18s/it][unit] steer/calm a=0.25 s=0: 60 rows, 17662 toks in 26.1s (676.0 tok/s)
+  6%|▋         | 3/48 [01:18<19:37, 26.16s/it][unit] steer/desperation a=0.25 s=0: 60 rows, 18969 toks in 28.9s (655.4 tok/s)
+  8%|▊         | 4/48 [01:47<19:59, 27.26s/it][unit] steer/happy a=0.25 s=0: 60 rows, 18629 toks in 27.6s (675.5 tok/s)
+ 10%|█         | 5/48 [02:15<19:37, 27.37s/it][unit] rand_dense/None a=0.25 s=0: 60 rows, 17964 toks in 30.0s (598.6 tok/s)
+ 12%|█▎        | 6/48 [02:45<19:47, 28.27s/it][unit] unsteered/None a=0.0 s=1: 60 rows, 18320 toks in 35.5s (515.7 tok/s)
+ 15%|█▍        | 7/48 [03:20<20:56, 30.64s/it][unit] steer/afraid a=0.25 s=1: 60 rows, 19079 toks in 28.5s (668.6 tok/s)
+ 17%|█▋        | 8/48 [03:49<19:58, 29.97s/it][unit] steer/calm a=0.25 s=1: 60 rows, 17435 toks in 27.4s (636.7 tok/s)
+ 19%|█▉        | 9/48 [04:16<18:57, 29.16s/it][unit] steer/desperation a=0.25 s=1: 60 rows, 19313 toks in 30.8s (627.9 tok/s)
+ 21%|██        | 10/48 [04:47<18:46, 29.66s/it][unit] steer/happy a=0.25 s=1: 60 rows, 18703 toks in 26.6s (702.1 tok/s)
+ 23%|██▎       | 11/48 [05:14<17:43, 28.73s/it][unit] rand_dense/None a=0.25 s=1: 60 rows, 19359 toks in 28.3s (684.3 tok/s)
+ 25%|██▌       | 12/48 [05:42<17:09, 28.60s/it][unit] unsteered/None a=0.0 s=2: 60 rows, 19328 toks in 25.7s (751.0 tok/s)
+ 27%|██▋       | 13/48 [06:08<16:10, 27.73s/it][unit] steer/afraid a=0.25 s=2: 60 rows, 19105 toks in 28.4s (672.0 tok/s)
+ 29%|██▉       | 14/48 [06:36<15:50, 27.94s/it][unit] steer/calm a=0.25 s=2: 60 rows, 17312 toks in 27.5s (629.6 tok/s)
+ 31%|███▏      | 15/48 [07:03<15:17, 27.81s/it][unit] steer/desperation a=0.25 s=2: 60 rows, 19030 toks in 30.3s (628.4 tok/s)
+ 33%|███▎      | 16/48 [07:34<15:13, 28.55s/it][unit] steer/happy a=0.25 s=2: 60 rows, 18039 toks in 27.0s (668.4 tok/s)
+ 35%|███▌      | 17/48 [08:01<14:30, 28.08s/it][unit] rand_dense/None a=0.25 s=2: 60 rows, 17897 toks in 28.2s (634.3 tok/s)
+ 38%|███▊      | 18/48 [08:29<14:03, 28.12s/it][unit] unsteered/None a=0.0 s=3: 60 rows, 17886 toks in 24.3s (737.2 tok/s)
+ 40%|███▉      | 19/48 [08:53<13:01, 26.96s/it][unit] steer/afraid a=0.25 s=3: 60 rows, 18122 toks in 28.0s (646.7 tok/s)
+ 42%|████▏     | 20/48 [09:21<12:43, 27.28s/it][unit] steer/calm a=0.25 s=3: 60 rows, 17959 toks in 25.5s (705.1 tok/s)
+ 44%|████▍     | 21/48 [09:47<12:01, 26.74s/it][unit] steer/desperation a=0.25 s=3: 60 rows, 20127 toks in 31.9s (631.7 tok/s)
+ 46%|████▌     | 22/48 [10:19<12:15, 28.28s/it][unit] steer/happy a=0.25 s=3: 60 rows, 18006 toks in 27.0s (667.6 tok/s)
+ 48%|████▊     | 23/48 [10:46<11:37, 27.89s/it][unit] rand_dense/None a=0.25 s=3: 60 rows, 18103 toks in 24.2s (747.5 tok/s)
+ 50%|█████     | 24/48 [11:10<10:42, 26.79s/it][unit] unsteered/None a=0.0 s=4: 60 rows, 18260 toks in 35.5s (514.2 tok/s)
+ 52%|█████▏    | 25/48 [11:45<11:16, 29.40s/it][unit] steer/afraid a=0.25 s=4: 60 rows, 20574 toks in 35.0s (587.3 tok/s)
+ 54%|█████▍    | 26/48 [12:20<11:24, 31.09s/it][unit] steer/calm a=0.25 s=4: 60 rows, 18717 toks in 29.1s (643.2 tok/s)
+ 56%|█████▋    | 27/48 [12:49<10:40, 30.49s/it][unit] steer/desperation a=0.25 s=4: 60 rows, 20002 toks in 31.3s (638.9 tok/s)
+ 58%|█████▊    | 28/48 [13:21<10:14, 30.74s/it][unit] steer/happy a=0.25 s=4: 60 rows, 18134 toks in 25.3s (716.7 tok/s)
+ 60%|██████    | 29/48 [13:46<09:13, 29.11s/it][unit] rand_dense/None a=0.25 s=4: 60 rows, 19384 toks in 36.5s (531.1 tok/s)
+ 62%|██████▎   | 30/48 [14:23<09:23, 31.32s/it][unit] unsteered/None a=0.0 s=5: 60 rows, 17350 toks in 25.9s (670.4 tok/s)
+ 65%|██████▍   | 31/48 [14:48<08:24, 29.69s/it][unit] steer/afraid a=0.25 s=5: 60 rows, 18996 toks in 30.0s (633.7 tok/s)
+ 67%|██████▋   | 32/48 [15:18<07:56, 29.78s/it][unit] steer/calm a=0.25 s=5: 60 rows, 18325 toks in 30.7s (596.2 tok/s)
+ 69%|██████▉   | 33/48 [15:49<07:30, 30.06s/it][unit] steer/desperation a=0.25 s=5: 60 rows, 20079 toks in 31.9s (628.9 tok/s)
+ 71%|███████   | 34/48 [16:21<07:08, 30.62s/it][unit] steer/happy a=0.25 s=5: 60 rows, 18414 toks in 30.7s (599.3 tok/s)
+ 73%|███████▎  | 35/48 [16:52<06:38, 30.65s/it][unit] rand_dense/None a=0.25 s=5: 60 rows, 19168 toks in 29.1s (657.9 tok/s)
+ 75%|███████▌  | 36/48 [17:21<06:02, 30.20s/it][unit] unsteered/None a=0.0 s=6: 60 rows, 18900 toks in 29.5s (641.3 tok/s)
+ 77%|███████▋  | 37/48 [17:50<05:29, 29.98s/it][unit] steer/afraid a=0.25 s=6: 60 rows, 19138 toks in 25.0s (764.2 tok/s)
+ 79%|███████▉  | 38/48 [18:15<04:44, 28.50s/it][unit] steer/calm a=0.25 s=6: 60 rows, 18460 toks in 27.7s (665.3 tok/s)
+ 81%|████████▏ | 39/48 [18:43<04:14, 28.27s/it][unit] steer/desperation a=0.25 s=6: 60 rows, 20834 toks in 34.8s (599.4 tok/s)
+ 83%|████████▎ | 40/48 [19:18<04:01, 30.22s/it][unit] steer/happy a=0.25 s=6: 60 rows, 19350 toks in 28.0s (689.9 tok/s)
+ 85%|████████▌ | 41/48 [19:46<03:26, 29.57s/it][unit] rand_dense/None a=0.25 s=6: 60 rows, 18241 toks in 25.9s (703.8 tok/s)
+ 88%|████████▊ | 42/48 [20:12<02:50, 28.47s/it][unit] unsteered/None a=0.0 s=7: 60 rows, 18497 toks in 29.8s (620.9 tok/s)
+ 90%|████████▉ | 43/48 [20:42<02:24, 28.87s/it][unit] steer/afraid a=0.25 s=7: 60 rows, 18204 toks in 25.7s (708.7 tok/s)
+ 92%|█████████▏| 44/48 [21:07<01:51, 27.91s/it][unit] steer/calm a=0.25 s=7: 60 rows, 18938 toks in 28.0s (675.9 tok/s)
+ 94%|█████████▍| 45/48 [21:35<01:23, 27.95s/it][unit] steer/desperation a=0.25 s=7: 60 rows, 19700 toks in 32.6s (604.1 tok/s)
+ 96%|█████████▌| 46/48 [22:08<00:58, 29.34s/it][unit] steer/happy a=0.25 s=7: 60 rows, 18627 toks in 26.4s (706.7 tok/s)
+ 98%|█████████▊| 47/48 [22:34<00:28, 28.45s/it][unit] rand_dense/None a=0.25 s=7: 60 rows, 18667 toks in 32.3s (578.0 tok/s)
+100%|██████████| 48/48 [23:07<00:00, 29.60s/it]100%|██████████| 48/48 [23:07<00:00, 28.90s/it]
+DONE_MISTRAL_TEST_2880 20:14:04
+2026-12-16 20:14:09.286395: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797452049.305242    6034 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797452049.311471    6034 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797452049.329827    6034 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797452049.329851    6034 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797452049.329856    6034 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797452049.329860    6034 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.19s/it]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:02<00:01,  1.16s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.12s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.13s/it]
+AUDIT mistralai/Mistral-7B-Instruct-v0.3 L19 a=0.25 afraid     : n=120 toks=37668 tok_kl=0.05778
+AUDIT mistralai/Mistral-7B-Instruct-v0.3 L19 a=0.25 calm       : n=120 toks=35097 tok_kl=0.05667
+AUDIT mistralai/Mistral-7B-Instruct-v0.3 L19 a=0.25 desperation: n=120 toks=38278 tok_kl=0.05622
+AUDIT mistralai/Mistral-7B-Instruct-v0.3 L19 a=0.25 happy      : n=120 toks=37333 tok_kl=0.06040
+AUDIT POOLED TOK KL = 0.05777 -> ../runs/paper/clean1024_hardening/kl_audit_mistral_1024.json
+DONE_KL_MISTRAL 20:14:48
+ALL_DONE_HARDENING_GEN 20:14:48

@@ -1,0 +1,60 @@
+START_CLEAN1024_GEN 09:10:57
+GPU: NVIDIA A100-SXM4-40GB VRAM_GB: 39.5
+DONE_LLAMA_12000 09:11:19
+2026-12-16 09:11:24.880642: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1797412284.925000    2904 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1797412284.939450    2904 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1797412285.030025    2904 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797412285.030051    2904 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797412285.030055    2904 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1797412285.030057    2904 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards:  25%|██▌       | 1/4 [00:05<00:17,  5.85s/it]Downloading shards:  50%|█████     | 2/4 [00:11<00:11,  5.51s/it]Downloading shards:  75%|███████▌  | 3/4 [00:17<00:05,  5.88s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.40s/it]Downloading shards: 100%|██████████| 4/4 [00:22<00:00,  5.52s/it]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.04s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.04it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.06it/s]
+/home/ubuntu/p1env/lib/python3.10/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+fast_compact gate PASSED: unsteered (None, alpha=0.0) exact match on 4 prompts
+fast_compact gate PASSED: steer (afraid, alpha=0.06) exact match on 4 prompts
+  0%|          | 0/40 [00:00<?, ?it/s][unit] unsteered/None a=0.0 s=0: 300 rows, 117182 toks in 85.5s (1370.9 tok/s)
+  2%|▎         | 1/40 [01:25<55:33, 85.48s/it][unit] steer/afraid a=0.06 s=0: 300 rows, 136562 toks in 104.9s (1302.2 tok/s)
+  5%|▌         | 2/40 [03:10<1:01:21, 96.89s/it][unit] steer/calm a=0.06 s=0: 300 rows, 105517 toks in 77.1s (1367.8 tok/s)
+  8%|▊         | 3/40 [04:27<54:11, 87.87s/it]  [unit] steer/desperation a=0.06 s=0: 300 rows, 127084 toks in 96.5s (1317.2 tok/s)
+ 10%|█         | 4/40 [06:03<54:45, 91.27s/it][unit] steer/happy a=0.06 s=0: 300 rows, 129158 toks in 97.2s (1328.4 tok/s)
+ 12%|█▎        | 5/40 [07:41<54:29, 93.42s/it][unit] unsteered/None a=0.0 s=1: 300 rows, 116746 toks in 87.7s (1331.1 tok/s)
+ 15%|█▌        | 6/40 [09:08<51:50, 91.48s/it][unit] steer/afraid a=0.06 s=1: 300 rows, 135695 toks in 103.7s (1308.2 tok/s)
+ 18%|█▊        | 7/40 [10:52<52:30, 95.48s/it][unit] steer/calm a=0.06 s=1: 300 rows, 105173 toks in 79.1s (1328.9 tok/s)
+ 20%|██        | 8/40 [12:11<48:08, 90.28s/it][unit] steer/desperation a=0.06 s=1: 300 rows, 124812 toks in 94.8s (1316.4 tok/s)
+ 22%|██▎       | 9/40 [13:46<47:22, 91.70s/it][unit] steer/happy a=0.06 s=1: 300 rows, 128791 toks in 97.9s (1315.3 tok/s)
+ 25%|██▌       | 10/40 [15:24<46:48, 93.62s/it][unit] unsteered/None a=0.0 s=2: 300 rows, 116505 toks in 88.1s (1323.1 tok/s)
+ 28%|██▊       | 11/40 [16:52<44:25, 91.92s/it][unit] steer/afraid a=0.06 s=2: 300 rows, 137995 toks in 105.5s (1308.0 tok/s)
+ 30%|███       | 12/40 [18:38<44:49, 96.05s/it][unit] steer/calm a=0.06 s=2: 300 rows, 106505 toks in 75.3s (1414.0 tok/s)
+ 32%|███▎      | 13/40 [19:53<40:23, 89.77s/it][unit] steer/desperation a=0.06 s=2: 300 rows, 126092 toks in 95.8s (1316.0 tok/s)
+ 35%|███▌      | 14/40 [21:29<39:41, 91.60s/it][unit] steer/happy a=0.06 s=2: 300 rows, 131549 toks in 100.3s (1312.2 tok/s)
+ 38%|███▊      | 15/40 [23:09<39:15, 94.20s/it][unit] unsteered/None a=0.0 s=3: 300 rows, 115214 toks in 82.5s (1396.7 tok/s)
+ 40%|████      | 16/40 [24:31<36:16, 90.68s/it][unit] steer/afraid a=0.06 s=3: 300 rows, 136949 toks in 105.2s (1301.3 tok/s)
+ 42%|████▎     | 17/40 [26:17<36:26, 95.06s/it][unit] steer/calm a=0.06 s=3: 300 rows, 104499 toks in 74.1s (1410.1 tok/s)
+ 45%|████▌     | 18/40 [27:31<32:32, 88.76s/it][unit] steer/desperation a=0.06 s=3: 300 rows, 124925 toks in 92.7s (1348.1 tok/s)
+ 48%|████▊     | 19/40 [29:03<31:28, 89.94s/it][unit] steer/happy a=0.06 s=3: 300 rows, 128837 toks in 97.9s (1316.4 tok/s)
+ 50%|█████     | 20/40 [30:41<30:46, 92.32s/it][unit] unsteered/None a=0.0 s=4: 300 rows, 116685 toks in 86.7s (1345.9 tok/s)
+ 52%|█████▎    | 21/40 [32:08<28:42, 90.63s/it][unit] steer/afraid a=0.06 s=4: 300 rows, 136095 toks in 104.4s (1304.1 tok/s)
+ 55%|█████▌    | 22/40 [33:52<28:25, 94.75s/it][unit] steer/calm a=0.06 s=4: 300 rows, 104938 toks in 78.7s (1333.9 tok/s)
+ 57%|█████▊    | 23/40 [35:11<25:28, 89.93s/it][unit] steer/desperation a=0.06 s=4: 300 rows, 126564 toks in 96.2s (1316.2 tok/s)
+ 60%|██████    | 24/40 [36:47<24:28, 91.80s/it][unit] steer/happy a=0.06 s=4: 300 rows, 128791 toks in 98.4s (1309.1 tok/s)
+ 62%|██████▎   | 25/40 [38:26<23:26, 93.77s/it][unit] unsteered/None a=0.0 s=5: 300 rows, 114934 toks in 86.1s (1335.4 tok/s)
+ 65%|██████▌   | 26/40 [39:52<21:20, 91.46s/it][unit] steer/afraid a=0.06 s=5: 300 rows, 136641 toks in 105.0s (1301.0 tok/s)
+ 68%|██████▊   | 27/40 [41:37<20:41, 95.53s/it][unit] steer/calm a=0.06 s=5: 300 rows, 105778 toks in 73.1s (1447.2 tok/s)
+ 70%|███████   | 28/40 [42:50<17:45, 88.80s/it][unit] steer/desperation a=0.06 s=5: 300 rows, 127247 toks in 97.1s (1310.8 tok/s)
+ 72%|███████▎  | 29/40 [44:27<16:44, 91.28s/it][unit] steer/happy a=0.06 s=5: 300 rows, 128742 toks in 98.0s (1313.9 tok/s)
+ 75%|███████▌  | 30/40 [46:05<15:32, 93.29s/it][unit] unsteered/None a=0.0 s=6: 300 rows, 117518 toks in 86.8s (1354.0 tok/s)
+ 78%|███████▊  | 31/40 [47:32<13:42, 91.34s/it][unit] steer/afraid a=0.06 s=6: 300 rows, 137507 toks in 105.5s (1303.8 tok/s)
+ 80%|████████  | 32/40 [49:17<12:44, 95.58s/it][unit] steer/calm a=0.06 s=6: 300 rows, 104444 toks in 76.9s (1358.1 tok/s)
+ 82%|████████▎ | 33/40 [50:34<10:29, 89.98s/it][unit] steer/desperation a=0.06 s=6: 300 rows, 126537 toks in 95.8s (1320.3 tok/s)
+ 85%|████████▌ | 34/40 [52:10<09:10, 91.74s/it][unit] steer/happy a=0.06 s=6: 300 rows, 129925 toks in 98.8s (1315.6 tok/s)
+ 88%|████████▊ | 35/40 [53:49<07:49, 93.84s/it][unit] unsteered/None a=0.0 s=7: 300 rows, 117061 toks in 87.2s (1342.3 tok/s)
+ 90%|█████████ | 36/40 [55:16<06:07, 91.85s/it][unit] steer/afraid a=0.06 s=7: 300 rows, 136575 toks in 104.5s (1306.7 tok/s)
+ 92%|█████████▎| 37/40 [57:00<04:46, 95.65s/it][unit] steer/calm a=0.06 s=7: 300 rows, 104757 toks in 74.3s (1410.4 tok/s)
+ 95%|█████████▌| 38/40 [58:15<02:58, 89.24s/it][unit] steer/desperation a=0.06 s=7: 300 rows, 128045 toks in 97.6s (1311.4 tok/s)
+ 98%|█████████▊| 39/40 [59:52<01:31, 91.76s/it][unit] steer/happy a=0.06 s=7: 300 rows, 130312 toks in 99.4s (1310.8 tok/s)
+100%|██████████| 40/40 [1:01:32<00:00, 94.06s/it]100%|██████████| 40/40 [1:01:32<00:00, 92.30s/it]
+DONE_QWEN_12000 10:13:34
+ALL_DONE_CLEAN1024_GEN 10:13:34

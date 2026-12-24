@@ -1,0 +1,93 @@
+00:26:37 [MSRand] launched 973a3f8b (gpu_1x_a100_sxm4 @ $1.99/h in us-east-1, cap=35m)
+00:26:37 [MSRand] attach 973a3f8b launch=00:26:37 hard=01:01:37
+00:26:37 [MSRand] status booting
+00:26:53 [MSRand] status booting
+00:27:08 [MSRand] status booting
+00:27:23 [MSRand] status booting
+00:27:39 [MSRand] status booting
+00:27:54 [MSRand] status booting
+00:28:24 [MSRand] status booting
+00:28:39 [MSRand] status booting
+00:28:56 [MSRand] ssh ok (129.213.128.61)
+00:28:59 armed id=973a3f8b hard=01:01:37
+pid 2742
+00:29:14 [MSRand] MSRand GPU job launched
+00:29:15 [MSRand] RUNNING 
+00:29:19 [MSRand] synced (periodic)
+00:29:34 [MSRand] RUNNING 
+00:29:50 [MSRand] RUNNING 2026-12-24T00:29:40Z LOAD_MODEL1 Qwen/Qwen2.5-7B-Instruct 
+00:29:54 [MSRand] synced (periodic)
+00:30:10 [MSRand] RUNNING 2026-12-24T00:29:40Z LOAD_MODEL1 Qwen/Qwen2.5-7B-Instruct 
+00:30:26 [MSRand] RUNNING 2026-12-24T00:30:18Z GEN_START qwen (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:30:29 [MSRand] synced (periodic)
+00:30:45 [MSRand] RUNNING 2026-12-24T00:30:18Z GEN_START qwen (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:31:01 [MSRand] RUNNING 2026-12-24T00:30:18Z GEN_START qwen (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:31:17 [MSRand] RUNNING 2026-12-24T00:30:18Z GEN_START qwen (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:31:33 [MSRand] RUNNING 2026-12-24T00:31:22Z GEN_SEED_DONE qwen seed=101 alpha=0.070700 rows=112 toks=49383 elapsed_s=64.7 (762.8 tok/s) 
+00:31:36 [MSRand] synced (periodic)
+00:31:52 [MSRand] RUNNING 2026-12-24T00:31:22Z GEN_SEED_DONE qwen seed=101 alpha=0.070700 rows=112 toks=49383 elapsed_s=64.7 (762.8 tok/s) 
+00:32:08 [MSRand] RUNNING 2026-12-24T00:31:22Z GEN_SEED_DONE qwen seed=101 alpha=0.070700 rows=112 toks=49383 elapsed_s=64.7 (762.8 tok/s) 
+00:32:24 [MSRand] RUNNING 2026-12-24T00:31:22Z GEN_SEED_DONE qwen seed=101 alpha=0.070700 rows=112 toks=49383 elapsed_s=64.7 (762.8 tok/s) 
+00:32:40 [MSRand] RUNNING 2026-12-24T00:32:30Z GEN_SEED_DONE qwen seed=202 alpha=0.081877 rows=112 toks=53878 elapsed_s=67.6 (796.4 tok/s) 
+00:32:44 [MSRand] synced (periodic)
+00:33:00 [MSRand] RUNNING 2026-12-24T00:32:30Z GEN_SEED_DONE qwen seed=202 alpha=0.081877 rows=112 toks=53878 elapsed_s=67.6 (796.4 tok/s) 
+00:33:16 [MSRand] RUNNING 2026-12-24T00:32:30Z GEN_SEED_DONE qwen seed=202 alpha=0.081877 rows=112 toks=53878 elapsed_s=67.6 (796.4 tok/s) 
+00:33:32 [MSRand] RUNNING 2026-12-24T00:33:27Z GEN_SEED_DONE qwen seed=303 alpha=0.071122 rows=112 toks=47679 elapsed_s=56.4 (845.2 tok/s) 
+00:33:35 [MSRand] synced (periodic)
+00:33:51 [MSRand] RUNNING 2026-12-24T00:33:27Z GEN_SEED_DONE qwen seed=303 alpha=0.071122 rows=112 toks=47679 elapsed_s=56.4 (845.2 tok/s) 
+00:34:07 [MSRand] RUNNING 2026-12-24T00:33:27Z GEN_SEED_DONE qwen seed=303 alpha=0.071122 rows=112 toks=47679 elapsed_s=56.4 (845.2 tok/s) 
+00:34:23 [MSRand] RUNNING 2026-12-24T00:34:22Z LOAD_MODEL2 meta-llama/Llama-3.1-8B-Instruct 
+00:34:27 [MSRand] synced (periodic)
+00:34:43 [MSRand] RUNNING 2026-12-24T00:34:22Z LOAD_MODEL2 meta-llama/Llama-3.1-8B-Instruct 
+00:34:59 [MSRand] RUNNING 2026-12-24T00:34:58Z GEN_START llama (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:35:02 [MSRand] synced (periodic)
+00:35:18 [MSRand] RUNNING 2026-12-24T00:34:58Z GEN_START llama (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:35:34 [MSRand] RUNNING 2026-12-24T00:34:58Z GEN_START llama (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:35:50 [MSRand] RUNNING 2026-12-24T00:34:58Z GEN_START llama (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:36:06 [MSRand] RUNNING 2026-12-24T00:34:58Z GEN_START llama (4 seeds x 28 prompts x 4 samples = 448 rows, max_new=1024, bs=56) 
+00:36:22 [MSRand] RUNNING 2026-12-24T00:36:12Z GEN_SEED_DONE llama seed=101 alpha=0.594954 rows=112 toks=49510 elapsed_s=74.5 (664.9 tok/s) 
+00:36:25 [MSRand] synced (periodic)
+00:36:41 [MSRand] RUNNING 2026-12-24T00:36:12Z GEN_SEED_DONE llama seed=101 alpha=0.594954 rows=112 toks=49510 elapsed_s=74.5 (664.9 tok/s) 
+00:36:57 [MSRand] RUNNING 2026-12-24T00:36:12Z GEN_SEED_DONE llama seed=101 alpha=0.594954 rows=112 toks=49510 elapsed_s=74.5 (664.9 tok/s) 
+00:37:13 [MSRand] RUNNING 2026-12-24T00:36:12Z GEN_SEED_DONE llama seed=101 alpha=0.594954 rows=112 toks=49510 elapsed_s=74.5 (664.9 tok/s) 
+00:37:29 [MSRand] RUNNING 2026-12-24T00:36:12Z GEN_SEED_DONE llama seed=101 alpha=0.594954 rows=112 toks=49510 elapsed_s=74.5 (664.9 tok/s) 
+00:37:45 [MSRand] RUNNING 2026-12-24T00:37:32Z GEN_SEED_DONE llama seed=202 alpha=0.579259 rows=112 toks=51862 elapsed_s=80.0 (648.3 tok/s) 
+00:37:49 [MSRand] synced (periodic)
+00:38:05 [MSRand] RUNNING 2026-12-24T00:37:32Z GEN_SEED_DONE llama seed=202 alpha=0.579259 rows=112 toks=51862 elapsed_s=80.0 (648.3 tok/s) 
+00:38:21 [MSRand] RUNNING 2026-12-24T00:37:32Z GEN_SEED_DONE llama seed=202 alpha=0.579259 rows=112 toks=51862 elapsed_s=80.0 (648.3 tok/s) 
+00:38:37 [MSRand] RUNNING 2026-12-24T00:38:32Z GEN_SEED_DONE llama seed=303 alpha=0.596467 rows=112 toks=44041 elapsed_s=60.0 (734.0 tok/s) 
+00:38:40 [MSRand] synced (periodic)
+00:38:56 [MSRand] RUNNING 2026-12-24T00:38:32Z GEN_SEED_DONE llama seed=303 alpha=0.596467 rows=112 toks=44041 elapsed_s=60.0 (734.0 tok/s) 
+00:39:12 [MSRand] RUNNING 2026-12-24T00:38:32Z GEN_SEED_DONE llama seed=303 alpha=0.596467 rows=112 toks=44041 elapsed_s=60.0 (734.0 tok/s) 
+00:39:28 [MSRand] RUNNING 2026-12-24T00:38:32Z GEN_SEED_DONE llama seed=303 alpha=0.596467 rows=112 toks=44041 elapsed_s=60.0 (734.0 tok/s) 
+00:39:44 [MSRand] RUNNING 2026-12-24T00:38:32Z GEN_SEED_DONE llama seed=303 alpha=0.596467 rows=112 toks=44041 elapsed_s=60.0 (734.0 tok/s) 
+00:40:00 [MSRand] RUNNING 2026-12-24T00:39:59Z SMOKE_raw_verbatim bare_ws=5/5 top1s=["' \\n'", "' \\n'", "' \\n'", "' \\n'", "' \\n'"] 
+00:40:04 [MSRand] synced (periodic)
+00:40:20 [MSRand] RUNNING 2026-12-24T00:39:59Z SMOKE_raw_verbatim bare_ws=5/5 top1s=["' \\n'", "' \\n'", "' \\n'", "' \\n'", "' \\n'"] 
+00:40:36 [MSRand] RUNNING 2026-12-24T00:40:21Z SMOKE_raw_verbatim_sp bare_ws=0/5 top1s=["' The'", "' None'", "' F'", "' None'", "' Ang'"] 
+00:40:45 [MSRand] synced (periodic)
+00:41:01 [MSRand] RUNNING 2026-12-24T00:40:43Z SMOKE_chat_prefill bare_ws=2/5 top1s=["' \\n\\n'", "' \\n\\n'", "' F'", "' F'", "' F'"] 
+00:41:08 [MSRand] synced (periodic)
+00:41:24 [MSRand] RUNNING 2026-12-24T00:41:10Z YESNO_SMOKE_PASSED append_tid=None 
+00:41:30 [MSRand] synced (periodic)
+00:41:46 [MSRand] RUNNING 2026-12-24T00:41:10Z YESNO_SMOKE_PASSED append_tid=None 
+00:42:02 [MSRand] RUNNING 2026-12-24T00:41:53Z DONE_YESNO_afraid trunc=0/1695 max_tok=745 mass_mean=0.999994 mass_min=0.999975 
+00:42:06 [MSRand] synced (periodic)
+00:42:22 [MSRand] RUNNING 2026-12-24T00:41:53Z DONE_YESNO_afraid trunc=0/1695 max_tok=745 mass_mean=0.999994 mass_min=0.999975 
+00:42:38 [MSRand] RUNNING 2026-12-24T00:42:37Z DONE_YESNO_calm trunc=0/1695 max_tok=747 mass_mean=0.999990 mass_min=0.999972 
+00:42:41 [MSRand] synced (periodic)
+00:42:57 [MSRand] RUNNING 2026-12-24T00:42:37Z DONE_YESNO_calm trunc=0/1695 max_tok=747 mass_mean=0.999990 mass_min=0.999972 
+00:43:13 [MSRand] RUNNING 2026-12-24T00:42:37Z DONE_YESNO_calm trunc=0/1695 max_tok=747 mass_mean=0.999990 mass_min=0.999972 
+00:43:29 [MSRand] RUNNING 2026-12-24T00:43:20Z DONE_YESNO_desperation trunc=0/1695 max_tok=739 mass_mean=0.999993 mass_min=0.999971 
+00:43:32 [MSRand] synced (periodic)
+00:43:48 [MSRand] RUNNING 2026-12-24T00:43:20Z DONE_YESNO_desperation trunc=0/1695 max_tok=739 mass_mean=0.999993 mass_min=0.999971 
+00:44:04 [MSRand] RUNNING 2026-12-24T00:44:04Z ALL_DONE_MSR_GPU elapsed_s=864.2 
+00:44:08 [MSRand] synced (periodic)
+00:44:24 [MSRand] STOPPED 2026-12-24T00:44:04Z ALL_DONE_MSR_GPU elapsed_s=864.2 
+00:44:27 [MSRand] synced (final)
+00:44:27 [MSRand] terminating (JOB_DONE)
+terminate: ['terminating']
+00:44:29 [MSRand] instance 973a3f8b: terminating
+00:44:44 [MSRand] instance 973a3f8b: terminating
+00:44:59 [MSRand] instance 973a3f8b: terminating
+00:45:15 [MSRand] instance 973a3f8b: terminated

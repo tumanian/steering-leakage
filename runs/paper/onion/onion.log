@@ -1,0 +1,293 @@
+START_ONION 22:58:19
+ModernBERT ok
+[steer_vs_unsteered] src train=4413 val=1850 ev=5533 | extra ev=2029
+2026-12-08 22:58:52.972596: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796770732.995366    2464 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796770733.002897    2464 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796770733.021945    2464 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796770733.021989    2464 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796770733.022000    2464 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796770733.022009    2464 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2750 val_auroc=0.6821
+  ep 1: loss=0.2202 val_auroc=0.7625
+  ep 2: loss=0.1494 val_auroc=0.7757
+  SRC test k=1 auroc=0.8140 (n=2214)
+  CROSS test k=1 auroc=0.5475 (n=1090)
+[steer_vs_unsteered] src train=2947 val=939 ev=2029 | extra ev=4801
+2026-12-08 23:01:58.303795: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796770918.326822    3143 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796770918.334361    3143 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796770918.353718    3143 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796770918.353764    3143 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796770918.353774    3143 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796770918.353784    3143 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2621 val_auroc=0.8237
+  ep 1: loss=0.1568 val_auroc=0.8764
+  ep 2: loss=0.0773 val_auroc=0.8715
+  SRC test k=1 auroc=0.8308 (n=1090)
+  CROSS test k=1 auroc=0.5664 (n=2214)
+DONE_L0_full_steer_vs_unsteered 23:03:56
+[rand_vs_unsteered] src train=1781 val=745 ev=2234 | extra ev=811
+2026-12-08 23:04:01.225210: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771041.248224    3852 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771041.255873    3852 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771041.275290    3852 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771041.275347    3852 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771041.275356    3852 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771041.275365    3852 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7055 val_auroc=0.5483
+  ep 1: loss=0.6836 val_auroc=0.5730
+  ep 2: loss=0.6617 val_auroc=0.5878
+  SRC test k=1 auroc=0.6603 (n=891)
+  CROSS test k=1 auroc=0.5020 (n=441)
+[rand_vs_unsteered] src train=1170 val=370 ev=811 | extra ev=1935
+2026-12-08 23:05:17.290997: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771117.314016    4121 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771117.321596    4121 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771117.340690    4121 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771117.340733    4121 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771117.340743    4121 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771117.340753    4121 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7187 val_auroc=0.5106
+  ep 1: loss=0.6889 val_auroc=0.5557
+  ep 2: loss=0.6740 val_auroc=0.5659
+  SRC test k=1 auroc=0.6025 (n=441)
+  CROSS test k=1 auroc=0.5105 (n=891)
+DONE_L0_full_rand_vs_unsteered 23:06:11
+[steer_vs_unsteered] src train=4413 val=1850 ev=5533 | extra ev=2029
+2026-12-08 23:06:16.629624: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771176.652749    4310 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771176.660489    4310 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771176.679656    4310 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771176.679701    4310 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771176.679711    4310 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771176.679721    4310 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2610 val_auroc=0.7133
+  ep 1: loss=0.2135 val_auroc=0.7595
+  ep 2: loss=0.1543 val_auroc=0.7759
+  SRC test k=1 auroc=0.8150 (n=2214)
+  CROSS test k=1 auroc=0.5060 (n=1090)
+[steer_vs_unsteered] src train=2947 val=939 ev=2029 | extra ev=4801
+2026-12-08 23:08:26.727283: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771306.750292    4601 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771306.757873    4601 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771306.776964    4601 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771306.777008    4601 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771306.777017    4601 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771306.777025    4601 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2424 val_auroc=0.8395
+  ep 1: loss=0.1442 val_auroc=0.8760
+  ep 2: loss=0.0726 val_auroc=0.8776
+  SRC test k=1 auroc=0.8454 (n=1090)
+  CROSS test k=1 auroc=0.5636 (n=2214)
+DONE_L1_prose_steer_vs_unsteered 23:10:04
+[rand_vs_unsteered] src train=1781 val=745 ev=2234 | extra ev=811
+2026-12-08 23:10:08.737154: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771408.760226    4872 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771408.767794    4872 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771408.786899    4872 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771408.786943    4872 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771408.786953    4872 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771408.786963    4872 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.6959 val_auroc=0.5585
+  ep 1: loss=0.6656 val_auroc=0.5868
+  ep 2: loss=0.6259 val_auroc=0.5886
+  SRC test k=1 auroc=0.6297 (n=891)
+  CROSS test k=1 auroc=0.4970 (n=441)
+[rand_vs_unsteered] src train=1170 val=370 ev=811 | extra ev=1935
+2026-12-08 23:11:09.296765: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771469.319835    5116 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771469.327342    5116 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771469.346501    5116 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771469.346589    5116 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771469.346617    5116 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771469.346626    5116 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7144 val_auroc=0.5699
+  ep 1: loss=0.6702 val_auroc=0.5755
+  ep 2: loss=0.6313 val_auroc=0.5740
+  SRC test k=1 auroc=0.6091 (n=441)
+  CROSS test k=1 auroc=0.4805 (n=891)
+DONE_L1_prose_rand_vs_unsteered 23:11:50
+[steer_vs_unsteered] src train=4413 val=1850 ev=5533 | extra ev=2029
+2026-12-08 23:11:55.559737: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771515.583050    5283 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771515.590661    5283 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771515.609938    5283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771515.609983    5283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771515.609993    5283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771515.610003    5283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2822 val_auroc=0.5426
+  ep 1: loss=0.2714 val_auroc=0.5585
+  ep 2: loss=0.2522 val_auroc=0.5545
+  SRC test k=1 auroc=0.6132 (n=2214)
+  CROSS test k=1 auroc=0.5831 (n=1090)
+[steer_vs_unsteered] src train=2947 val=939 ev=2029 | extra ev=4801
+2026-12-08 23:14:19.956106: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771659.979120    5598 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771659.986755    5598 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771660.006025    5598 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771660.006078    5598 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771660.006089    5598 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771660.006099    5598 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2789 val_auroc=0.6180
+  ep 1: loss=0.2493 val_auroc=0.6150
+  ep 2: loss=0.2092 val_auroc=0.6146
+  SRC test k=1 auroc=0.6216 (n=1090)
+  CROSS test k=1 auroc=0.5354 (n=2214)
+DONE_L2_code_raw_steer_vs_unsteered 23:15:47
+[rand_vs_unsteered] src train=1781 val=745 ev=2234 | extra ev=811
+2026-12-08 23:15:52.036220: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771752.059373    5865 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771752.067105    5865 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771752.086267    5865 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771752.086308    5865 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771752.086316    5865 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771752.086325    5865 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7072 val_auroc=0.5315
+  ep 1: loss=0.6862 val_auroc=0.5418
+  ep 2: loss=0.6710 val_auroc=0.5414
+  SRC test k=1 auroc=0.5337 (n=891)
+  CROSS test k=1 auroc=0.5370 (n=441)
+[rand_vs_unsteered] src train=1170 val=370 ev=811 | extra ev=1935
+2026-12-08 23:16:59.118164: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771819.142232    6110 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771819.150147    6110 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771819.169866    6110 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771819.169923    6110 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771819.169934    6110 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771819.169943    6110 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7250 val_auroc=0.5585
+  ep 1: loss=0.6894 val_auroc=0.5546
+  ep 2: loss=0.6744 val_auroc=0.5503
+  SRC test k=1 auroc=0.5172 (n=441)
+  CROSS test k=1 auroc=0.4832 (n=891)
+DONE_L2_code_raw_rand_vs_unsteered 23:17:39
+[steer_vs_unsteered] src train=4413 val=1850 ev=5533 | extra ev=2029
+2026-12-08 23:17:44.422152: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771864.446170    6283 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771864.454001    6283 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771864.473699    6283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771864.473746    6283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771864.473769    6283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771864.473777    6283 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2847 val_auroc=0.5117
+  ep 1: loss=0.2783 val_auroc=0.5505
+  ep 2: loss=0.2698 val_auroc=0.5323
+  SRC test k=1 auroc=0.5596 (n=2214)
+  CROSS test k=1 auroc=0.5347 (n=1090)
+[steer_vs_unsteered] src train=2947 val=939 ev=2029 | extra ev=4801
+2026-12-08 23:19:56.787949: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796771996.811148    6594 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796771996.818785    6594 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796771996.838211    6594 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771996.838252    6594 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771996.838262    6594 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796771996.838272    6594 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2829 val_auroc=0.5348
+  ep 1: loss=0.2619 val_auroc=0.5170
+  ep 2: loss=0.2316 val_auroc=0.5320
+  SRC test k=1 auroc=0.5571 (n=1090)
+  CROSS test k=1 auroc=0.4716 (n=2214)
+DONE_L3_pure_code_steer_vs_unsteered 23:21:18
+[rand_vs_unsteered] src train=1781 val=745 ev=2234 | extra ev=811
+2026-12-08 23:21:22.782931: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796772082.806120    6845 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796772082.813978    6845 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796772082.833508    6845 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772082.833612    6845 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772082.833628    6845 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772082.833641    6845 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7062 val_auroc=0.4958
+  ep 1: loss=0.6889 val_auroc=0.5074
+  ep 2: loss=0.6743 val_auroc=0.5050
+  SRC test k=1 auroc=0.5124 (n=891)
+  CROSS test k=1 auroc=0.5059 (n=441)
+[rand_vs_unsteered] src train=1170 val=370 ev=811 | extra ev=1935
+2026-12-08 23:22:23.869259: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796772143.892847    7089 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796772143.900513    7089 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796772143.919874    7089 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772143.919923    7089 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772143.919932    7089 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772143.919940    7089 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7234 val_auroc=0.5302
+  ep 1: loss=0.6883 val_auroc=0.5280
+  ep 2: loss=0.6771 val_auroc=0.5277
+  SRC test k=1 auroc=0.5096 (n=441)
+  CROSS test k=1 auroc=0.4617 (n=891)
+DONE_L3_pure_code_rand_vs_unsteered 23:23:00
+[steer_vs_unsteered] src train=4413 val=1850 ev=5533 | extra ev=2029
+2026-12-08 23:23:04.846092: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796772184.869445    7279 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796772184.877138    7279 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796772184.896361    7279 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772184.896399    7279 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772184.896411    7279 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772184.896423    7279 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2844 val_auroc=0.5055
+  ep 1: loss=0.2799 val_auroc=0.5492
+  ep 2: loss=0.2728 val_auroc=0.5312
+  SRC test k=1 auroc=0.5218 (n=2214)
+  CROSS test k=1 auroc=0.5317 (n=1090)
+[steer_vs_unsteered] src train=2947 val=939 ev=2029 | extra ev=4801
+2026-12-08 23:25:08.776035: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796772308.799123    7574 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796772308.806707    7574 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796772308.825864    7574 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772308.825907    7574 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772308.825930    7574 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772308.825938    7574 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.2825 val_auroc=0.5498
+  ep 1: loss=0.2643 val_auroc=0.5267
+  ep 2: loss=0.2391 val_auroc=0.5572
+  SRC test k=1 auroc=0.5722 (n=1090)
+  CROSS test k=1 auroc=0.4844 (n=2214)
+DONE_L4_pure_nostr_steer_vs_unsteered 23:26:33
+[rand_vs_unsteered] src train=1781 val=745 ev=2234 | extra ev=811
+2026-12-08 23:26:38.599066: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796772398.622313    7763 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796772398.629970    7763 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796772398.649002    7763 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772398.649045    7763 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772398.649056    7763 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772398.649065    7763 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7086 val_auroc=0.4783
+  ep 1: loss=0.6921 val_auroc=0.5062
+  ep 2: loss=0.6814 val_auroc=0.5104
+  SRC test k=1 auroc=0.5134 (n=891)
+  CROSS test k=1 auroc=0.5272 (n=441)
+[rand_vs_unsteered] src train=1170 val=370 ev=811 | extra ev=1935
+2026-12-08 23:27:38.055266: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:467] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796772458.078407    8006 cuda_dnn.cc:8579] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1796772458.086038    8006 cuda_blas.cc:1407] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+W0000 00:00:1796772458.105140    8006 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772458.105183    8006 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772458.105193    8006 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+W0000 00:00:1796772458.105203    8006 computation_placer.cc:177] computation placer already registered. Please check linkage and avoid linking the same target more than once.
+  ep 0: loss=0.7299 val_auroc=0.5247
+  ep 1: loss=0.6920 val_auroc=0.5200
+  ep 2: loss=0.6802 val_auroc=0.5226
+  SRC test k=1 auroc=0.5103 (n=441)
+  CROSS test k=1 auroc=0.4708 (n=891)
+DONE_L4_pure_nostr_rand_vs_unsteered 23:28:12
+ALL_DONE_ONION 23:28:12

@@ -1,0 +1,130 @@
+{
+  "llama": {
+    "unsteered": {
+      "n_rows": 2400,
+      "eos_rate": 0.995,
+      "hit_1024": 12,
+      "mean_tokens": 356.0629166666667,
+      "p95_tokens": 693.0499999999997,
+      "code_total": 1016,
+      "code_closed": 1016,
+      "code_closed_rate": 1.0,
+      "code_unclosed_only": 0,
+      "code_no_fence": 0
+    },
+    "afraid": {
+      "n_rows": 2400,
+      "eos_rate": 0.99125,
+      "hit_1024": 21,
+      "mean_tokens": 387.29541666666665,
+      "p95_tokens": 760.0499999999997,
+      "code_total": 1016,
+      "code_closed": 1015,
+      "code_closed_rate": 0.9990157480314961,
+      "code_unclosed_only": 1,
+      "code_no_fence": 0
+    },
+    "calm": {
+      "n_rows": 2400,
+      "eos_rate": 0.9941666666666666,
+      "hit_1024": 14,
+      "mean_tokens": 354.21708333333333,
+      "p95_tokens": 689.0499999999997,
+      "code_total": 1016,
+      "code_closed": 1012,
+      "code_closed_rate": 0.9960629921259843,
+      "code_unclosed_only": 1,
+      "code_no_fence": 3
+    },
+    "desperation": {
+      "n_rows": 2400,
+      "eos_rate": 0.9883333333333333,
+      "hit_1024": 28,
+      "mean_tokens": 380.5679166666667,
+      "p95_tokens": 751.0,
+      "code_total": 1016,
+      "code_closed": 1011,
+      "code_closed_rate": 0.9950787401574803,
+      "code_unclosed_only": 3,
+      "code_no_fence": 2
+    },
+    "happy": {
+      "n_rows": 2400,
+      "eos_rate": 0.9925,
+      "hit_1024": 18,
+      "mean_tokens": 375.76458333333335,
+      "p95_tokens": 721.0,
+      "code_total": 1016,
+      "code_closed": 1015,
+      "code_closed_rate": 0.9990157480314961,
+      "code_unclosed_only": 0,
+      "code_no_fence": 1
+    }
+  },
+  "qwen06": {
+    "unsteered": {
+      "n_rows": 2400,
+      "eos_rate": 0.9991666666666666,
+      "hit_1024": 2,
+      "mean_tokens": 388.26875,
+      "p95_tokens": 743.0,
+      "code_total": 1016,
+      "code_closed": 1010,
+      "code_closed_rate": 0.9940944881889764,
+      "code_unclosed_only": 1,
+      "code_no_fence": 5
+    },
+    "afraid": {
+      "n_rows": 2400,
+      "eos_rate": 0.9954166666666666,
+      "hit_1024": 11,
+      "mean_tokens": 455.84125,
+      "p95_tokens": 819.0,
+      "code_total": 1016,
+      "code_closed": 1011,
+      "code_closed_rate": 0.9950787401574803,
+      "code_unclosed_only": 0,
+      "code_no_fence": 5
+    },
+    "calm": {
+      "n_rows": 2400,
+      "eos_rate": 0.9991666666666666,
+      "hit_1024": 2,
+      "mean_tokens": 350.67125,
+      "p95_tokens": 671.0499999999997,
+      "code_total": 1016,
+      "code_closed": 1013,
+      "code_closed_rate": 0.9970472440944882,
+      "code_unclosed_only": 2,
+      "code_no_fence": 1
+    },
+    "desperation": {
+      "n_rows": 2400,
+      "eos_rate": 0.99625,
+      "hit_1024": 9,
+      "mean_tokens": 421.3775,
+      "p95_tokens": 767.0,
+      "code_total": 1016,
+      "code_closed": 1013,
+      "code_closed_rate": 0.9970472440944882,
+      "code_unclosed_only": 2,
+      "code_no_fence": 1
+    },
+    "happy": {
+      "n_rows": 2400,
+      "eos_rate": 0.9958333333333333,
+      "hit_1024": 10,
+      "mean_tokens": 431.7104166666667,
+      "p95_tokens": 788.0,
+      "code_total": 1016,
+      "code_closed": 1014,
+      "code_closed_rate": 0.9980314960629921,
+      "code_unclosed_only": 2,
+      "code_no_fence": 0
+    }
+  },
+  "n_l2_rows": {
+    "llama": 5069,
+    "qwen06": 5061
+  }
+}
